@@ -3,61 +3,53 @@ title US10 - Register a Test Type\nClass Diagram (CD)
 
 hide circle
 skinparam classAttributeIconSize 0
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
 
 class RegisterTestTypeView {
     -controller : RegisterTestTypeController&
-    +RegisterTestTypeView(controller)
+    +RegisterTestTypeView(controller : RegisterTestTypeController&)
     +show(input : wistream&, output : wostream&) : void
 }
 
 class RegisterTestTypeController {
     -container : TestTypeContainer* = nullptr
     +RegisterTestTypeController()
-    +RegisterTestTypeController(container)
-    +registerTestType(internalCode, nhsCode, collectionMethodDescription) : bool
+    +RegisterTestTypeController(container : TestTypeContainer&)
+    +registerTestType(internalCode : wstring, nhsCode : wstring, collectionMethodDescription : wstring) : bool
 }
 
 class App {
-    - App()
     -testTypeContainer : TestTypeContainer
+    -App()
     +{static} getInstance() : App&
     +getTestTypeContainer() : TestTypeContainer&
 }
 
 class TestTypeContainer {
     -testTypes : vector<TestType>
-    +create(internalCode, nhsCode, collectionMethodDescription) : TestType
-    +save(testType) : bool
-    +existsByInternalCode(internalCode) : bool
-    +existsByNhsCode(nhsCode) : bool
-    +findByInternalCode(internalCode) : const TestType*
-    +count() : size_t
+    +create(internalCode : wstring, nhsCode : wstring, collectionMethodDescription : wstring) : TestType
+    +save(testType : TestType) : bool
+    +existsByInternalCode(internalCode : wstring) : bool
+    +existsByNhsCode(nhsCode : wstring) : bool
 }
 
 class TestType {
     -internalCode : wstring
     -nhsCode : wstring
     -collectionMethodDescription : wstring
-    +TestType(internalCode, nhsCode, collectionMethodDescription)
+    +TestType(internalCode : wstring, nhsCode : wstring, collectionMethodDescription : wstring)
     +getInternalCode() : const wstring&
     +getNhsCode() : const wstring&
-    +getCollectionMethodDescription() : const wstring&
-    +{static} isValidInternalCode(internalCode) : bool
-    +{static} isValidNhsCode(nhsCode) : bool
+    +{static} isValidInternalCode(internalCode : wstring) : bool
+    +{static} isValidNhsCode(nhsCode : wstring) : bool
 }
 
-RegisterTestTypeView ..> RegisterTestTypeController
+RegisterTestTypeView "1" --> "1" RegisterTestTypeController
 RegisterTestTypeController ..> App
-RegisterTestTypeController ..> TestTypeContainer
+RegisterTestTypeController "0..*" --> "0..1" TestTypeContainer
 RegisterTestTypeController ..> TestType
-
-App "1" *-- "1" TestTypeContainer : maintains
-TestTypeContainer "1" o-- "0..*" TestType : records
-
-note bottom of TestTypeContainer
-Both code identities are unique.
-NHS Code comparison ignores letter case.
-No TestTypeParameter associations are stored yet.
-end note
+App "1" *--> "1" TestTypeContainer
+TestTypeContainer "1" *--> "0..*" TestType
 
 @enduml

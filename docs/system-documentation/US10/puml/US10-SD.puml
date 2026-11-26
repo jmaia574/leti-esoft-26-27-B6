@@ -1,51 +1,80 @@
 @startuml
-title US10 - Register a Test Type\nSequence Diagram (SD) - Default Successful Flow
+title US10 - Register a Test Type\nSequence Diagram (SD)
 
-autonumber
+skinparam backgroundColor #FFFFFF
 skinparam shadowing false
 skinparam sequenceMessageAlign center
 
 actor "Administrator" as User
 participant "view:RegisterTestTypeView" as View
 participant "controller:RegisterTestTypeController" as Ctrl
-participant "App (static access)" as App
-participant "app:App" as AppInstance
+participant "app:App" as App
 participant "container:TestTypeContainer" as Container
 
-User -> View : requests Test Type registration
+activate User
+User -> View : asks to register a new Test Type
 activate View
-View --> User : requests Internal Code, NHS Code,\nand collection-method description
-User -> View : provides the requested data
+View --> User : requests data (internalCode, nhsCode,\ncollectionMethodDescription)
+deactivate View
+
+User -> View : types requested data
+activate View
 View -> Ctrl : registerTestType(internalCode, nhsCode,\ncollectionMethodDescription)
 activate Ctrl
+
 Ctrl -> App : getInstance()
+activate App
 App --> Ctrl : app
-Ctrl -> AppInstance : getTestTypeContainer()
-AppInstance --> Ctrl : container
+deactivate App
+
+Ctrl -> App : getTestTypeContainer()
+activate App
+App --> Ctrl : container
+deactivate App
+
 Ctrl -> Container : create(internalCode, nhsCode,\ncollectionMethodDescription)
 activate Container
 create participant "testType:TestType" as TestType
-Container -> TestType : TestType(internalCode, nhsCode,\ncollectionMethodDescription)
+Container -[hidden]-> TestType
+Container -->> TestType : TestType(internalCode, nhsCode,\ncollectionMethodDescription)
 activate TestType
 TestType -> TestType : isValidInternalCode(internalCode)
+activate TestType
+deactivate TestType
 TestType -> TestType : isValidNhsCode(nhsCode)
-TestType --> Container : constructed TestType
+activate TestType
+deactivate TestType
+TestType --> Container
 deactivate TestType
 Container --> Ctrl : testType
 deactivate Container
+
 Ctrl -> Container : save(testType)
 activate Container
+Container -> TestType : getInternalCode()
+activate TestType
+TestType --> Container : internalCode
+deactivate TestType
 Container -> Container : existsByInternalCode(internalCode)
-Container -> Container : existsByNhsCode(nhsCode)\n(case-insensitive)
-note right of Container
-Both identities are unused in this success flow.
-end note
-Container -> Container : append testType to testTypes
+activate Container
+deactivate Container
+Container -> TestType : getNhsCode()
+activate TestType
+TestType --> Container : nhsCode
+deactivate TestType
+Container -> Container : existsByNhsCode(nhsCode)
+activate Container
+deactivate Container
+Container -> Container : testTypes.push_back(testType)
+activate Container
+deactivate Container
 Container --> Ctrl : true
 deactivate Container
+
 Ctrl --> View : true
 deactivate Ctrl
-View --> User : confirms registration success
+View --> User : displays operation success
 deactivate View
+deactivate User
 
 @enduml

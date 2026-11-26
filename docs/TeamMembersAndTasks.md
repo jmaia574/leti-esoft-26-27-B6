@@ -37,4 +37,5 @@ Finally, keep in mind that each User Story is not isolated — it must be integr
 | [US11](system-documentation/US11) (SDP Activities)                             |          | 1200858  |          |          |
 | [US12](system-documentation/US12) (SDP Activities)       |          | 1211902  |          |          |
 | [US13](system-documentation/US13) (SDP Activities)                             |          | 1210977  |          |          |
+| [US14](system-documentation/US14/US14.md) (SDP Activities)                      |          |          | 1240708  |          |
 
