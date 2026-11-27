@@ -5,6 +5,8 @@ add_subdirectory(lib)
 include_directories(
         ${gtest_SOURCE_DIR}/include
         ${gtest_SOURCE_DIR}
+        ${gmock_SOURCE_DIR}/include
+        ${gmock_SOURCE_DIR}
 )
 
 add_executable(CoreTests
@@ -19,7 +21,14 @@ add_executable(CoreTests
 
         # US13 - List Employees by Role
         domain/employee/EmployeeTests.cpp
+
+        # US20 - Register Client
+        domain/repositories/ClientRepositoryMock.h
+        domain/model/ClientRegistrationTests.cpp
+        infrastructure/memory/MemoryClientRepositoryTests.cpp
+        domain/services/RegisterClientServiceTests.cpp
+        controllers/ui/RegisterClientControllerTests.cpp
 )
 
 target_link_libraries(CoreTests Core)
-target_link_libraries(CoreTests gtest gtest_main)
+target_link_libraries(CoreTests gmock gtest gtest_main)
