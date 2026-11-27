@@ -38,6 +38,7 @@ Associations were selected when they describe a meaningful business link between
 
 | Concept | Association | Concept | Reason |
 |:---|:---|:---|:---|
+| `Receptionist` | registers | `Client` | In case of a new client, the laboratory receptionist registers him/her in the application (US20). |
 | `Client` | submits | `LabOrder` | A client arrives at a laboratory with a doctor's lab order. |
 | `Client` | is associated with | `RegisteredTest` | The receptionist registers the test to be performed for the client. |
 | `Receptionist` | registers | `RegisteredTest` | The receptionist records the prescribed test in the application. |
@@ -68,6 +69,7 @@ Associations were selected when they describe a meaningful business link between
 
 ## 4. Multiplicities
 
+- **`Receptionist "1" -- "0..*" Client`**: each new client is registered by a receptionist; a receptionist may register zero or more clients (US20). Clients may subsequently update their own personal data (US30), while official identifiers (`citizenCardNumber`, `nhsNumber`, `taxIdentificationNumber`) remain unique and read-only.
 - **`Client "1" -- "0..*" LabOrder`**: each lab order belongs to exactly one client. A client may have no lab orders or multiple lab orders.
 - **`Client "1" -- "0..*" RegisteredTest`**: each registered test is for exactly one client. A client may have no registered tests or multiple registered tests.
 - **`LabOrder "1" -- "1" RegisteredTest`**: each registered test corresponds to exactly one lab order, and each lab order corresponds to exactly one registered test.

@@ -1,0 +1,91 @@
+@startuml
+hide circle
+skinparam classAttributeIconSize 0
+
+class RegisterClientView {
+    + RegisterClientView(wstring userToken)
+    + show(): int
+}
+
+class RegisterClientController {
+    + RegisterClientController(wstring userToken)
+    + createClient(ClientDTO dto): void
+    + saveCreatedClient(): Result
+}
+
+class ClientDTO {
+    + name: wstring
+    + citizenCardNumber: wstring
+    + nhsNumber: wstring
+    + birthDate: wstring
+    + sex: wstring
+    + taxIdentificationNumber: wstring
+    + phoneNumber: wstring
+    + email: wstring
+}
+
+class App {
+    - App()
+    + {static} getInstance(): App
+    + getClientService(): ClientService
+}
+
+class ClientService {
+    + ClientService(ClientRepository repo)
+    + create(ClientDTO dto): Client
+    + addOrUpdate(Client obj): Result
+}
+
+class ClientMapper {
+    + {static} toModel(ClientDTO dto): Client
+}
+
+interface ClientRepository <<interface>> {
+    + save(Client obj): Result
+    + getById(wstring citizenCardNumber): optional<Client>
+    + getByNhsNumber(wstring nhsNumber): optional<Client>
+    + getByTaxIdentificationNumber(wstring tif): optional<Client>
+}
+
+interface RepositoryFactory <<interface>> {
+    + getClientRepository(): ClientRepository
+}
+
+class Client {
+    - name: wstring
+    - citizenCardNumber: ClientId
+    - nhsNumber: wstring
+    - birthDate: wstring
+    - sex: wstring
+    - taxIdentificationNumber: wstring
+    - phoneNumber: wstring
+    - email: wstring
+    + Client(name, cc, nhs, birthDate, sex, tif, phone, email)
+    + hasCitizenCardNumber(wstring cc): bool
+    + hasNhsNumber(wstring nhs): bool
+    + hasTaxIdentificationNumber(wstring tif): bool
+}
+
+RegisterClientView ..> RegisterClientController
+RegisterClientView ..> ClientDTO
+
+RegisterClientController .> App
+RegisterClientController ..> ClientService
+RegisterClientController ..> ClientDTO
+RegisterClientController .> Client
+
+App -> "1" App : "\n\ninstance"
+App -down-> "1 " RepositoryFactory : uses
+App ..> ClientService : creates
+
+ClientService ..> ClientRepository
+ClientService ..> ClientMapper
+ClientService ..> ClientDTO
+ClientService .> Client
+
+ClientMapper ..> ClientDTO
+ClientMapper ..> Client : creates
+
+RepositoryFactory .> ClientRepository
+ClientRepository -> "   * " Client : records
+@enduml

@@ -1,0 +1,38 @@
+@startuml
+autoactivate on
+autonumber
+
+participant "<USX>Controller" as CTRL
+participant "App" as APP
+participant "appInstance:App" as APPOBJ
+participant "cfgReader:ConfigFileReader" as READER
+participant "cfgOptions:ConfigObject" as CFG
+participant "factory:MemoryRepositoryFactory" as MEM_FACTORY
+participant "factory:MSSQLServerRepositoryFactory" as SQL_FACTORY
+
+activate CTRL
+
+CTRL -> APP : getInstance()
+
+opt appInstance == null
+    APP --> APPOBJ** : create()
+    activate APPOBJ
+    APPOBJ --> READER** : create()
+    APPOBJ -> READER : read_config("config.ini")
+    READER --> CFG** : create()
+    READER --> APPOBJ : cfgOptions
+
+    alt cfgOptions.persistenceMode == "memory"
+        APPOBJ --> MEM_FACTORY** : create()
+    else cfgOptions.persistenceMode == "MSSQLServer"
+        APPOBJ --> SQL_FACTORY** : create()
+    else
+        note over APPOBJ : Additional persistence options (e.g., Oracle, NoSQL) can be plugged in here.
+    end
+
+    deactivate APPOBJ
+end
+
+APP --> CTRL : appInstance
+note over CTRL, SQL_FACTORY : Further interactions between the controller and the domain layer.
+@enduml

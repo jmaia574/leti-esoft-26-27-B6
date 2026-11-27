@@ -1,0 +1,18 @@
+@startuml
+autoactivate on
+autonumber
+
+actor "Laboratory\nReceptionist" as Receptionist
+participant ":System" as System
+
+activate Receptionist
+
+Receptionist -> System : asks to register a new client
+System --> Receptionist : requests data (name, citizenCardNumber, nhsNumber,\nbirthDate, sex, tif, phoneNumber, email)
+
+Receptionist -> System : types requested data
+System --> Receptionist : shows all data and requests confirmation
+
+Receptionist -> System : confirms the data
+System --> Receptionist : informs operation success
+@enduml

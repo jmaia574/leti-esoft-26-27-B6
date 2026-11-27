@@ -91,6 +91,7 @@ class Report
 class Notification
 
 ' Clients, prescriptions, tests and test definitions
+Receptionist "1" -- "0..*" Client : registers >
 Client "1" -- "0..*" LabOrder : submits >
 Client "1" -- "0..*" RegisteredTest : is associated with >
 Receptionist "1" -- "0..*" RegisteredTest : registers >
@@ -163,6 +164,14 @@ parameter associations are configured.
 Use in a Registered Test requires associations
 covering the prescribed parameters.
 The configuration operation is not implemented.
+end note
+
+note right of Client
+US20 and US30 share this Client concept.
+citizenCardNumber, nhsNumber and
+taxIdentificationNumber (TIF) are unique
+official identifiers (read-only in US30).
+sex is optional; all other fields are mandatory.
 end note
 
 @enduml

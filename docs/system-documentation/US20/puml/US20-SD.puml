@@ -1,0 +1,64 @@
+@startuml
+autoactivate on
+autonumber
+
+actor "Laboratory\nReceptionist" as User
+participant ":RegisterClientView" as View
+participant "dto:ClientDTO" as DTO
+participant ":RegisterClientController" as Ctrl
+participant App
+participant "app:App" as AppInstance
+participant "factory\n:RepositoryFactory" as Factory
+participant "repo\n:ClientRepository" as Repo
+participant "service\n:ClientService" as Service
+participant ClientMapper
+participant "client:Client" as Client
+
+activate User
+
+User -> View : asks to register a new client
+View --> User : requests data (name, citizenCardNumber, nhsNumber,\nbirthDate, sex, tif, phoneNumber, email)
+
+User -> View : types requested data
+View --> DTO** : create(name, citizenCardNumber, nhsNumber,\nbirthDate, sex, tif, phoneNumber, email)
+View --> Ctrl** : create(userToken)
+View -> Ctrl : createClient(dto)
+
+Ctrl -> App : getInstance()
+App --> Ctrl : app
+Ctrl -> AppInstance : getClientService()
+AppInstance -> Factory : getClientRepository()
+Factory --> AppInstance : repo
+AppInstance --> Service** : create(repo)
+AppInstance --> Ctrl : service
+
+Ctrl -> Service : create(dto)
+Service -> ClientMapper : toModel(dto)
+ClientMapper --> Client** : create(name, citizenCardNumber, nhsNumber,\nbirthDate, sex, tif, phoneNumber, email)
+activate Client
+Client -> Client : validate(...)
+Client --> Client : ok
+||1||
+deactivate Client
+ClientMapper --> Service : client
+Service --> Ctrl : client
+Ctrl --> View : ok
+View --> User : shows all data and requests confirmation
+
+User -> View : confirms the data
+View -> Ctrl : saveCreatedClient()
+Ctrl -> Service : addOrUpdate(client)
+Service -> Service : validate(client)
+Service -> Repo : getById(citizenCardNumber)
+Repo --> Service : nullopt
+Service -> Repo : getByNhsNumber(nhsNumber)
+Repo --> Service : nullopt
+Service -> Repo : getByTaxIdentificationNumber(tif)
+Repo --> Service : nullopt
+Service --> Service : ok
+Service -> Repo : save(client)
+Repo --> Service : ok
+Service --> Ctrl : ok
+Ctrl --> View : ok
+View --> User : informs operation success
+@enduml

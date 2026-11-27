@@ -1,0 +1,21 @@
+@startuml
+hide methods
+hide circle
+skinparam classAttributeIconSize 0
+
+class "Laboratory\nReceptionist" {
+}
+
+class Client {
+    name
+    citizenCardNumber
+    nhsNumber
+    birthDate
+    sex
+    taxIdentificationNumber
+    phoneNumber
+    email
+}
+
+"Laboratory\nReceptionist" "1   " - "   0..*" Client : registers >
+@enduml
