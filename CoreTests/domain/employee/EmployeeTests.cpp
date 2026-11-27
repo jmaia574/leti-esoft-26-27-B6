@@ -21,7 +21,7 @@ Employee employee(
         L"Receptionist"
 );
 
-EXPECT_EQ(employee.getCode(), L"EMP01");
+EXPECT_EQ(employee.getID(), L"EMP01");
 EXPECT_EQ(employee.getName(), L"John Smith");
 EXPECT_EQ(employee.getRole(), L"Receptionist");
 }
@@ -82,7 +82,7 @@ std::vector<Employee> result =
         repository.findByRole(L"Receptionist");
 
 ASSERT_EQ(result.size(), 1);
-EXPECT_EQ(result[0].getCode(), L"EMP01");
+EXPECT_EQ(result[0].getID(), L"EMP01");
 EXPECT_EQ(result[0].getName(), L"John Smith");
 }
 
@@ -112,8 +112,8 @@ std::vector<Employee> result =
 
 ASSERT_EQ(result.size(), 2);
 
-EXPECT_EQ(result[0].getCode(), L"EMP01");
-EXPECT_EQ(result[1].getCode(), L"EMP02");
+EXPECT_EQ(result[0].getID(), L"EMP01");
+EXPECT_EQ(result[1].getID(), L"EMP02");
 }
 
 TEST(EmployeeRepositoryTests, ReturnsEmptyListForUnknownRole) {

@@ -1,25 +1,28 @@
 #include <locale>
 #include <algorithm>
+#include <stdexcept>
 #include "headers/domain/shared/StringUtils.h"
 
 wstring StringUtils::toUpperCase(const wstring &value) {
-    //  Assuming your system is already in UTF-8
-    std::locale::global(std::locale(""));  // (*)
-    // Otherwise you have to change to an UTF-8 locale you actually have on your platform
-    // E.g.: std::locale::global(std::locale("en_US.UTF8"));
+    try {
+        std::locale::global(std::locale(""));
+    } catch (const std::runtime_error &) {
+        // Fallback safely when the default platform locale is unavailable (e.g., Windows MinGW)
+    }
     wstring copy = value;
-    for (int x=0; x < value.size(); x++)
+    for (size_t x = 0; x < value.size(); x++)
         copy[x] = towupper(value[x]);
     return copy;
 }
 
 wstring StringUtils::toLowerCase(const wstring &value) {
-    //  Assuming your system is already in UTF-8
-    std::locale::global(std::locale(""));  // (*)
-    // Otherwise you have to change to an UTF-8 locale you actually have on your platform
-    // E.g.: std::locale::global(std::locale("en_US.UTF8"));
+    try {
+        std::locale::global(std::locale(""));
+    } catch (const std::runtime_error &) {
+        // Fallback safely when the default platform locale is unavailable (e.g., Windows MinGW)
+    }
     wstring copy = value;
-    for (int x=0; x < value.size(); x++)
+    for (size_t x = 0; x < value.size(); x++)
         copy[x] = towlower(value[x]);
     return copy;
 }

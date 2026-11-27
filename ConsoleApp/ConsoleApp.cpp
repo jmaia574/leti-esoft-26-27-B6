@@ -263,7 +263,7 @@ void listEmployeesByRole(const ListEmployeesByRole& service) {
     for (const Employee& employee : employees) {
 
         std::wcout << L"\n-----------------------------\n";
-        std::wcout << L"Code: " << employee.getCode() << L"\n";
+        std::wcout << L"ID: " << employee.getID() << L"\n";
         std::wcout << L"Name: " << employee.getName() << L"\n";
         std::wcout << L"Role: " << employee.getRole() << L"\n";
     }

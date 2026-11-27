@@ -11,7 +11,7 @@
 bool EmployeeRepository::add(const Employee& employee) {
 
     // Prevent duplicate employee codes.
-    if (existsByCode(employee.getCode())) {
+    if (existsByCode(employee.getID())) {
         return false;
     }
 
@@ -39,7 +39,7 @@ bool EmployeeRepository::existsByCode(
         const std::wstring& code
 ) const {
     for (const Employee& employee : employees) {
-        if (employee.getCode() == code) {
+        if (employee.getID() == code) {
             return true;
         }
     }
