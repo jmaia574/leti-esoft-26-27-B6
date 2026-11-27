@@ -4,6 +4,7 @@
 // US10 - Register Test Type
 // US11 - Register Parameter
 // US13 - List Employees by Role
+// US20 - Register Client
 // LETI-ESOFT 2026/2027 - Team B6
 //
 
@@ -20,6 +21,8 @@
 #include "presentation/RegisterTestTypeView.h"
 #include "domain/employee/EmployeeRepository.h"
 #include "domain/employee/ListEmployeesByRole.h"
+#include "domain/shared/StringUtils.h"
+#include "views/RegisterClientView.h"
 
 // =====================================================
 // Shared console utilities
@@ -64,31 +67,26 @@ void registerParameter(RegisterParameter& service) {
 
     std::wcout << L"\n===== US11 - REGISTER PARAMETER =====\n";
 
-    // Parameter ID
     std::wcout << L"ID: ";
     if (!std::getline(std::wcin, ID)) {
         return;
     }
 
-    // Parameter name
     std::wcout << L"Name: ";
     if (!std::getline(std::wcin, name)) {
         return;
     }
 
-    // Parameter description
     std::wcout << L"Description: ";
     if (!std::getline(std::wcin, description)) {
         return;
     }
 
-    // Metric
     std::wcout << L"Metric: ";
     if (!std::getline(std::wcin, metric)) {
         return;
     }
 
-    // Explicit metric classification
     std::wcout << L"\nMetric type:\n";
     std::wcout << L"1 - Numeric\n";
     std::wcout << L"2 - Qualitative\n";
@@ -102,10 +100,8 @@ void registerParameter(RegisterParameter& service) {
 
     if (option == L"1") {
         metricType = MetricType::Numeric;
-
     } else if (option == L"2") {
         metricType = MetricType::Qualitative;
-
     } else {
         std::wcout << L"Invalid metric type.\n";
         return;
@@ -114,12 +110,7 @@ void registerParameter(RegisterParameter& service) {
     std::optional<double> minimum;
     std::optional<double> maximum;
 
-    // =====================================================
-    // Mandatory reference values for Numeric metrics
-    // =====================================================
-
     if (metricType == MetricType::Numeric) {
-
         std::wcout
             << L"\nNumeric parameters require both "
             << L"minimum and maximum reference values.\n";
@@ -127,90 +118,41 @@ void registerParameter(RegisterParameter& service) {
         double minValue;
         double maxValue;
 
-        // Minimum reference value
-        if (!readDouble(
-                L"Minimum reference value: ",
-                minValue)) {
-
-            std::wcout
-                << L"\nRegistration failed: "
-                << L"Invalid minimum reference value.\n";
-
+        if (!readDouble(L"Minimum reference value: ", minValue)) {
+            std::wcout << L"\nRegistration failed: Invalid minimum reference value.\n";
             return;
         }
 
-        // Maximum reference value
-        if (!readDouble(
-                L"Maximum reference value: ",
-                maxValue)) {
-
-            std::wcout
-                << L"\nRegistration failed: "
-                << L"Invalid maximum reference value.\n";
-
+        if (!readDouble(L"Maximum reference value: ", maxValue)) {
+            std::wcout << L"\nRegistration failed: Invalid maximum reference value.\n";
             return;
         }
 
-        // Validate reference interval
         if (minValue > maxValue) {
-
-            std::wcout
-                << L"\nRegistration failed: "
-                << L"Minimum reference value cannot "
-                << L"exceed maximum reference value.\n";
-
+            std::wcout << L"\nRegistration failed: Minimum reference value cannot exceed maximum reference value.\n";
             return;
         }
 
         minimum = minValue;
         maximum = maxValue;
-
     } else {
-
-        // Qualitative metrics cannot have numeric reference values.
-        std::wcout
-            << L"\nQualitative metric selected. "
-            << L"No numeric reference values required.\n";
+        std::wcout << L"\nQualitative metric selected. No numeric reference values required.\n";
     }
 
-    // =====================================================
-    // Register parameter
-    // =====================================================
-
     try {
-        bool success = service.execute(
-            ID,
-            name,
-            description,
-            metric,
-            metricType,
-            minimum,
-            maximum
-        );
+        bool success = service.execute(ID, name, description, metric, metricType, minimum, maximum);
 
         if (success) {
-
-            std::wcout
-                << L"\nParameter registered successfully!\n";
-
+            std::wcout << L"\nParameter registered successfully!\n";
         } else {
-
-            std::wcout
-                << L"\nError: Parameter ID already exists.\n";
+            std::wcout << L"\nError: Parameter ID already exists.\n";
         }
-
     } catch (const std::invalid_argument& exception) {
-
-        std::wcout
-            << L"\nRegistration failed: ";
-
-        // Exception messages are ASCII in our domain validation.
+        std::wcout << L"\nRegistration failed: ";
         const std::string message = exception.what();
-
         for (char character : message) {
             std::wcout << static_cast<wchar_t>(character);
         }
-
         std::wcout << L'\n';
     }
 }
@@ -231,7 +173,6 @@ void listEmployeesByRole(const ListEmployeesByRole& service) {
     std::wstring role;
 
     std::wcout << L"\n===== US13 - LIST EMPLOYEES BY ROLE =====\n";
-
     std::wcout << L"Enter employee role: ";
 
     if (!std::getline(std::wcin, role)) {
@@ -239,29 +180,22 @@ void listEmployeesByRole(const ListEmployeesByRole& service) {
     }
 
     if (role.empty()) {
-        std::wcout
-            << L"\nError: Employee role cannot be empty.\n";
+        std::wcout << L"\nError: Employee role cannot be empty.\n";
         return;
     }
 
-    // Retrieve employees matching the selected role.
     std::vector<Employee> employees = service.execute(role);
 
     if (employees.empty()) {
-
-        std::wcout
-            << L"\nNo employees found for the selected role.\n";
-
+        std::wcout << L"\nNo employees found for the selected role.\n";
         return;
     }
 
     std::wcout << L"\n===== EMPLOYEES =====\n";
     std::wcout << L"Role: " << role << L"\n";
-    std::wcout << L"Total employees: "
-               << employees.size() << L"\n";
+    std::wcout << L"Total employees: " << employees.size() << L"\n";
 
     for (const Employee& employee : employees) {
-
         std::wcout << L"\n-----------------------------\n";
         std::wcout << L"ID: " << employee.getID() << L"\n";
         std::wcout << L"Name: " << employee.getName() << L"\n";
@@ -272,11 +206,65 @@ void listEmployeesByRole(const ListEmployeesByRole& service) {
 }
 
 // =====================================================
+// Role-based submenus (Simulated Authentication)
+// =====================================================
+
+void showAdministratorMenu(RegisterTestTypeView& registerTestTypeView,
+                           RegisterParameter& registerParameterService,
+                           const ListEmployeesByRole& listEmployeesService) {
+    std::wstring option;
+    do {
+        std::wcout << L"\n===== ADMINISTRATOR MENU =====\n";
+        std::wcout << L"1 - Register Test Type (US10)\n";
+        std::wcout << L"2 - Register Parameter (US11)\n";
+        std::wcout << L"3 - List Employees by Role (US13)\n";
+        std::wcout << L"0 - Return\n";
+        std::wcout << L"Choose an option: ";
+
+        if (!std::getline(std::wcin, option)) {
+            break;
+        }
+        option = StringUtils::trim(option);
+
+        if (option == L"1") {
+            registerTestType(registerTestTypeView);
+        } else if (option == L"2") {
+            registerParameter(registerParameterService);
+        } else if (option == L"3") {
+            listEmployeesByRole(listEmployeesService);
+        } else if (option != L"0") {
+            std::wcout << L"Invalid option.\n";
+        }
+    } while (option != L"0");
+}
+
+void showReceptionistMenu() {
+    std::wstring option;
+    do {
+        std::wcout << L"\n===== LABORATORY RECEPTIONIST MENU =====\n";
+        std::wcout << L"1 - Register a Client (US20)\n";
+        std::wcout << L"0 - Return\n";
+        std::wcout << L"Choose an option: ";
+
+        if (!std::getline(std::wcin, option)) {
+            break;
+        }
+        option = StringUtils::trim(option);
+
+        if (option == L"1") {
+            RegisterClientView view(L"RECEPTIONIST");
+            view.show();
+        } else if (option != L"0") {
+            std::wcout << L"Invalid option.\n";
+        }
+    } while (option != L"0");
+}
+
+// =====================================================
 // Main application
 // =====================================================
 
 int main() {
-
     // US10 - Test-type registration
     RegisterTestTypeController registerTestTypeController;
     RegisterTestTypeView registerTestTypeView(registerTestTypeController);
@@ -292,39 +280,27 @@ int main() {
     std::wstring option;
 
     do {
-
-        std::wcout << L"\n========== UKLABSMS ==========\n";
-        std::wcout << L"1 - Register Test Type (US10)\n";
-        std::wcout << L"2 - Register Parameter (US11)\n";
-        std::wcout << L"3 - List Employees by Role (US13)\n";
+        std::wcout << L"\n========== UKLABSMS CONSOLE APP ==========\n";
+        std::wcout << L"Simulated authentication - select your role:\n";
+        std::wcout << L"1 - Administrator (US10, US11, US13)\n";
+        std::wcout << L"2 - Laboratory Receptionist (US20)\n";
         std::wcout << L"0 - Exit\n";
         std::wcout << L"Choose an option: ";
 
         if (!std::getline(std::wcin, option)) {
             break;
         }
+        option = StringUtils::trim(option);
 
         if (option == L"1") {
-
-            registerTestType(registerTestTypeView);
-
+            showAdministratorMenu(registerTestTypeView, registerParameterService, listEmployeesService);
         } else if (option == L"2") {
-
-            registerParameter(registerParameterService);
-
-        } else if (option == L"3") {
-
-            listEmployeesByRole(listEmployeesService);
-
+            showReceptionistMenu();
         } else if (option == L"0") {
-
             std::wcout << L"Exiting application...\n";
-
         } else {
-
             std::wcout << L"Invalid option.\n";
         }
-
     } while (option != L"0");
 
     return 0;
