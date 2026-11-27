@@ -7,6 +7,19 @@ add_library(Core
         sources/domain/shared/Result.cpp
         sources/domain/shared/StringUtils.cpp
 
+        # Sprint 3 - Base Domain Model & Persistence Architecture
+        headers/application/ConfigFileReader.h
+        headers/domain/model/EntityId.h
+        sources/domain/model/EntityId.cpp
+        headers/domain/model/Entity.h
+        headers/domain/repositories/Repository.h
+        headers/domain/repositories/RepositoryFactory.h
+        headers/infrastructure/memory/MemoryRepository.h
+        headers/infrastructure/memory/MemoryRepositoryFactory.h
+        sources/infrastructure/memory/MemoryRepositoryFactory.cpp
+        headers/controllers/ui/AuthController.h
+        sources/controllers/ui/AuthController.cpp
+
         # US11 - Register Parameter
         headers/domain/parameter/Parameter.h
         sources/domain/parameter/Parameter.cpp
@@ -34,6 +47,21 @@ add_library(Core
         sources/domain/employee/EmployeeRepository.cpp
         headers/domain/employee/ListEmployeesByRole.h
         sources/domain/employee/ListEmployeesByRole.cpp
+
+        # US20 - Register Client
+        headers/domain/model/ClientId.h
+        headers/domain/model/Client.h
+        sources/domain/model/Client.cpp
+        headers/domain/dto/ClientDTO.h
+        headers/domain/mappers/ClientMapper.h
+        sources/domain/mappers/ClientMapper.cpp
+        headers/domain/repositories/ClientRepository.h
+        headers/infrastructure/memory/MemoryClientRepository.h
+        sources/infrastructure/memory/MemoryClientRepository.cpp
+        headers/domain/services/ClientService.h
+        sources/domain/services/ClientService.cpp
+        headers/controllers/ui/RegisterClientController.h
+        sources/controllers/ui/RegisterClientController.cpp
 )
 
 # Make Core headers available to this library and its consumers
