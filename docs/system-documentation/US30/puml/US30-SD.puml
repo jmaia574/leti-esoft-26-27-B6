@@ -26,7 +26,7 @@ participant "client:Client" as DomainClient
 participant "dto:ClientDTO" as DTO
 
 ' =====================================================
-' 1. REQUEST PERSONAL DATA UPDATE
+' 1. REQUEST TO UPDATE PERSONAL DATA
 ' =====================================================
 
 Client -> View : asks to update personal data
@@ -52,12 +52,15 @@ Repository --> Service : client
 
 Service --> Controller : client
 
+' =====================================================
+' 2. CONVERT CLIENT TO DTO
+' =====================================================
+
 Controller -> Mapper : toDTO(client)
 
-create DTO
-Mapper -> DTO : create(client personal data)
-
+Mapper -> DTO : represents converted Client data
 DTO --> Mapper : dto
+
 Mapper --> Controller : dto
 
 Controller --> View : dto
@@ -65,19 +68,19 @@ Controller --> View : dto
 View --> Client : shows current personal data\nand requests updated values
 
 ' =====================================================
-' 2. ENTER UPDATED PERSONAL DATA
+' 3. PROVIDE UPDATED INFORMATION
 ' =====================================================
 
 Client -> View : provides updated personal data
 
-View -> View : prepares updated DTO\nkeeping unchanged fields
+View -> View : prepares updated DTO\npreserving unchanged fields
 
 View --> Client : shows preview of updated data\nand requests confirmation
 
 Client -> View : confirms the changes
 
 ' =====================================================
-' 3. REQUEST UPDATE
+' 4. EXECUTE UPDATE
 ' =====================================================
 
 View -> Controller : updateClientData(updatedDTO)
@@ -86,18 +89,14 @@ Controller -> Controller : resolveService()
 
 Controller -> Service : updatePersonalData(userToken, updatedDTO)
 
-' =====================================================
-' 4. FIND REGISTERED CLIENT
-' =====================================================
-
 Service -> Repository : getById(userToken)
 Repository --> Service : client
 
-' =====================================================
-' 5. UPDATE PERSONAL DATA
-' =====================================================
+Service -> Service : preserves original editable values
 
-Service -> Service : stores original editable values
+' =====================================================
+' 5. UPDATE DOMAIN ENTITY
+' =====================================================
 
 Service -> Mapper : updateModel(client, updatedDTO)
 
@@ -108,7 +107,7 @@ DomainClient --> Mapper : Result::OK()
 Mapper --> Service : Result::OK()
 
 ' =====================================================
-' 6. SAVE UPDATED CLIENT
+' 6. PERSIST CHANGES
 ' =====================================================
 
 Service -> Repository : save(client)

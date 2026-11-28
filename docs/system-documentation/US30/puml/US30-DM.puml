@@ -1,17 +1,14 @@
 @startuml
 
-title US30 - Update Client Personal Data\nDomain Model (DM)
-
-skinparam backgroundColor #FFFFFF
-skinparam shadowing false
-skinparam classAttributeIconSize 0
-skinparam classBorderColor #2563EB
-skinparam classBackgroundColor #EFF6FF
-skinparam ArrowColor #475569
-skinparam NoteBackgroundColor #FFF9E6
+title US30 - Update Client Personal Data
+title Domain Model (DM)
 
 hide methods
 hide circle
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam classAttributeIconSize 0
 
 class Client {
     name
@@ -25,14 +22,14 @@ class Client {
 }
 
 note right of Client
-  US30 allows the Client to update:
+  Editable personal data:
   - Name
-  - Date of birth
+  - Date of Birth
   - Sex
-  - Phone number
-  - E-mail
+  - Phone Number
+  - E-mail Address
 
-  Identification information remains unchanged:
+  Non-editable identifiers:
   - Citizen Card Number
   - NHS Number
   - Tax Identification Number

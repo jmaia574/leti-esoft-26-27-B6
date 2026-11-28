@@ -10,10 +10,10 @@ hide circle
 left to right direction
 
 ' =====================================================
-' USER INTERFACE
+' PRESENTATION LAYER
 ' =====================================================
 
-class BaseAuthView {
+abstract class BaseAuthView {
 }
 
 class UpdateClientDataView {
@@ -22,7 +22,11 @@ class UpdateClientDataView {
     # renderBody(): int
 }
 
-class AuthController {
+' =====================================================
+' CONTROLLER LAYER
+' =====================================================
+
+abstract class AuthController {
     # userToken: wstring
 }
 
@@ -40,12 +44,13 @@ class UpdateClientDataController {
 ' =====================================================
 
 class App {
+    - repoFactory: shared_ptr<RepositoryFactory>
     + {static} getInstance(): App
     + getClientService(): shared_ptr<ClientService>
 }
 
 ' =====================================================
-' SERVICE
+' DOMAIN SERVICE
 ' =====================================================
 
 class ClientService {
@@ -80,8 +85,11 @@ class ClientMapper {
 }
 
 ' =====================================================
-' DOMAIN
+' DOMAIN ENTITY
 ' =====================================================
+
+class ClientId {
+}
 
 class Client {
     - name: wstring
@@ -91,22 +99,30 @@ class Client {
     - taxIdentificationNumber: wstring
     - phoneNumber: wstring
     - email: wstring
+
     + getName(): wstring
     + getCitizenCardNumber(): wstring
+    + getNhsNumber(): wstring
     + getBirthDate(): wstring
     + getSex(): wstring
+    + getTaxIdentificationNumber(): wstring
     + getPhoneNumber(): wstring
     + getEmail(): wstring
-    + updatePersonalData(name, birthDate, sex, phone, email): Result
+
+    + updatePersonalData(name, birthDate, sex, phoneNumber, email): Result
 }
 
 ' =====================================================
-' REPOSITORY
+' REPOSITORY AND FACTORY
 ' =====================================================
 
 interface ClientRepository {
     + getById(cc: wstring): optional<shared_ptr<Client>>
     + save(client: shared_ptr<Client>): Result
+}
+
+interface RepositoryFactory {
+    + getClientRepository(): shared_ptr<ClientRepository>
 }
 
 ' =====================================================
@@ -119,7 +135,7 @@ AuthController <|-- UpdateClientDataController
 
 UpdateClientDataView *-- UpdateClientDataController : owns
 
-UpdateClientDataView ..> ClientDTO : reads / updates
+UpdateClientDataView ..> ClientDTO : handles
 
 UpdateClientDataController --> ClientService : uses
 
@@ -129,18 +145,22 @@ UpdateClientDataController ..> ClientMapper : converts
 
 UpdateClientDataController ..> ClientDTO : transfers
 
+App --> RepositoryFactory : uses
+
 App ..> ClientService : provides
 
 ClientService --> ClientRepository : uses
 
-ClientService ..> ClientMapper : updates
-
 ClientService ..> ClientDTO : receives
 
-ClientMapper ..> Client : maps / updates
+ClientService ..> ClientMapper : delegates mapping
 
 ClientMapper ..> ClientDTO : converts
 
+ClientMapper ..> Client : updates
+
 ClientRepository --> Client : stores
+
+Client --> ClientId : identifies
 
 @enduml
