@@ -1,13 +1,17 @@
 project(Core)
 
 add_library(Core
-        # Shared components
+        # =====================================================
+        # Shared Components
+        # =====================================================
         headers/domain/shared/Result.h
         headers/domain/shared/StringUtils.h
         sources/domain/shared/Result.cpp
         sources/domain/shared/StringUtils.cpp
 
+        # =====================================================
         # Sprint 3 - Base Domain Model & Persistence Architecture
+        # =====================================================
         headers/application/ConfigFileReader.h
         headers/domain/model/EntityId.h
         sources/domain/model/EntityId.cpp
@@ -20,7 +24,9 @@ add_library(Core
         headers/controllers/ui/AuthController.h
         sources/controllers/ui/AuthController.cpp
 
+        # =====================================================
         # US11 - Register Parameter
+        # =====================================================
         headers/domain/parameter/Parameter.h
         sources/domain/parameter/Parameter.cpp
         headers/domain/parameter/ParameterRepository.h
@@ -28,7 +34,9 @@ add_library(Core
         headers/domain/parameter/RegisterParameter.h
         sources/domain/parameter/RegisterParameter.cpp
 
+        # =====================================================
         # US10 - Register Test Type
+        # =====================================================
         headers/domain/testType/TestType.h
         sources/domain/testType/TestType.cpp
         headers/domain/testType/TestTypeContainer.h
@@ -40,7 +48,9 @@ add_library(Core
         headers/presentation/RegisterTestTypeView.h
         sources/presentation/RegisterTestTypeView.cpp
 
+        # =====================================================
         # US13 - List Employees by Role
+        # =====================================================
         headers/domain/employee/Employee.h
         sources/domain/employee/Employee.cpp
         headers/domain/employee/EmployeeRepository.h
@@ -48,7 +58,9 @@ add_library(Core
         headers/domain/employee/ListEmployeesByRole.h
         sources/domain/employee/ListEmployeesByRole.cpp
 
+        # =====================================================
         # US20 - Register Client
+        # =====================================================
         headers/domain/model/ClientId.h
         headers/domain/model/Client.h
         sources/domain/model/Client.cpp
@@ -62,6 +74,12 @@ add_library(Core
         sources/domain/services/ClientService.cpp
         headers/controllers/ui/RegisterClientController.h
         sources/controllers/ui/RegisterClientController.cpp
+
+        # =====================================================
+        # US30 - Update Client Personal Data
+        # =====================================================
+        headers/controllers/ui/UpdateClientDataController.h
+        sources/controllers/ui/UpdateClientDataController.cpp
 )
 
 # Make Core headers available to this library and its consumers

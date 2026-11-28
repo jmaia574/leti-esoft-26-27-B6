@@ -19,6 +19,7 @@ private:
     wstring email;
 
     static wstring normalizeSex(const wstring &sex);
+
     void validate(const wstring &name,
                   const wstring &nhsNumber,
                   const wstring &birthDate,
@@ -49,6 +50,25 @@ public:
     bool hasCitizenCardNumber(const wstring &citizenCardNumber) const;
     bool hasNhsNumber(const wstring &nhsNumber) const;
     bool hasTaxIdentificationNumber(const wstring &taxIdentificationNumber) const;
+
+    // =====================================================
+    // US30 - Update Client Personal Data
+    // =====================================================
+    // Only personal data can be updated.
+    // Official identifiers remain read-only.
+    //
+    // All fields are validated before any changes are made.
+    // =====================================================
+
+    Result updatePersonalData(const wstring &newName,
+                              const wstring &newBirthDate,
+                              const wstring &newSex,
+                              const wstring &newPhoneNumber,
+                              const wstring &newEmail);
+
+    // =====================================================
+    // Client Validation
+    // =====================================================
 
     static bool isValidName(const wstring &name);
     static bool isValidCitizenCardNumber(const wstring &citizenCardNumber);

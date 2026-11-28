@@ -5,6 +5,7 @@
 #include <memory>
 #include <optional>
 #include <string>
+
 #include "domain/dto/ClientDTO.h"
 #include "domain/model/Client.h"
 #include "domain/repositories/ClientRepository.h"
@@ -22,13 +23,32 @@ public:
     explicit ClientService(shared_ptr<ClientRepository> repo);
     virtual ~ClientService() = default;
 
+    // =====================================================
     // US20 - Register Client
+    // =====================================================
+
     virtual shared_ptr<Client> create(const ClientDTO &dto);
+
     virtual Result addOrUpdate(shared_ptr<Client> obj);
 
-    // Shared queries
-    virtual optional<shared_ptr<Client>> getByCitizenCardNumber(const wstring &citizenCardNumber);
+    // =====================================================
+    // Shared Queries
+    // =====================================================
+
+    virtual optional<shared_ptr<Client>> getByCitizenCardNumber(
+        const wstring &citizenCardNumber
+    );
+
     virtual list<shared_ptr<Client>> getAll();
+
+    // =====================================================
+    // US30 - Update Client Personal Data
+    // =====================================================
+
+    virtual Result updatePersonalData(
+        const wstring &citizenCardNumber,
+        const ClientDTO &dto
+    );
 };
 
 #endif // LETI_ESOFT_26_27_B6_CLIENTSERVICE_H
