@@ -47,15 +47,21 @@ class MemoryRepositoryFactory {
 }
 
 ' =====================================================
-' REPOSITORY
+' REPOSITORY ABSTRACTIONS
 ' =====================================================
 
 interface ClientRepository {
     + getById(cc: wstring): optional<shared_ptr<Client>>
     + getByNhsNumber(nhs: wstring): optional<shared_ptr<Client>>
     + getByTaxIdentificationNumber(tif: wstring): optional<shared_ptr<Client>>
-    + save(client: shared_ptr<Client>): Result
 }
+
+abstract class "MemoryRepository<Client, ClientId>" as MemoryRepository {
+}
+
+' =====================================================
+' CONCRETE REPOSITORY
+' =====================================================
 
 class MemoryClientRepository {
     + MemoryClientRepository()
@@ -72,13 +78,22 @@ class MemoryClientRepository {
 class Client {
 }
 
+class ClientId {
+}
+
 ' =====================================================
-' RELATIONSHIPS
+' INHERITANCE AND IMPLEMENTATION
 ' =====================================================
 
 RepositoryFactory <|.. MemoryRepositoryFactory
 
 ClientRepository <|.. MemoryClientRepository
+
+MemoryRepository <|-- MemoryClientRepository
+
+' =====================================================
+' ASSOCIATIONS AND DEPENDENCIES
+' =====================================================
 
 App --> RepositoryFactory : uses
 
@@ -92,29 +107,35 @@ ClientService --> ClientRepository : uses
 
 MemoryClientRepository --> Client : stores
 
+MemoryRepository ..> Client : manages
+
+MemoryRepository ..> ClientId : identifies by
+
 ' =====================================================
 ' ARCHITECTURAL NOTES
 ' =====================================================
 
 note bottom of RepositoryFactory
 Abstract Factory:
-Allows the application to obtain
-repositories through a common interface.
+Provides repositories through
+a common interface.
 end note
 
 note bottom of ClientRepository
 Repository abstraction:
-ClientService does not depend
-directly on MemoryClientRepository.
+ClientService is independent
+of concrete persistence classes.
 end note
 
 note bottom of MemoryClientRepository
-Current implementation:
-In-memory persistence.
+Current persistence implementation:
 
-Other implementations may be
-introduced without changing
-the ClientService interface.
+MemoryClientRepository inherits from:
+- ClientRepository
+- MemoryRepository<Client, ClientId>
+
+It provides the persistence operations
+required by the ClientService.
 end note
 
 @enduml
