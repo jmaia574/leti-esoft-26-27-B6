@@ -59,6 +59,23 @@ add_library(Core
         sources/domain/employee/ListEmployeesByRole.cpp
 
         # =====================================================
+        # US14 - Register Clinical Analysis Laboratory
+        # =====================================================
+        headers/domain/model/ClinicalAnalysisLaboratoryId.h
+        headers/domain/model/ClinicalAnalysisLaboratory.h
+        sources/domain/model/ClinicalAnalysisLaboratory.cpp
+        headers/domain/dto/ClinicalAnalysisLaboratoryDTO.h
+        headers/domain/mappers/ClinicalAnalysisLaboratoryMapper.h
+        sources/domain/mappers/ClinicalAnalysisLaboratoryMapper.cpp
+        headers/domain/repositories/ClinicalAnalysisLaboratoryRepository.h
+        headers/infrastructure/memory/MemoryClinicalAnalysisLaboratoryRepository.h
+        sources/infrastructure/memory/MemoryClinicalAnalysisLaboratoryRepository.cpp
+        headers/domain/services/ClinicalAnalysisLaboratoryService.h
+        sources/domain/services/ClinicalAnalysisLaboratoryService.cpp
+        headers/controllers/ui/RegisterClinicalAnalysisLaboratoryController.h
+        sources/controllers/ui/RegisterClinicalAnalysisLaboratoryController.cpp
+
+        # =====================================================
         # US20 - Register Client
         # =====================================================
         headers/domain/model/ClientId.h

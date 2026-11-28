@@ -26,6 +26,12 @@ TestTypeContainer &App::getTestTypeContainer() {
     return this->testTypeContainer;
 }
 
+shared_ptr<ClinicalAnalysisLaboratoryService> App::getClinicalAnalysisLaboratoryService() {
+    return make_shared<ClinicalAnalysisLaboratoryService>(
+            this->repoFactory->getClinicalAnalysisLaboratoryRepository()
+    );
+}
+
 shared_ptr<ClientService> App::getClientService() {
     return make_shared<ClientService>(this->repoFactory->getClientRepository());
 }

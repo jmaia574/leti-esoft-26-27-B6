@@ -1,0 +1,92 @@
+@startuml
+title US14 - Register a Clinical Analysis Laboratory\nClass Diagram (CD)
+
+hide circle
+skinparam classAttributeIconSize 0
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+
+class RegisterClinicalAnalysisLaboratoryView {
+    + RegisterClinicalAnalysisLaboratoryView(wstring userToken)
+    + show() : int
+}
+
+class RegisterClinicalAnalysisLaboratoryController {
+    + RegisterClinicalAnalysisLaboratoryController(wstring userToken)
+    + registerLaboratory(ClinicalAnalysisLaboratoryDTO dto) : Result
+}
+
+class ClinicalAnalysisLaboratoryDTO {
+    + code : wstring
+    + address : wstring
+    + phoneNumber : wstring
+    + email : wstring
+    + openingHour : wstring
+    + closingHour : wstring
+}
+
+class App {
+    - App()
+    + {static} getInstance() : App&
+    + getClinicalAnalysisLaboratoryService() : ClinicalAnalysisLaboratoryService
+}
+
+class ClinicalAnalysisLaboratoryService {
+    + ClinicalAnalysisLaboratoryService(ClinicalAnalysisLaboratoryRepository repo)
+    + create(ClinicalAnalysisLaboratoryDTO dto) : ClinicalAnalysisLaboratory
+    + addOrUpdate(ClinicalAnalysisLaboratory obj) : Result
+    - validate(ClinicalAnalysisLaboratory obj) : Result
+}
+
+class ClinicalAnalysisLaboratoryMapper {
+    + {static} toModel(ClinicalAnalysisLaboratoryDTO dto) : ClinicalAnalysisLaboratory
+    + {static} toDTO(ClinicalAnalysisLaboratory lab) : ClinicalAnalysisLaboratoryDTO
+}
+
+interface ClinicalAnalysisLaboratoryRepository <<interface>> {
+    + save(ClinicalAnalysisLaboratory obj) : Result
+    + getById(wstring code) : optional<ClinicalAnalysisLaboratory>
+    + getByPhoneNumber(wstring phoneNumber) : optional<ClinicalAnalysisLaboratory>
+    + getByEmail(wstring email) : optional<ClinicalAnalysisLaboratory>
+}
+
+interface RepositoryFactory <<interface>> {
+    + getClinicalAnalysisLaboratoryRepository() : ClinicalAnalysisLaboratoryRepository
+}
+
+class ClinicalAnalysisLaboratory {
+    - code : ClinicalAnalysisLaboratoryId
+    - address : wstring
+    - phoneNumber : wstring
+    - email : wstring
+    - openingHour : wstring
+    - closingHour : wstring
+    + ClinicalAnalysisLaboratory(code, address, phoneNumber, email, openingHour, closingHour)
+    + hasCode(wstring code) : bool
+    + hasPhoneNumber(wstring phoneNumber) : bool
+    + hasEmail(wstring email) : bool
+}
+
+RegisterClinicalAnalysisLaboratoryView "1" --> "1" RegisterClinicalAnalysisLaboratoryController
+RegisterClinicalAnalysisLaboratoryView ..> ClinicalAnalysisLaboratoryDTO
+
+RegisterClinicalAnalysisLaboratoryController ..> App
+RegisterClinicalAnalysisLaboratoryController "1" --> "0..1" ClinicalAnalysisLaboratoryService : uses
+RegisterClinicalAnalysisLaboratoryController ..> ClinicalAnalysisLaboratoryDTO
+RegisterClinicalAnalysisLaboratoryController ..> ClinicalAnalysisLaboratory
+
+App "1" --> "1" App : instance
+App "1" --> "1" RepositoryFactory : uses
+App ..> ClinicalAnalysisLaboratoryService : creates
+
+ClinicalAnalysisLaboratoryService "1" --> "1" ClinicalAnalysisLaboratoryRepository : uses
+ClinicalAnalysisLaboratoryService ..> ClinicalAnalysisLaboratoryMapper
+ClinicalAnalysisLaboratoryService ..> ClinicalAnalysisLaboratoryDTO
+ClinicalAnalysisLaboratoryService ..> ClinicalAnalysisLaboratory
+
+ClinicalAnalysisLaboratoryMapper ..> ClinicalAnalysisLaboratoryDTO
+ClinicalAnalysisLaboratoryMapper ..> ClinicalAnalysisLaboratory : creates
+
+RepositoryFactory ..> ClinicalAnalysisLaboratoryRepository
+ClinicalAnalysisLaboratoryRepository "1" --> "0..*" ClinicalAnalysisLaboratory : records
+@enduml

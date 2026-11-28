@@ -5,6 +5,7 @@
 // US10 - Register Test Type
 // US11 - Register Parameter
 // US13 - List Employees by Role
+// US14 - Register Clinical Analysis Laboratory
 // US20 - Register Client
 // US30 - Update Client Personal Data
 // LETI-ESOFT 2026/2027 - Team B6
@@ -24,6 +25,7 @@
 #include "domain/employee/EmployeeRepository.h"
 #include "domain/employee/ListEmployeesByRole.h"
 #include "domain/shared/StringUtils.h"
+#include "views/RegisterClinicalAnalysisLaboratoryView.h"
 #include "views/RegisterClientView.h"
 #include "views/UpdateClientDataView.h"
 
@@ -244,6 +246,7 @@ void showAdministratorMenu(
         std::wcout << L"1 - Register Test Type (US10)\n";
         std::wcout << L"2 - Register Parameter (US11)\n";
         std::wcout << L"3 - List Employees by Role (US13)\n";
+        std::wcout << L"4 - Register Clinical Analysis Laboratory (US14)\n";
         std::wcout << L"0 - Return\n";
         std::wcout << L"Choose an option: ";
 
@@ -261,6 +264,10 @@ void showAdministratorMenu(
 
         } else if (option == L"3") {
             listEmployeesByRole(listEmployeesService);
+
+        } else if (option == L"4") {
+            RegisterClinicalAnalysisLaboratoryView view(L"ADMIN");
+            view.show();
 
         } else if (option != L"0") {
             std::wcout << L"Invalid option.\n";
@@ -399,7 +406,7 @@ int main() {
             << L"Simulated authentication - select your role:\n";
 
         std::wcout
-            << L"1 - Administrator (US10, US11, US13)\n";
+            << L"1 - Administrator (US10, US11, US13, US14)\n";
 
         std::wcout
             << L"2 - Laboratory Receptionist (US20)\n";

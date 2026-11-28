@@ -1,0 +1,66 @@
+@startuml
+title US14 - Register a Clinical Analysis Laboratory\nSequence Diagram (SD)
+
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+
+autoactivate on
+
+actor "Administrator" as User
+participant "view:RegisterClinicalAnalysisLaboratoryView" as View
+participant "controller:RegisterClinicalAnalysisLaboratoryController" as Ctrl
+participant "app:App" as App
+participant "factory:RepositoryFactory" as Factory
+participant "service:ClinicalAnalysisLaboratoryService" as Service
+participant "repo:ClinicalAnalysisLaboratoryRepository" as Repo
+participant "ClinicalAnalysisLaboratoryMapper" as Mapper
+participant "dto:ClinicalAnalysisLaboratoryDTO" as DTO
+participant "lab:ClinicalAnalysisLaboratory" as Lab
+
+activate User
+
+User -> View : asks to register a new clinical analysis laboratory
+View --> User : requests data (code, address, phoneNumber,\nemail, openingHour, closingHour)
+
+User -> View : types requested data
+View -> View : creates dto(code, ..., closingHour)
+View --> View : dto
+View -> Ctrl : registerLaboratory(dto)
+
+Ctrl -> App : getInstance()
+App --> Ctrl : app
+Ctrl -> App : getClinicalAnalysisLaboratoryService()
+App -> Factory : getClinicalAnalysisLaboratoryRepository()
+Factory --> App : repo
+App --> Service** : create(repo)
+App --> Ctrl : service
+
+Ctrl -> Service : create(dto)
+Service -> Mapper : toModel(dto)
+Mapper -> DTO : reads attributes (code, ..., closingHour)
+DTO --> Mapper : data
+Mapper --> Lab** : create(code, address, phoneNumber,\nemail, openingHour, closingHour)
+activate Lab
+Lab -> Lab : validate(...)
+Lab --> Lab : ok
+||1||
+deactivate Lab
+Mapper --> Service : lab
+Service --> Ctrl : lab
+
+Ctrl -> Service : addOrUpdate(lab)
+Service -> Service : validate(lab)
+Service -> Repo : getById(code)
+Repo --> Service : nullopt
+Service -> Repo : getByPhoneNumber(phoneNumber)
+Repo --> Service : nullopt
+Service -> Repo : getByEmail(email)
+Repo --> Service : nullopt
+Service --> Service : ok
+Service -> Repo : save(lab)
+Repo --> Service : ok
+Service --> Ctrl : ok
+Ctrl --> View : ok
+View --> User : informs operation success
+@enduml

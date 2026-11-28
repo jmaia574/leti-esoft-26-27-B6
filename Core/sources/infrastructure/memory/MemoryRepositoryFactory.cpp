@@ -3,3 +3,8 @@
 shared_ptr<ClientRepository> MemoryRepositoryFactory::getClientRepository() {
     return this->clients;
 }
+
+shared_ptr<ClinicalAnalysisLaboratoryRepository>
+MemoryRepositoryFactory::getClinicalAnalysisLaboratoryRepository() {
+    return this->laboratories;
+}

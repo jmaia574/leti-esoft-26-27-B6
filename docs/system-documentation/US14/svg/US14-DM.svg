@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" style="width:507px;height:216px;background:#FFFFFF;" width="507px" height="216px" viewBox="0 0 507 216">
+<g class="title"><text x="117.00" y="23" fill="#000" font-size="14" font-weight="700">US14 - Relevant Domain Model Excerpt</text><text x="185.00" y="40" fill="#000" font-size="14" font-weight="700">Domain Model (DM)</text></g>
+<g class="entity" id="ent_admin"><rect x="12.00" y="111.00" width="112.96" height="34.00" fill="#EFF6FF" style="stroke:#2563EB;stroke-width:0.5;" rx="2.5" ry="2.5"/><text x="26.98" y="129.00" fill="#000" font-size="14">Administrator</text><line x1="13.00" y1="137.00" x2="123.96" y2="137.00" style="stroke:#2563EB;stroke-width:0.5;"/></g>
+<g class="entity" id="ent_lab"><rect x="274.32" y="60.00" width="213.92" height="136.00" fill="#EFF6FF" style="stroke:#2563EB;stroke-width:0.5;" rx="2.5" ry="2.5"/><text x="298.28" y="78.00" fill="#000" font-size="14">ClinicalAnalysisLaboratory</text><line x1="275.32" y1="86.00" x2="487.24" y2="86.00" style="stroke:#2563EB;stroke-width:0.5;"/><text x="282.32" y="104.00" fill="#000" font-size="14">code</text>
+<text x="282.32" y="120.00" fill="#000" font-size="14">address</text>
+<text x="282.32" y="136.00" fill="#000" font-size="14">phoneNumber</text>
+<text x="282.32" y="152.00" fill="#000" font-size="14">email</text>
+<text x="282.32" y="168.00" fill="#000" font-size="14">openingHour</text>
+<text x="282.32" y="184.00" fill="#000" font-size="14">closingHour</text></g>
+<g class="link"><line x1="124.96" y1="128.00" x2="274.32" y2="128.00" style="stroke:#475569;stroke-width:1;"/><polygon points="176.14,120.00 167.14,117.00 167.14,123.00" fill="#000" style="stroke:#000;stroke-width:1;"/><text x="180.14" y="124.00" fill="#000" font-size="13">manages</text><text x="132.96" y="143.00" fill="#000" font-size="13">0..*</text><text x="246.32" y="143.00" fill="#000" font-size="13">0..*</text></g>
+</svg>

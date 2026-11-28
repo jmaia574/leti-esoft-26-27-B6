@@ -5,6 +5,7 @@
 #include <string>
 #include "domain/repositories/RepositoryFactory.h"
 #include "domain/services/ClientService.h"
+#include "domain/services/ClinicalAnalysisLaboratoryService.h"
 #include "domain/testType/TestTypeContainer.h"
 
 using namespace std;
@@ -32,7 +33,8 @@ public:
     // Sprint 2 (US10) compatibility
     TestTypeContainer &getTestTypeContainer();
 
-    // Sprint 3 (US20 & US30) - Repository & Service Architecture
+    // Sprint 3 (US14, US20 & US30) - Repository & Service Architecture
+    shared_ptr<ClinicalAnalysisLaboratoryService> getClinicalAnalysisLaboratoryService();
     shared_ptr<ClientService> getClientService();
 };
 

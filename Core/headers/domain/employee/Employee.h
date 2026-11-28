@@ -26,6 +26,7 @@ public:
 
     // Getters
     const std::wstring& getID() const;
+    const std::wstring& getCode() const;
     const std::wstring& getName() const;
     const std::wstring& getRole() const;
 };

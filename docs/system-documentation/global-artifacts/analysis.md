@@ -30,6 +30,8 @@ The Parameter identifier is named `ID` throughout the Sprint 2 model and US11. T
 
 Employee has an automatically generated numeric ID, name, phone number, e-mail address, and one Role. The Doctor Index Number is optional for the general concept and mandatory for a Specialist Doctor, following the US12 requirements. US13 uses the same complete concept even though its consultation output contains only ID, name, and role. The clinical workflow's named professional concepts retain their original responsibilities; no additional Employee inheritance hierarchy or officially accepted role list is inferred.
 
+ClinicalAnalysisLaboratory represents a physical collection facility in the UK Labs network. As specified in Sprint 3 (US14), each laboratory is characterized by an alphanumeric code (exactly 5 alphanumeric characters, unique, case-insensitive), physical address, phone number (at most 15 digits, unique across laboratories), e-mail address (valid format, unique, case-insensitive), and operating opening and closing hours (Monday to Friday, 24-hour format, with closing hour strictly later than opening hour). In US14, no test types are configured for the laboratory.
+
 **Not modeled as conceptual classes:** the user interface, C++ controllers, API calls, and the barcode-generation service. The barcode is represented as an attribute of `Sample`; the external API is an integration relevant to the Use Case Diagram and subsequent design, not necessarily a persistent domain entity.
 
 ## 3. Rationale to identify associations

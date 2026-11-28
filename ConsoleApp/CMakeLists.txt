@@ -22,6 +22,12 @@ add_executable(ConsoleApp
         sources/views/MenuView.cpp
 
         # =====================================================
+        # US14 - Register Clinical Analysis Laboratory
+        # =====================================================
+        headers/views/RegisterClinicalAnalysisLaboratoryView.h
+        sources/views/RegisterClinicalAnalysisLaboratoryView.cpp
+
+        # =====================================================
         # US20 - Register Client
         # =====================================================
         headers/views/RegisterClientView.h

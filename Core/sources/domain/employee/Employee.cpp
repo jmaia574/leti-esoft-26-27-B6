@@ -26,6 +26,10 @@ const std::wstring& Employee::getID() const {
     return ID;
 }
 
+const std::wstring& Employee::getCode() const {
+    return ID;
+}
+
 const std::wstring& Employee::getName() const {
     return name;
 }

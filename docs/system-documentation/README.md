@@ -11,6 +11,7 @@ This folder contains requirements engineering, object-oriented analysis, and des
 | [US11 - Register a Parameter](US11/US11.md) | Registers measurable Parameters and metric-dependent reference values |
 | [US12 - Register an Employee](US12/US12.md) | Defines employee registration and the complete shared Employee model |
 | [US13 - List Employees by Role](US13/US13.md) | Consults the employees registered through the shared Employee repository |
+| [US14 - Register a Clinical Analysis Laboratory](US14/US14.md) | Registers Clinical Analysis Laboratories with operating hours and unique contact channels |
 | [App Initialization](AppInit/AppInit.md) | Describes Singleton `App` initialization, `config.ini` reading, and Abstract Factory repository setup |
 | [US20 - Register a Client](US20/US20.md) | Registers clients with unique Citizen Card, NHS, and TIF identifiers using DTO, Mapper, Service, and Repository patterns |
 

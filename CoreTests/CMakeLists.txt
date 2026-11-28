@@ -19,6 +19,13 @@ add_executable(CoreTests
         # US10 - Register Test Type
         domain/testType/TestTypeTests.cpp
 
+        # US14 - Register Clinical Analysis Laboratory
+        domain/repositories/ClinicalAnalysisLaboratoryRepositoryMock.h
+        domain/model/ClinicalAnalysisLaboratoryTests.cpp
+        infrastructure/memory/MemoryClinicalAnalysisLaboratoryRepositoryTests.cpp
+        domain/services/ClinicalAnalysisLaboratoryServiceTests.cpp
+        controllers/ui/RegisterClinicalAnalysisLaboratoryControllerTests.cpp
+
         # US13 - List Employees by Role
         domain/employee/EmployeeTests.cpp
 

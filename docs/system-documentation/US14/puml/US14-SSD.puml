@@ -1,0 +1,25 @@
+@startuml
+title US14 - Register a Clinical Analysis Laboratory\nSystem Sequence Diagram (SSD)
+
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+skinparam ParticipantBorderColor #2563EB
+skinparam ParticipantBackgroundColor #EFF6FF
+skinparam ActorBorderColor #334155
+skinparam ArrowColor #475569
+
+autoactivate on
+
+actor "Administrator" as Admin
+participant "UKLabsMS" as System
+
+activate Admin
+
+Admin -> System : asks to register a new clinical analysis laboratory
+System --> Admin : requests data (code, address, phoneNumber,\nemail, openingHour, closingHour)
+
+Admin -> System : types requested data
+System --> Admin : informs operation success
+@enduml
