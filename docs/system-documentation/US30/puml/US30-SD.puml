@@ -1,0 +1,123 @@
+@startuml
+
+title US30 - Update Client Personal Data\nSequence Diagram (SD)
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+
+autonumber
+autoactivate on
+
+actor "Client" as Client
+
+participant ":UpdateClientDataView" as View
+participant ":UpdateClientDataController" as Controller
+
+participant "App" as AppClass
+participant "app:App" as App
+
+participant "service:ClientService" as Service
+participant "repo:ClientRepository" as Repository
+
+participant "ClientMapper" as Mapper
+participant "client:Client" as DomainClient
+participant "dto:ClientDTO" as DTO
+
+' =====================================================
+' 1. REQUEST PERSONAL DATA UPDATE
+' =====================================================
+
+Client -> View : asks to update personal data
+
+View -> Controller : getClientData()
+
+Controller -> Controller : resolveService()
+
+opt Service not yet resolved
+
+    Controller -> AppClass : getInstance()
+    AppClass --> Controller : app
+
+    Controller -> App : getClientService()
+    App --> Controller : service
+
+end
+
+Controller -> Service : getByCitizenCardNumber(userToken)
+
+Service -> Repository : getById(userToken)
+Repository --> Service : client
+
+Service --> Controller : client
+
+Controller -> Mapper : toDTO(client)
+
+create DTO
+Mapper -> DTO : create(client personal data)
+
+DTO --> Mapper : dto
+Mapper --> Controller : dto
+
+Controller --> View : dto
+
+View --> Client : shows current personal data\nand requests updated values
+
+' =====================================================
+' 2. ENTER UPDATED PERSONAL DATA
+' =====================================================
+
+Client -> View : provides updated personal data
+
+View -> View : prepares updated DTO\nkeeping unchanged fields
+
+View --> Client : shows preview of updated data\nand requests confirmation
+
+Client -> View : confirms the changes
+
+' =====================================================
+' 3. REQUEST UPDATE
+' =====================================================
+
+View -> Controller : updateClientData(updatedDTO)
+
+Controller -> Controller : resolveService()
+
+Controller -> Service : updatePersonalData(userToken, updatedDTO)
+
+' =====================================================
+' 4. FIND REGISTERED CLIENT
+' =====================================================
+
+Service -> Repository : getById(userToken)
+Repository --> Service : client
+
+' =====================================================
+' 5. UPDATE PERSONAL DATA
+' =====================================================
+
+Service -> Service : stores original editable values
+
+Service -> Mapper : updateModel(client, updatedDTO)
+
+Mapper -> DomainClient : updatePersonalData(name,\nbirthDate, sex, phoneNumber, email)
+
+DomainClient --> Mapper : Result::OK()
+
+Mapper --> Service : Result::OK()
+
+' =====================================================
+' 6. SAVE UPDATED CLIENT
+' =====================================================
+
+Service -> Repository : save(client)
+Repository --> Service : Result::OK()
+
+Service --> Controller : Result::OK()
+
+Controller --> View : Result::OK()
+
+View --> Client : informs successful update
+
+@enduml

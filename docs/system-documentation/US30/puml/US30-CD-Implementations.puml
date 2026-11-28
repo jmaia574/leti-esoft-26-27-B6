@@ -1,0 +1,120 @@
+@startuml
+
+title US30 - Update Client Personal Data\nClass Diagram - Repository Implementations
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+
+hide circle
+left to right direction
+
+' =====================================================
+' APPLICATION
+' =====================================================
+
+class App {
+    - repoFactory: shared_ptr<RepositoryFactory>
+    - App()
+    - createRepositoryFactory(persistenceMode: wstring): shared_ptr<RepositoryFactory>
+    + {static} getInstance(): App
+    + getClientService(): shared_ptr<ClientService>
+}
+
+' =====================================================
+' DOMAIN SERVICE
+' =====================================================
+
+class ClientService {
+    - repo: shared_ptr<ClientRepository>
+    + ClientService(repo: shared_ptr<ClientRepository>)
+    + getByCitizenCardNumber(cc: wstring): optional<shared_ptr<Client>>
+    + updatePersonalData(cc: wstring, dto: ClientDTO): Result
+}
+
+' =====================================================
+' REPOSITORY FACTORY
+' =====================================================
+
+interface RepositoryFactory {
+    + getClientRepository(): shared_ptr<ClientRepository>
+}
+
+class MemoryRepositoryFactory {
+    - clients: shared_ptr<ClientRepository>
+    + MemoryRepositoryFactory()
+    + getClientRepository(): shared_ptr<ClientRepository>
+}
+
+' =====================================================
+' REPOSITORY
+' =====================================================
+
+interface ClientRepository {
+    + getById(cc: wstring): optional<shared_ptr<Client>>
+    + getByNhsNumber(nhs: wstring): optional<shared_ptr<Client>>
+    + getByTaxIdentificationNumber(tif: wstring): optional<shared_ptr<Client>>
+    + save(client: shared_ptr<Client>): Result
+}
+
+class MemoryClientRepository {
+    + MemoryClientRepository()
+    + getById(cc: wstring): optional<shared_ptr<Client>>
+    + getByNhsNumber(nhs: wstring): optional<shared_ptr<Client>>
+    + getByTaxIdentificationNumber(tif: wstring): optional<shared_ptr<Client>>
+    + save(client: shared_ptr<Client>): Result
+}
+
+' =====================================================
+' DOMAIN ENTITY
+' =====================================================
+
+class Client {
+}
+
+' =====================================================
+' RELATIONSHIPS
+' =====================================================
+
+RepositoryFactory <|.. MemoryRepositoryFactory
+
+ClientRepository <|.. MemoryClientRepository
+
+App --> RepositoryFactory : uses
+
+App ..> ClientService : creates / provides
+
+MemoryRepositoryFactory --> ClientRepository : maintains
+
+MemoryRepositoryFactory ..> MemoryClientRepository : creates
+
+ClientService --> ClientRepository : uses
+
+MemoryClientRepository --> Client : stores
+
+' =====================================================
+' ARCHITECTURAL NOTES
+' =====================================================
+
+note bottom of RepositoryFactory
+Abstract Factory:
+Allows the application to obtain
+repositories through a common interface.
+end note
+
+note bottom of ClientRepository
+Repository abstraction:
+ClientService does not depend
+directly on MemoryClientRepository.
+end note
+
+note bottom of MemoryClientRepository
+Current implementation:
+In-memory persistence.
+
+Other implementations may be
+introduced without changing
+the ClientService interface.
+end note
+
+@enduml

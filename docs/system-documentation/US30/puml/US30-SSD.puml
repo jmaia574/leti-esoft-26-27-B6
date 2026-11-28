@@ -1,0 +1,34 @@
+@startuml
+
+title US30 - Update Client Personal Data\nSystem Sequence Diagram (SSD)
+
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+skinparam ParticipantBorderColor #2563EB
+skinparam ParticipantBackgroundColor #EFF6FF
+skinparam ActorBorderColor #334155
+skinparam ArrowColor #475569
+skinparam NoteBackgroundColor #FFF9E6
+
+actor "Client" as Client
+participant "UKLabsMS" as System
+
+' =====================================================
+' Main Success Scenario
+' =====================================================
+
+Client -> System : Requests to update personal data
+
+System --> Client : Displays current personal data\nand requests the changes
+
+Client -> System : Provides updated personal data\n(name, date of birth, sex,\nphone number and e-mail)
+
+System --> Client : Displays a preview of the updated data\nand requests confirmation
+
+Client -> System : Confirms the changes
+
+System --> Client : Confirms successful update\nof personal data
+
+@enduml

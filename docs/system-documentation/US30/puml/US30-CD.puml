@@ -1,0 +1,146 @@
+@startuml
+
+title US30 - Update Client Personal Data\nClass Diagram (CD)
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+
+hide circle
+left to right direction
+
+' =====================================================
+' USER INTERFACE
+' =====================================================
+
+class BaseAuthView {
+}
+
+class UpdateClientDataView {
+    - ctrl: unique_ptr<UpdateClientDataController>
+    + UpdateClientDataView(userToken: wstring)
+    # renderBody(): int
+}
+
+class AuthController {
+    # userToken: wstring
+}
+
+class UpdateClientDataController {
+    - service: shared_ptr<ClientService>
+    - resolveService(): shared_ptr<ClientService>
+    + UpdateClientDataController(userToken: wstring)
+    + UpdateClientDataController(userToken: wstring, service: shared_ptr<ClientService>)
+    + getClientData(): optional<ClientDTO>
+    + updateClientData(dto: ClientDTO): Result
+}
+
+' =====================================================
+' APPLICATION
+' =====================================================
+
+class App {
+    + {static} getInstance(): App
+    + getClientService(): shared_ptr<ClientService>
+}
+
+' =====================================================
+' SERVICE
+' =====================================================
+
+class ClientService {
+    - repo: shared_ptr<ClientRepository>
+    + ClientService(repo: shared_ptr<ClientRepository>)
+    + getByCitizenCardNumber(cc: wstring): optional<shared_ptr<Client>>
+    + updatePersonalData(cc: wstring, dto: ClientDTO): Result
+}
+
+' =====================================================
+' DATA TRANSFER OBJECT
+' =====================================================
+
+class ClientDTO {
+    + name: wstring
+    + citizenCardNumber: wstring
+    + nhsNumber: wstring
+    + birthDate: wstring
+    + sex: wstring
+    + taxIdentificationNumber: wstring
+    + phoneNumber: wstring
+    + email: wstring
+}
+
+' =====================================================
+' MAPPER
+' =====================================================
+
+class ClientMapper {
+    + {static} toDTO(client: shared_ptr<Client>): ClientDTO
+    + {static} updateModel(client: shared_ptr<Client>, dto: ClientDTO): Result
+}
+
+' =====================================================
+' DOMAIN
+' =====================================================
+
+class Client {
+    - name: wstring
+    - nhsNumber: wstring
+    - birthDate: wstring
+    - sex: wstring
+    - taxIdentificationNumber: wstring
+    - phoneNumber: wstring
+    - email: wstring
+    + getName(): wstring
+    + getCitizenCardNumber(): wstring
+    + getBirthDate(): wstring
+    + getSex(): wstring
+    + getPhoneNumber(): wstring
+    + getEmail(): wstring
+    + updatePersonalData(name, birthDate, sex, phone, email): Result
+}
+
+' =====================================================
+' REPOSITORY
+' =====================================================
+
+interface ClientRepository {
+    + getById(cc: wstring): optional<shared_ptr<Client>>
+    + save(client: shared_ptr<Client>): Result
+}
+
+' =====================================================
+' RELATIONSHIPS
+' =====================================================
+
+BaseAuthView <|-- UpdateClientDataView
+
+AuthController <|-- UpdateClientDataController
+
+UpdateClientDataView *-- UpdateClientDataController : owns
+
+UpdateClientDataView ..> ClientDTO : reads / updates
+
+UpdateClientDataController --> ClientService : uses
+
+UpdateClientDataController ..> App : resolves service
+
+UpdateClientDataController ..> ClientMapper : converts
+
+UpdateClientDataController ..> ClientDTO : transfers
+
+App ..> ClientService : provides
+
+ClientService --> ClientRepository : uses
+
+ClientService ..> ClientMapper : updates
+
+ClientService ..> ClientDTO : receives
+
+ClientMapper ..> Client : maps / updates
+
+ClientMapper ..> ClientDTO : converts
+
+ClientRepository --> Client : stores
+
+@enduml
