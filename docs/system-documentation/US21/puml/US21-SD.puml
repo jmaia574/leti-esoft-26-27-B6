@@ -1,0 +1,248 @@
+
+@startuml
+autoactivate on
+autonumber
+
+title US21 - Register a test\nSequence Diagram (SD)
+
+actor "Laboratory Receptionist" as Receptionist
+participant ":RegisterTestView" as View
+participant ":RegisterTestController" as Ctrl
+participant App
+participant "app:App" as AppInstance
+participant "factory:RepositoryFactory" as Factory
+participant "clientRepo:ClientRepository" as ClientRepo
+participant "clientService:ClientService" as ClientService
+participant "labRepo:ClinicalAnalysisLaboratoryRepository" as LabRepo
+participant "labService:ClinicalAnalysisLaboratoryService" as LabService
+participant ClinicalAnalysisLaboratoryMapper as LabMapper
+participant "testTypeRepo:TestTypeRepository" as TestTypeRepo
+participant "testTypeService:TestTypeService" as TestTypeService
+participant TestTypeMapper
+participant "testType:TestType" as TestType
+participant TestTypeParameterMapper as ParameterMapper
+participant "dto:RegisteredTestDTO" as DTO
+participant "testRepo:RegisteredTestRepository" as TestRepo
+participant "testService:RegisteredTestService" as TestService
+participant RegisteredTestMapper as TestMapper
+participant "test:RegisteredTest" as Test
+participant "testTypeParameter:TestTypeParameter" as TTP
+participant "parameter:Parameter" as Param
+
+activate Receptionist
+
+Receptionist -> View : requests test registration
+
+View --> Receptionist : requests citizen card number
+
+Receptionist -> View : provides citizen card number
+
+View --> Ctrl** : create(userToken)
+
+View -> Ctrl : identifyClient(citizenCardNumber)
+
+Ctrl -> App : getInstance()
+App --> Ctrl : app
+
+Ctrl -> AppInstance : getClientService()
+
+AppInstance -> Factory : getClientRepository()
+Factory --> AppInstance : clientRepo
+
+AppInstance --> ClientService** : create(clientRepo)
+AppInstance --> Ctrl : clientService
+
+Ctrl -> ClientService : getByCitizenCardNumber(citizenCardNumber)
+
+ClientService -> ClientRepo : getById(citizenCardNumber)
+ClientRepo --> ClientService : client
+
+ClientService --> Ctrl : client
+
+Ctrl --> View : found
+
+View -> Ctrl : getLaboratories()
+
+Ctrl -> App : getInstance()
+App --> Ctrl : app
+
+Ctrl -> AppInstance : getClinicalAnalysisLaboratoryService()
+
+AppInstance -> Factory : getClinicalAnalysisLaboratoryRepository()
+Factory --> AppInstance : labRepo
+
+AppInstance --> LabService** : create(labRepo)
+AppInstance --> Ctrl : labService
+
+Ctrl -> LabService : getAll()
+
+LabService -> LabRepo : getAll()
+LabRepo --> LabService : laboratories
+
+LabService --> Ctrl : laboratories
+
+loop for each laboratory
+    Ctrl -> LabMapper : toDTO(laboratory)
+    LabMapper --> Ctrl : laboratoryDTO
+end
+
+Ctrl --> View : laboratoryDTOs
+
+View --> Receptionist : displays list of registered laboratories
+
+Receptionist -> View : selects laboratory
+
+View -> Ctrl : getTestTypes()
+
+Ctrl -> App : getInstance()
+App --> Ctrl : app
+
+Ctrl -> AppInstance : getTestTypeService()
+
+AppInstance -> Factory : getTestTypeRepository()
+Factory --> AppInstance : testTypeRepo
+
+AppInstance --> TestTypeService** : create(testTypeRepo)
+AppInstance --> Ctrl : testTypeService
+
+Ctrl -> TestTypeService : getAll()
+
+TestTypeService -> TestTypeRepo : getAll()
+TestTypeRepo --> TestTypeService : testTypes
+
+TestTypeService --> Ctrl : testTypes
+
+loop for each test type
+    Ctrl -> TestTypeMapper : toDTO(testType)
+    TestTypeMapper --> Ctrl : testTypeDTO
+end
+
+Ctrl --> View : testTypeDTOs
+
+View --> Receptionist : displays list of registered test types
+
+Receptionist -> View : selects a test type
+
+View -> Ctrl : getParameters(internalCode)
+
+Ctrl -> TestTypeService : getParameters(internalCode)
+
+TestTypeService -> TestTypeRepo : getById(internalCode)
+TestTypeRepo --> TestTypeService : testType
+
+TestTypeService -> TestType : getTestTypeParameters()
+TestType --> TestTypeService : testTypeParameters
+
+TestTypeService --> Ctrl : testTypeParameters
+
+loop for each test type parameter
+    Ctrl -> ParameterMapper : toDTO(testTypeParameter)
+
+    ParameterMapper -> TTP : getParameter()
+    TTP --> ParameterMapper : parameter
+
+    ParameterMapper -> Param : getID()
+    Param --> ParameterMapper : parameterID
+
+    ParameterMapper -> Param : getName()
+    Param --> ParameterMapper : name
+
+    ParameterMapper --> Ctrl : testTypeParameterDTO
+end
+
+Ctrl --> View : testTypeParameterDTOs
+
+View --> Receptionist : displays associated parameters
+
+Receptionist -> View : selects prescribed parameters
+
+View --> Receptionist : requests dates of prescription and collection of samples
+
+Receptionist -> View : provides dates
+
+View --> DTO** : create(citizenCardNumber, laboratoryCode,\ntestTypeInternalCode, parameterIDs,\nprescriptionDate, sampleCollectionDate)
+
+View -> Ctrl : createTest(dto)
+
+Ctrl -> App : getInstance()
+App --> Ctrl : app
+
+Ctrl -> AppInstance : getRegisteredTestService()
+
+AppInstance -> Factory : getClientRepository()
+Factory --> AppInstance : clientRepo
+
+AppInstance -> Factory : getClinicalAnalysisLaboratoryRepository()
+Factory --> AppInstance : labRepo
+
+AppInstance -> Factory : getTestTypeRepository()
+Factory --> AppInstance : testTypeRepo
+
+AppInstance -> Factory : getRegisteredTestRepository()
+Factory --> AppInstance : testRepo
+
+AppInstance --> TestService** : create(clientRepo, labRepo,\ntestTypeRepo, testRepo)
+
+AppInstance --> Ctrl : testService
+
+Ctrl -> TestService : create(dto)
+
+TestService -> ClientRepo : getById(dto.citizenCardNumber)
+ClientRepo --> TestService : client
+
+TestService -> LabRepo : getById(dto.laboratoryCode)
+LabRepo --> TestService : laboratory
+
+TestService -> TestTypeRepo : getById(dto.testTypeInternalCode)
+TestTypeRepo --> TestService : testType
+
+TestService -> TestType : getTestTypeParameters()
+TestType --> TestService : testTypeParameters
+
+TestService -> TestService : resolveParameters(testTypeParameters,\ndto.parameterIDs)
+TestService --> TestService : selectedParameters
+
+TestService -> TestService : validateDates(dto.prescriptionDate,\ndto.sampleCollectionDate)
+TestService --> TestService : true
+
+TestService -> TestService : generateTestId()
+TestService --> TestService : testId
+
+TestService -> TestMapper : toModel(testId, dto, client, laboratory,\ntestType, selectedParameters)
+
+TestMapper --> Test** : create(testId, client, laboratory, testType,\nselectedParameters, prescriptionDate,\nsampleCollectionDate)
+
+TestMapper --> TestService : test
+
+TestService --> Ctrl : test
+
+Ctrl --> View : true
+
+View --> Receptionist : displays test details and requests confirmation
+
+Receptionist -> View : confirms test details
+
+View -> Ctrl : saveCreatedTest()
+
+Ctrl -> TestService : save(test)
+
+TestService -> TestRepo : save(test)
+TestRepo --> TestService : result
+
+TestService --> Ctrl : result
+
+Ctrl --> View : result
+
+View --> Receptionist : informs that the test was successfully registered
+
+note right of Ctrl
+    Access restricted to the RECEPTIONIST role.
+    Individual receptionist identification
+    is not supported by the current authentication.
+end note
+
+note right of Ctrl
+    Stores the created test
+    until user confirmation.
+end note
+@enduml

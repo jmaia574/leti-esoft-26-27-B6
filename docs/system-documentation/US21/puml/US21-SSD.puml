@@ -1,0 +1,48 @@
+@startuml
+autoactivate on
+autonumber
+title US21 - Register a test\nSystem Sequence Diagram (SSD)
+
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+skinparam ParticipantBorderColor #2563EB
+skinparam ParticipantBackgroundColor #EFF6FF
+skinparam ActorBorderColor #334155
+skinparam ArrowColor #475569
+skinparam NoteBackgroundColor #FFF9E6
+
+actor "Laboratory Receptionist" as Receptionist
+participant "UKLabsMS" as System
+
+activate Receptionist
+Receptionist -> System : requests test registration
+
+System --> Receptionist : requests citizen card number
+
+Receptionist -> System : provides citizen card number
+
+System --> Receptionist : displays list of registered laboratories
+
+Receptionist -> System : selects laboratory
+
+System --> Receptionist : displays list of registered test types
+
+Receptionist -> System : selects a test type
+
+System --> Receptionist : displays associated parameters
+
+Receptionist -> System : selects prescribed parameters
+
+System --> Receptionist : requests dates of prescription and collection of samples
+
+Receptionist -> System : provides dates
+
+System --> Receptionist : displays test details and requests confirmation
+
+Receptionist -> System : confirms test details
+
+System --> Receptionist : informs that the operation was successfully registered
+
+@enduml
