@@ -1,103 +1,125 @@
 @startuml
+title US20 - Register a Client\nClass Diagram - Concrete Implementations (CD)
+
 hide circle
 skinparam classAttributeIconSize 0
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
 
 class RegisterClientView {
-    + RegisterClientView(wstring userToken)
-    + show(): int
+    + RegisterClientView(userToken : wstring)
+    # renderBody() : int
 }
 
 class RegisterClientController {
-    + RegisterClientController(wstring userToken)
-    + createClient(ClientDTO dto): void
-    + saveCreatedClient(): Result
+    + RegisterClientController(userToken : wstring)
+    + createClient(dto : ClientDTO) : void
+    + saveCreatedClient() : Result
+    # ensureUserHasRole(role : wstring) : bool
 }
 
 class ClientDTO {
-    + name: wstring
-    + citizenCardNumber: wstring
-    + nhsNumber: wstring
-    + birthDate: wstring
-    + sex: wstring
-    + taxIdentificationNumber: wstring
-    + phoneNumber: wstring
-    + email: wstring
+    + name : wstring
+    + citizenCardNumber : wstring
+    + nhsNumber : wstring
+    + birthDate : wstring
+    + sex : wstring
+    + taxIdentificationNumber : wstring
+    + phoneNumber : wstring
+    + email : wstring
 }
 
 class App {
     - App()
-    + {static} getInstance(): App
-    + getClientService(): ClientService
-}
-
-class ClientService {
-    + ClientService(ClientRepository repo)
-    + create(ClientDTO dto): Client
-    + addOrUpdate(Client obj): Result
-}
-
-class ClientMapper {
-    + {static} toModel(ClientDTO dto): Client
-}
-
-interface ClientRepository <<interface>> {
-    + save(Client obj): Result
-    + getById(wstring citizenCardNumber): optional<Client>
-    + getByNhsNumber(wstring nhsNumber): optional<Client>
-    + getByTaxIdentificationNumber(wstring tif): optional<Client>
+    - createRepositoryFactory(persistenceMode : wstring) : RepositoryFactory
+    + {static} getInstance() : App
+    + getClientService() : ClientService
 }
 
 interface RepositoryFactory <<interface>> {
-    + getClientRepository(): ClientRepository
-}
-
-class Client {
-    - name: wstring
-    - citizenCardNumber: ClientId
-    - nhsNumber: wstring
-    - birthDate: wstring
-    - sex: wstring
-    - taxIdentificationNumber: wstring
-    - phoneNumber: wstring
-    - email: wstring
-    + Client(name, cc, nhs, birthDate, sex, tif, phone, email)
-}
-
-class MemoryClientRepository {
-    + save(Client obj): Result
-    + getById(wstring citizenCardNumber): optional<Client>
-    + getByNhsNumber(wstring nhsNumber): optional<Client>
-    + getByTaxIdentificationNumber(wstring tif): optional<Client>
+    + getClientRepository() : ClientRepository
 }
 
 class MemoryRepositoryFactory {
-    + getClientRepository(): ClientRepository
+    + MemoryRepositoryFactory()
+    + getClientRepository() : ClientRepository
 }
 
-RegisterClientView ..> RegisterClientController
-RegisterClientView ..> ClientDTO
+class ClientService {
+    + ClientService(repo : ClientRepository)
+    + create(dto : ClientDTO) : Client
+    + addOrUpdate(obj : Client) : Result
+    - validate(obj : Client) : Result
+}
 
-RegisterClientController .> App
-RegisterClientController ..> ClientService
-RegisterClientController ..> ClientDTO
-RegisterClientController .> Client
+class ClientMapper {
+    + {static} toModel(dto : ClientDTO) : Client
+}
 
-App -> "1" App : "\n\ninstance"
-App -down-> "1 " RepositoryFactory : uses
+interface ClientRepository <<interface>> {
+    + save(obj : Client) : Result
+    + getById(citizenCardNumber : wstring) : optional<Client>
+    + getByNhsNumber(nhsNumber : wstring) : optional<Client>
+    + getByTaxIdentificationNumber(tif : wstring) : optional<Client>
+}
+
+class MemoryClientRepository {
+    + save(obj : Client) : Result
+    + getById(citizenCardNumber : wstring) : optional<Client>
+    + getByNhsNumber(nhsNumber : wstring) : optional<Client>
+    + getByTaxIdentificationNumber(tif : wstring) : optional<Client>
+}
+
+class Client {
+    - name : wstring
+    - nhsNumber : wstring
+    - birthDate : wstring
+    - sex : wstring
+    - taxIdentificationNumber : wstring
+    - phoneNumber : wstring
+    - email : wstring
+    + Client(name, citizenCardNumber, nhsNumber, birthDate, sex, tif, phoneNumber, email)
+    + getCitizenCardNumber() : wstring
+    + getNhsNumber() : wstring
+    + getTaxIdentificationNumber() : wstring
+    + hasCitizenCardNumber(citizenCardNumber : wstring) : bool
+    + hasNhsNumber(nhsNumber : wstring) : bool
+    + hasTaxIdentificationNumber(tif : wstring) : bool
+}
+
+class ClientId {
+    - value : wstring
+    + ClientId(value : wstring)
+    + getValue() : wstring
+    + {static} isValidCitizenCardNumber(value : wstring) : bool
+}
+
+RegisterClientView "1" --> "1" RegisterClientController : uses
+RegisterClientView ..> ClientDTO : creates
+
+RegisterClientController ..> App : uses
+RegisterClientController "1" --> "0..1" ClientService : uses
+RegisterClientController ..> ClientDTO : uses
+RegisterClientController "1" --> "0..1" Client : holds
+
+App "1" --> "1" App : instance
+App "1" --> "1" RepositoryFactory : uses
 App ..> ClientService : creates
 
-ClientService ..> ClientRepository
-ClientService ..> ClientMapper
-ClientService ..> ClientDTO
-ClientService .> Client
+RepositoryFactory ..> ClientRepository : uses
+MemoryRepositoryFactory ..|> RepositoryFactory
+MemoryRepositoryFactory ..> MemoryClientRepository : creates
 
-ClientMapper ..> ClientDTO
+ClientService "1" --> "1" ClientRepository : uses
+ClientService ..> ClientMapper : uses
+ClientService ..> ClientDTO : uses
+ClientService ..> Client : uses
+
+ClientMapper ..> ClientDTO : uses
 ClientMapper ..> Client : creates
 
-RepositoryFactory .> ClientRepository
-ClientRepository -> "   * " Client : records
-
-MemoryClientRepository .up.|> ClientRepository
-MemoryRepositoryFactory .up.|> RepositoryFactory
-MemoryRepositoryFactory .> MemoryClientRepository
+ClientRepository ..> Client : uses
+MemoryClientRepository ..|> ClientRepository
+MemoryClientRepository "1" --> "0..*" Client : stores
+Client "1" --> "1" ClientId : id
 @enduml

@@ -1,18 +1,30 @@
 @startuml
+title US20 - Register a Client\nSystem Sequence Diagram (SSD)
+
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+skinparam ParticipantBorderColor #2563EB
+skinparam ParticipantBackgroundColor #EFF6FF
+skinparam ActorBorderColor #334155
+skinparam ArrowColor #475569
+
 autoactivate on
 autonumber
 
 actor "Laboratory\nReceptionist" as Receptionist
-participant ":System" as System
+participant "UKLabsMS" as System
 
 activate Receptionist
 
 Receptionist -> System : asks to register a new client
-System --> Receptionist : requests data (name, citizenCardNumber, nhsNumber,\nbirthDate, sex, tif, phoneNumber, email)
+System --> Receptionist : requests data (name, citizenCardNumber, nhsNumber,\nbirthDate, sex, taxIdentificationNumber, phoneNumber, email)
 
 Receptionist -> System : types requested data
 System --> Receptionist : shows all data and requests confirmation
 
 Receptionist -> System : confirms the data
 System --> Receptionist : informs operation success
+deactivate Receptionist
 @enduml

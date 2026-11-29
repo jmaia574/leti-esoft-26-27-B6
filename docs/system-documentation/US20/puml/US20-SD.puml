@@ -1,64 +1,128 @@
 @startuml
-autoactivate on
+title US20 - Register a Client\nSequence Diagram (SD)
+
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+
 autonumber
 
 actor "Laboratory\nReceptionist" as User
-participant ":RegisterClientView" as View
+participant "view:RegisterClientView" as View
+participant "controller:RegisterClientController" as Ctrl
 participant "dto:ClientDTO" as DTO
-participant ":RegisterClientController" as Ctrl
-participant App
+participant "App"
 participant "app:App" as AppInstance
-participant "factory\n:RepositoryFactory" as Factory
-participant "repo\n:ClientRepository" as Repo
-participant "service\n:ClientService" as Service
-participant ClientMapper
+participant "factory:RepositoryFactory" as Factory
+participant "service:ClientService" as Service
+participant "repo:ClientRepository" as Repo
+participant "ClientMapper" as Mapper
 participant "client:Client" as Client
 
 activate User
 
 User -> View : asks to register a new client
-View --> User : requests data (name, citizenCardNumber, nhsNumber,\nbirthDate, sex, tif, phoneNumber, email)
+activate View
+View --> Ctrl** : create(userToken)
+activate Ctrl
+Ctrl -> Ctrl : ensureUserHasRole("RECEPTIONIST")
+activate Ctrl
+Ctrl --> Ctrl : true
+deactivate Ctrl
+Ctrl --> View
+deactivate Ctrl
+View --> User : requests data (name, citizenCardNumber, nhsNumber,\nbirthDate, sex, taxIdentificationNumber, phoneNumber, email)
+deactivate View
 
 User -> View : types requested data
-View --> DTO** : create(name, citizenCardNumber, nhsNumber,\nbirthDate, sex, tif, phoneNumber, email)
-View --> Ctrl** : create(userToken)
+activate View
+View --> DTO** : create(name, citizenCardNumber, nhsNumber,\nbirthDate, sex, taxIdentificationNumber, phoneNumber, email)
 View -> Ctrl : createClient(dto)
+activate Ctrl
 
 Ctrl -> App : getInstance()
+activate App
 App --> Ctrl : app
+deactivate App
+
 Ctrl -> AppInstance : getClientService()
+activate AppInstance
 AppInstance -> Factory : getClientRepository()
+activate Factory
 Factory --> AppInstance : repo
+deactivate Factory
 AppInstance --> Service** : create(repo)
 AppInstance --> Ctrl : service
+deactivate AppInstance
 
 Ctrl -> Service : create(dto)
-Service -> ClientMapper : toModel(dto)
-ClientMapper --> Client** : create(name, citizenCardNumber, nhsNumber,\nbirthDate, sex, tif, phoneNumber, email)
+activate Service
+Service -> Mapper : toModel(dto)
+activate Mapper
+Mapper --> Client** : create(dto.name, dto.citizenCardNumber, dto.nhsNumber,\ndto.birthDate, dto.sex, dto.taxIdentificationNumber,\ndto.phoneNumber, dto.email)
 activate Client
-Client -> Client : validate(...)
-Client --> Client : ok
-||1||
+Client -> Client : validate(name, nhsNumber, birthDate,\nsex, taxIdentificationNumber, phoneNumber, email)
+activate Client
+Client --> Client
 deactivate Client
-ClientMapper --> Service : client
+Client --> Mapper : client
+deactivate Client
+Mapper --> Service : client
+deactivate Mapper
 Service --> Ctrl : client
+deactivate Service
 Ctrl --> View : ok
+deactivate Ctrl
+
 View --> User : shows all data and requests confirmation
+deactivate View
 
 User -> View : confirms the data
+activate View
 View -> Ctrl : saveCreatedClient()
+activate Ctrl
+
 Ctrl -> Service : addOrUpdate(client)
+activate Service
 Service -> Service : validate(client)
+activate Service
+Service -> Client : getCitizenCardNumber()
+activate Client
+Client --> Service : citizenCardNumber
+deactivate Client
 Service -> Repo : getById(citizenCardNumber)
+activate Repo
 Repo --> Service : nullopt
+deactivate Repo
+Service -> Client : getNhsNumber()
+activate Client
+Client --> Service : nhsNumber
+deactivate Client
 Service -> Repo : getByNhsNumber(nhsNumber)
+activate Repo
 Repo --> Service : nullopt
-Service -> Repo : getByTaxIdentificationNumber(tif)
+deactivate Repo
+Service -> Client : getTaxIdentificationNumber()
+activate Client
+Client --> Service : taxIdentificationNumber
+deactivate Client
+Service -> Repo : getByTaxIdentificationNumber(taxIdentificationNumber)
+activate Repo
 Repo --> Service : nullopt
+deactivate Repo
 Service --> Service : ok
+deactivate Service
+
 Service -> Repo : save(client)
+activate Repo
 Repo --> Service : ok
+deactivate Repo
 Service --> Ctrl : ok
+deactivate Service
+
 Ctrl --> View : ok
+deactivate Ctrl
 View --> User : informs operation success
+deactivate View
+deactivate User
 @enduml
