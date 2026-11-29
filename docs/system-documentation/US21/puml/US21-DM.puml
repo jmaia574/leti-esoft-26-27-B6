@@ -1,0 +1,72 @@
+
+@startuml
+
+title US21 - Register a test\nRelevant Domain Model Excerpt
+
+hide methods
+hide circle
+skinparam classAttributeIconSize 0
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+
+class Client {
+    name
+    citizenCardNumber
+    nhsNumber
+    birthDate
+    sex
+    taxIdentificationNumber
+    phoneNumber
+    email
+}
+
+class Receptionist
+
+class ClinicalAnalysisLaboratory {
+    code
+    address
+    phoneNumber
+    email
+    openingHour
+    closingHour
+}
+
+class RegisteredTest {
+    dateOfPrescription
+    sampleCollectionDate
+}
+
+class TestType {
+    internalCode
+    nhsCode
+    collectionMethodDescription
+}
+
+class TestTypeParameter
+
+class Parameter {
+    ID
+    name
+    description
+    metric
+    metricType
+}
+
+Client "1" -- "0..*" RegisteredTest : is associated with >
+Receptionist "1" -- "0..*" RegisteredTest : registers >
+
+ClinicalAnalysisLaboratory "1" -- "0..*" RegisteredTest : collects samples for >
+
+RegisteredTest "0..*" -- "1" TestType : is classified as >
+
+TestType "1" -- "0..*" TestTypeParameter : defines >
+TestTypeParameter "0..*" -- "1" Parameter : identifies >
+
+RegisteredTest "0..*" -- "1..*" TestTypeParameter : specifies >
+
+note bottom of TestTypeParameter
+    Selected parameters must belong
+    to the selected test type.
+end note
+
+@enduml

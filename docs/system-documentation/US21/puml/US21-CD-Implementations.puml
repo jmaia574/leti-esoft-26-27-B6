@@ -1,0 +1,362 @@
+
+@startuml
+
+title US21 - Register a test\nClass Diagram - Implementations
+
+hide circle
+skinparam classAttributeIconSize 0
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam linetype ortho
+
+class RegisterTestView {
+    + RegisterTestView(wstring userToken)
+    + show(): int
+}
+
+class RegisterTestController {
+    + RegisterTestController(wstring userToken)
+    + identifyClient(wstring citizenCardNumber): bool
+    + getLaboratories(): list<ClinicalAnalysisLaboratoryDTO>
+    + getTestTypes(): list<TestTypeDTO>
+    + getParameters(wstring internalCode): list<TestTypeParameterDTO>
+    + createTest(RegisteredTestDTO dto): bool
+    + saveCreatedTest(): Result
+}
+
+class AuthController {
+    # userToken: wstring
+    + AuthController(wstring userToken)
+    # ensureUserHasRole(wstring role): bool
+}
+
+class App <<Singleton>> {
+    - App()
+    + {static} getInstance(): App&
+    + getClientService(): shared_ptr<ClientService>
+    + getClinicalAnalysisLaboratoryService(): shared_ptr<ClinicalAnalysisLaboratoryService>
+    + getTestTypeService(): shared_ptr<TestTypeService>
+    + getRegisteredTestService(): shared_ptr<RegisteredTestService>
+}
+
+' DTOs
+
+class RegisteredTestDTO <<DTO>> {
+    + citizenCardNumber: wstring
+    + laboratoryCode: wstring
+    + testTypeInternalCode: wstring
+    + parameterIDs: list<wstring>
+    + prescriptionDate: wstring
+    + sampleCollectionDate: wstring
+    + RegisteredTestDTO(wstring citizenCardNumber, wstring laboratoryCode, wstring testTypeInternalCode, list<wstring> parameterIDs, wstring prescriptionDate, wstring sampleCollectionDate)
+}
+
+class ClinicalAnalysisLaboratoryDTO <<DTO>> {
+    + code: wstring
+    + address: wstring
+    + phoneNumber: wstring
+    + email: wstring
+    + openingHour: wstring
+    + closingHour: wstring
+}
+
+class TestTypeDTO <<DTO>> {
+    + internalCode: wstring
+    + nhsCode: wstring
+    + collectionMethodDescription: wstring
+}
+
+class TestTypeParameterDTO <<DTO>> {
+    + parameterID: wstring
+    + name: wstring
+}
+
+' Mappers
+
+class ClinicalAnalysisLaboratoryMapper {
+    + {static} toDTO(ClinicalAnalysisLaboratory lab): ClinicalAnalysisLaboratoryDTO
+}
+
+class TestTypeMapper {
+    + {static} toDTO(TestType testType): TestTypeDTO
+}
+
+class TestTypeParameterMapper {
+    + {static} toDTO(TestTypeParameter testTypeParameter): TestTypeParameterDTO
+}
+
+class RegisteredTestMapper {
+    + {static} toModel(wstring testId, RegisteredTestDTO dto, shared_ptr<Client> client, shared_ptr<ClinicalAnalysisLaboratory> laboratory, shared_ptr<TestType> testType, list<shared_ptr<TestTypeParameter>> selectedParameters): shared_ptr<RegisteredTest>
+}
+
+' Services
+
+class ClientService {
+    + ClientService(shared_ptr<ClientRepository> repo)
+    + getByCitizenCardNumber(wstring citizenCardNumber): optional<shared_ptr<Client>>
+}
+
+class ClinicalAnalysisLaboratoryService {
+    + ClinicalAnalysisLaboratoryService(shared_ptr<ClinicalAnalysisLaboratoryRepository> repo)
+    + getAll(): list<shared_ptr<ClinicalAnalysisLaboratory>>
+}
+
+class TestTypeService {
+    + TestTypeService(shared_ptr<TestTypeRepository> repo)
+    + getAll(): list<shared_ptr<TestType>>
+    + getParameters(wstring internalCode): list<shared_ptr<TestTypeParameter>>
+}
+
+class RegisteredTestService {
+    + RegisteredTestService(shared_ptr<ClientRepository> clientRepo, shared_ptr<ClinicalAnalysisLaboratoryRepository> labRepo, shared_ptr<TestTypeRepository> testTypeRepo, shared_ptr<RegisteredTestRepository> testRepo)
+    + create(RegisteredTestDTO dto): shared_ptr<RegisteredTest>
+    + save(shared_ptr<RegisteredTest> test): Result
+    - resolveParameters(list<shared_ptr<TestTypeParameter>> testTypeParameters, list<wstring> parameterIDs): list<shared_ptr<TestTypeParameter>>
+    - validateDates(wstring prescriptionDate, wstring sampleCollectionDate): bool
+    - generateTestId(): wstring
+}
+
+' Repository interfaces
+
+interface RepositoryFactory {
+    + getClientRepository(): shared_ptr<ClientRepository>
+    + getClinicalAnalysisLaboratoryRepository(): shared_ptr<ClinicalAnalysisLaboratoryRepository>
+    + getTestTypeRepository(): shared_ptr<TestTypeRepository>
+    + getRegisteredTestRepository(): shared_ptr<RegisteredTestRepository>
+}
+
+interface ClientRepository {
+    + getById(wstring citizenCardNumber): optional<shared_ptr<Client>>
+}
+
+interface ClinicalAnalysisLaboratoryRepository {
+    + getAll(): list<shared_ptr<ClinicalAnalysisLaboratory>>
+    + getById(wstring code): optional<shared_ptr<ClinicalAnalysisLaboratory>>
+}
+
+interface TestTypeRepository {
+    + getAll(): list<shared_ptr<TestType>>
+    + getById(wstring internalCode): optional<shared_ptr<TestType>>
+}
+
+interface RegisteredTestRepository {
+    + save(shared_ptr<RegisteredTest> test): Result
+}
+
+interface "Repository<TestType, TestTypeId>" as GenericTestTypeRepository
+
+interface "Repository<RegisteredTest, RegisteredTestId>" as GenericRegisteredTestRepository
+
+TestTypeRepository --|> GenericTestTypeRepository
+RegisteredTestRepository --|> GenericRegisteredTestRepository
+
+' Domain classes
+
+class Client
+
+class ClinicalAnalysisLaboratory
+
+class TestType {
+    - nhsCode: wstring
+    - collectionMethodDescription: wstring
+    + getInternalCode(): wstring
+    + getNhsCode(): wstring
+    + getCollectionMethodDescription(): wstring
+    + getTestTypeParameters(): list<shared_ptr<TestTypeParameter>>
+}
+
+class Parameter {
+    - ID: wstring
+    - name: wstring
+    + getID(): wstring
+    + getName(): wstring
+}
+
+class TestTypeParameter {
+    + getParameter(): shared_ptr<Parameter>
+}
+
+class RegisteredTest {
+    - dateOfPrescription: wstring
+    - sampleCollectionDate: wstring
+    + RegisteredTest(wstring testId, shared_ptr<Client> client, shared_ptr<ClinicalAnalysisLaboratory> laboratory, shared_ptr<TestType> testType, list<shared_ptr<TestTypeParameter>> selectedParameters, wstring prescriptionDate, wstring sampleCollectionDate)
+}
+
+' Entity identifiers
+
+abstract class EntityId {
+    - value: wstring
+    # EntityId(wstring value)
+    # {abstract} isValueValid(wstring value): bool
+    + getValue(): wstring
+}
+
+class TestTypeId {
+    + TestTypeId(wstring value)
+    # isValueValid(wstring value): bool
+}
+
+class RegisteredTestId {
+    + RegisteredTestId(wstring value)
+    # isValueValid(wstring value): bool
+}
+
+class "Entity<TestTypeId>" as TestTypeEntity
+
+class "Entity<RegisteredTestId>" as RegisteredTestEntity
+
+TestTypeId --|> EntityId
+RegisteredTestId --|> EntityId
+
+TestType --|> TestTypeEntity
+RegisteredTest --|> RegisteredTestEntity
+
+TestTypeEntity --> "1" TestTypeId : id
+RegisteredTestEntity --> "1" RegisteredTestId : id
+
+' UI and Controller
+
+RegisterTestView ..> RegisterTestController
+RegisterTestView ..> RegisteredTestDTO
+RegisterTestView ..> ClinicalAnalysisLaboratoryDTO
+RegisterTestView ..> TestTypeDTO
+RegisterTestView ..> TestTypeParameterDTO
+
+RegisterTestController --|> AuthController
+RegisterTestController ..> App
+RegisterTestController ..> ClientService
+RegisterTestController ..> ClinicalAnalysisLaboratoryService
+
+RegisterTestController --> "0..1" TestTypeService : testTypeService
+RegisterTestController --> "0..1" RegisteredTestService : testService
+RegisterTestController --> "0..1" RegisteredTest : test
+
+RegisterTestController ..> RegisteredTestDTO
+RegisterTestController ..> ClinicalAnalysisLaboratoryMapper
+RegisterTestController ..> TestTypeMapper
+RegisterTestController ..> TestTypeParameterMapper
+
+' Application and Factory
+
+App --> "1" RepositoryFactory : uses
+
+App ..> ClientService : creates
+App ..> ClinicalAnalysisLaboratoryService : creates
+App ..> TestTypeService : creates
+App ..> RegisteredTestService : creates
+
+RepositoryFactory ..> ClientRepository
+RepositoryFactory ..> ClinicalAnalysisLaboratoryRepository
+RepositoryFactory ..> TestTypeRepository
+RepositoryFactory ..> RegisteredTestRepository
+
+' Services and Repositories
+
+ClientService --> "1" ClientRepository
+ClinicalAnalysisLaboratoryService --> "1" ClinicalAnalysisLaboratoryRepository
+TestTypeService --> "1" TestTypeRepository
+
+RegisteredTestService --> "1" ClientRepository
+RegisteredTestService --> "1" ClinicalAnalysisLaboratoryRepository
+RegisteredTestService --> "1" TestTypeRepository
+RegisteredTestService --> "1" RegisteredTestRepository
+
+RegisteredTestService ..> RegisteredTestMapper
+RegisteredTestService ..> RegisteredTestDTO
+RegisteredTestService ..> RegisteredTest
+RegisteredTestService ..> TestType
+
+ClientRepository --> "0..*" Client : records
+ClinicalAnalysisLaboratoryRepository --> "0..*" ClinicalAnalysisLaboratory : records
+TestTypeRepository --> "0..*" TestType : records
+RegisteredTestRepository --> "0..*" RegisteredTest : records
+
+' DTOs and Mappers
+
+ClinicalAnalysisLaboratoryMapper ..> ClinicalAnalysisLaboratory
+ClinicalAnalysisLaboratoryMapper ..> ClinicalAnalysisLaboratoryDTO
+
+TestTypeMapper ..> TestType
+TestTypeMapper ..> TestTypeDTO
+
+TestTypeParameterMapper ..> TestTypeParameter
+TestTypeParameterMapper ..> Parameter
+TestTypeParameterMapper ..> TestTypeParameterDTO
+
+RegisteredTestMapper ..> RegisteredTestDTO
+RegisteredTestMapper ..> RegisteredTest : creates
+
+' Domain associations
+
+RegisteredTest "0..*" --> "1" Client
+RegisteredTest "0..*" --> "1" ClinicalAnalysisLaboratory
+RegisteredTest "0..*" --> "1" TestType
+RegisteredTest "0..*" --> "1..*" TestTypeParameter
+
+TestType "1" --> "0..*" TestTypeParameter
+TestTypeParameter "0..*" --> "1" Parameter
+
+
+' Concrete persistence implementations
+
+package "Infrastructure - In-Memory" {
+
+    class MemoryRepositoryFactory {
+        + getClientRepository(): shared_ptr<ClientRepository>
+        + getClinicalAnalysisLaboratoryRepository(): shared_ptr<ClinicalAnalysisLaboratoryRepository>
+        + getTestTypeRepository(): shared_ptr<TestTypeRepository>
+        + getRegisteredTestRepository(): shared_ptr<RegisteredTestRepository>
+    }
+
+    class MemoryClientRepository {
+        + getById(wstring citizenCardNumber): optional<shared_ptr<Client>>
+    }
+
+    class MemoryClinicalAnalysisLaboratoryRepository {
+        + getAll(): list<shared_ptr<ClinicalAnalysisLaboratory>>
+        + getById(wstring code): optional<shared_ptr<ClinicalAnalysisLaboratory>>
+    }
+
+    class MemoryTestTypeRepository {
+        + getAll(): list<shared_ptr<TestType>>
+        + getById(wstring internalCode): optional<shared_ptr<TestType>>
+    }
+
+    class MemoryRegisteredTestRepository {
+        + save(shared_ptr<RegisteredTest> test): Result
+    }
+}
+
+' Interface realizations
+
+MemoryRepositoryFactory ..|> RepositoryFactory
+
+MemoryClientRepository ..|> ClientRepository
+MemoryClinicalAnalysisLaboratoryRepository ..|> ClinicalAnalysisLaboratoryRepository
+MemoryTestTypeRepository ..|> TestTypeRepository
+MemoryRegisteredTestRepository ..|> RegisteredTestRepository
+
+' Repository Factory associations
+
+MemoryRepositoryFactory --> "1" MemoryClientRepository
+MemoryRepositoryFactory --> "1" MemoryClinicalAnalysisLaboratoryRepository
+MemoryRepositoryFactory --> "1" MemoryTestTypeRepository
+MemoryRepositoryFactory --> "1" MemoryRegisteredTestRepository
+
+note bottom of MemoryRepositoryFactory
+    The current persistence mode is memory.
+    Alternative implementations can be
+    selected through application configuration.
+end note
+
+note bottom of MemoryTestTypeRepository
+    Reuses MemoryRepository<TestType, TestTypeId>.
+    Requires migration of the existing test type catalogue.
+end note
+
+note bottom of MemoryRegisteredTestRepository
+    Reuses MemoryRepository<RegisteredTest, RegisteredTestId>.
+end note
+
+
+@enduml
