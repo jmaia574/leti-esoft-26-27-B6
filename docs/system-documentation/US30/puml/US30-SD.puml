@@ -1,18 +1,17 @@
 @startuml
-
 title US30 - Update Client Personal Data\nSequence Diagram (SD)
 
 skinparam backgroundColor #FFFFFF
 skinparam shadowing false
 skinparam sequenceMessageAlign center
-skinparam responseMessageBelowArrow true
 
-autoactivate on
+autonumber
 
 actor "Client" as User
 participant "view:UpdateClientDataView" as View
 participant "controller:UpdateClientDataController" as Ctrl
-participant "app:App" as App
+participant "App"
+participant "app:App" as AppInstance
 participant "factory:RepositoryFactory" as Factory
 participant "service:ClientService" as Service
 participant "repo:ClientRepository" as Repo
@@ -23,104 +22,109 @@ participant "client:Client" as DomainClient
 activate User
 
 ' =====================================================
-' 1. REQUEST PERSONAL DATA UPDATE
+' 1. REQUEST PERSONAL DATA UPDATE & RETRIEVE CURRENT DATA
 ' =====================================================
 
 User -> View : asks to update personal data
+activate View
+View --> Ctrl** : create(userToken)
+activate Ctrl
+Ctrl --> View
+deactivate Ctrl
 
 View -> Ctrl : getClientData()
+activate Ctrl
 
-Ctrl -> Ctrl : resolveService()
+Ctrl -> App : getInstance()
+activate App
+App --> Ctrl : app
+deactivate App
 
-opt Service not yet resolved
-
-    Ctrl -> App : getInstance()
-    App --> Ctrl : app
-
-    Ctrl -> App : getClientService()
-
-    App -> Factory : getClientRepository()
-    Factory --> App : repo
-
-    App --> Service** : create(repo)
-    App --> Ctrl : service
-
-end
-
-' =====================================================
-' 2. RETRIEVE CURRENT CLIENT DATA
-' =====================================================
+Ctrl -> AppInstance : getClientService()
+activate AppInstance
+AppInstance -> Factory : getClientRepository()
+activate Factory
+Factory --> AppInstance : repo
+deactivate Factory
+AppInstance --> Service** : create(repo)
+AppInstance --> Ctrl : service
+deactivate AppInstance
 
 Ctrl -> Service : getByCitizenCardNumber(userToken)
-
+activate Service
 Service -> Repo : getById(userToken)
+activate Repo
 Repo --> Service : client
-
+deactivate Repo
 Service --> Ctrl : client
+deactivate Service
 
 Ctrl -> Mapper : toDTO(client)
-
+activate Mapper
+Mapper --> DTO** : create(name, citizenCardNumber, nhsNumber,\nbirthDate, sex, taxIdentificationNumber, phoneNumber, email)
 Mapper --> Ctrl : dto
+deactivate Mapper
 
 Ctrl --> View : dto
+deactivate Ctrl
 
-View --> User : shows current personal data\nand requests updated values
+View --> User : displays current personal data\nand requests updated values
+deactivate View
 
 ' =====================================================
-' 3. PREPARE UPDATED DATA
+' 2. PROVIDE UPDATED DATA & CONFIRM
 ' =====================================================
 
-User -> View : types updated personal data
+User -> View : provides updated personal data\n(name, birthDate, sex, phoneNumber, email)
+activate View
+View -> View : prepares updatedDTO\npreserving unchanged values
+activate View
+View --> View
+deactivate View
+View --> User : displays updated data preview\nand requests confirmation
+deactivate View
 
-View -> View : prepares updated DTO\npreserving unchanged values
-
-View --> User : shows updated data preview\nand requests confirmation
+' =====================================================
+' 3. UPDATE DOMAIN ENTITY & PERSIST
+' =====================================================
 
 User -> View : confirms the changes
-
-' =====================================================
-' 4. REQUEST UPDATE
-' =====================================================
-
+activate View
 View -> Ctrl : updateClientData(updatedDTO)
-
-Ctrl -> Ctrl : resolveService()
+activate Ctrl
 
 Ctrl -> Service : updatePersonalData(userToken, updatedDTO)
-
-' =====================================================
-' 5. RETRIEVE CLIENT
-' =====================================================
+activate Service
 
 Service -> Repo : getById(userToken)
+activate Repo
 Repo --> Service : client
-
-' =====================================================
-' 6. UPDATE DOMAIN ENTITY
-' =====================================================
-
-Service -> Service : stores original editable values
+deactivate Repo
 
 Service -> Mapper : updateModel(client, updatedDTO)
-
+activate Mapper
 Mapper -> DomainClient : updatePersonalData(name, birthDate,\nsex, phoneNumber, email)
-
-DomainClient --> Mapper : Result::OK()
-
-Mapper --> Service : Result::OK()
-
-' =====================================================
-' 7. PERSIST UPDATED CLIENT
-' =====================================================
+activate DomainClient
+DomainClient -> DomainClient : validate editable attributes
+activate DomainClient
+DomainClient --> DomainClient : ok
+deactivate DomainClient
+DomainClient --> Mapper : ok
+deactivate DomainClient
+Mapper --> Service : ok
+deactivate Mapper
 
 Service -> Repo : save(client)
+activate Repo
+Repo --> Service : ok
+deactivate Repo
 
-Repo --> Service : Result::OK()
+Service --> Ctrl : ok
+deactivate Service
 
-Service --> Ctrl : Result::OK()
-
-Ctrl --> View : Result::OK()
-
+Ctrl --> View : ok
+deactivate Ctrl
 View --> User : informs operation success
-
+deactivate View
+deactivate User
 @enduml
