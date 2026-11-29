@@ -43,7 +43,8 @@ This is the common target design used by the US12 and US13 diagrams and document
 
 | Component | Contract |
 |:---|:---|
-| Employee | `ID : int`, name, phone number, e-mail address, one role, and optional Doctor Index Number. `getID()` exposes the numeric ID. The Doctor Index Number is mandatory for a Specialist Doctor. |
+| Employee | `ID : int`, name, phone number, e-mail address, and one role. `getID()` exposes the numeric ID. |
+| SpecialistDoctor | Specializes `Employee` (`Employee <|-- SpecialistDoctor`), adding the mandatory `doctorIndexNumber` attribute and `getDoctorIndexNumber()`. |
 | EmployeeRepository | One in-memory employee collection for the session; `getNextID()`, `existsByID(ID)`, `existsByPhoneNumber(...)`, `existsByEmailAddress(...)`, `add(employee)`, `findByRole(role)`, and `count()`. |
 | ID sequence | Starts at 1 for an initially empty repository and advances after successful insertion. Preserving the sequence after rejection is a team proposal recorded in US12. |
 | RegisterEmployee | Receives the shared repository and returns `std::optional<int>` from `execute(...)`: the assigned ID on success or no value on rejection. |

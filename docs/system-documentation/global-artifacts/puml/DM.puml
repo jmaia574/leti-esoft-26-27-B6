@@ -22,7 +22,9 @@ class Administrator
 class Receptionist
 class MedicalLabTechnician
 class ClinicalChemistryTechnologist
-class SpecialistDoctor
+class SpecialistDoctor {
+    doctorIndexNumber
+}
 class Courier
 
 class Employee {
@@ -30,7 +32,6 @@ class Employee {
     name
     phoneNumber
     emailAddress
-    doctorIndexNumber [0..1]
 }
 
 class Role {
@@ -135,20 +136,22 @@ Administrator "0..*" -- "0..*" Parameter : manages >
 Administrator "0..*" -- "0..*" ClinicalAnalysisLaboratory : manages >
 Administrator "0..*" -- "0..*" Employee : manages and consults >
 Employee "0..*" -- "1" Role : is assigned to >
+Employee <|-- SpecialistDoctor
 
 note right of Employee
 US12 and US13 share this Employee concept.
 ID is numeric and sequential, starting at 1.
 Phone number and e-mail address are unique.
-Doctor Index Number is mandatory
-when the role is Specialist Doctor.
+SpecialistDoctor specializes Employee and
+holds the mandatory doctorIndexNumber.
 end note
 
 note right of Role
-The accepted role catalog and its mapping
-to the named professional participants
-must be confirmed. No extra role values
-or inheritance hierarchy are implied.
+Each employee has one assigned role.
+SpecialistDoctor is modeled as a conceptual
+subclass of Employee because it has its own
+attribute (doctorIndexNumber) and association
+(prepares Report).
 end note
 
 note bottom of Parameter
