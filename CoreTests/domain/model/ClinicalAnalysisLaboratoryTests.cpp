@@ -136,6 +136,8 @@ TEST_F(ClinicalAnalysisLaboratoryFixture, ValidatesEmailFormat) {
     EXPECT_FALSE(ClinicalAnalysisLaboratory::isValidEmail(L"user@"));
     EXPECT_FALSE(ClinicalAnalysisLaboratory::isValidEmail(L"user@domain"));
     EXPECT_FALSE(ClinicalAnalysisLaboratory::isValidEmail(L"user@domain."));
+    EXPECT_FALSE(ClinicalAnalysisLaboratory::isValidEmail(L"user@domain.com."));
+    EXPECT_FALSE(ClinicalAnalysisLaboratory::isValidEmail(L"user@domain..com"));
     EXPECT_FALSE(ClinicalAnalysisLaboratory::isValidEmail(L"user@@domain.com"));
     EXPECT_FALSE(ClinicalAnalysisLaboratory::isValidEmail(L"user @domain.com"));
 

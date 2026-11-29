@@ -5,62 +5,111 @@ skinparam backgroundColor #FFFFFF
 skinparam shadowing false
 skinparam sequenceMessageAlign center
 
-autoactivate on
-
 actor "Administrator" as User
 participant "view:RegisterClinicalAnalysisLaboratoryView" as View
 participant "controller:RegisterClinicalAnalysisLaboratoryController" as Ctrl
-participant "app:App" as App
+participant "dto:ClinicalAnalysisLaboratoryDTO" as DTO
+participant "App"
+participant "app:App" as AppInstance
 participant "factory:RepositoryFactory" as Factory
 participant "service:ClinicalAnalysisLaboratoryService" as Service
 participant "repo:ClinicalAnalysisLaboratoryRepository" as Repo
 participant "ClinicalAnalysisLaboratoryMapper" as Mapper
-participant "dto:ClinicalAnalysisLaboratoryDTO" as DTO
 participant "lab:ClinicalAnalysisLaboratory" as Lab
 
 activate User
 
 User -> View : asks to register a new clinical analysis laboratory
+activate View
+View --> Ctrl** : create(userToken)
+activate Ctrl
+Ctrl -> Ctrl : ensureUserHasRole("ADMIN")
+activate Ctrl
+Ctrl --> Ctrl : true
+deactivate Ctrl
+Ctrl --> View
+deactivate Ctrl
 View --> User : requests data (code, address, phoneNumber,\nemail, openingHour, closingHour)
+deactivate View
 
 User -> View : types requested data
-View -> View : creates dto(code, ..., closingHour)
-View --> View : dto
+activate View
+View --> DTO** : create(code, address, phoneNumber,\nemail, openingHour, closingHour)
 View -> Ctrl : registerLaboratory(dto)
+activate Ctrl
 
 Ctrl -> App : getInstance()
+activate App
 App --> Ctrl : app
-Ctrl -> App : getClinicalAnalysisLaboratoryService()
-App -> Factory : getClinicalAnalysisLaboratoryRepository()
-Factory --> App : repo
-App --> Service** : create(repo)
-App --> Ctrl : service
+deactivate App
+
+Ctrl -> AppInstance : getClinicalAnalysisLaboratoryService()
+activate AppInstance
+AppInstance -> Factory : getClinicalAnalysisLaboratoryRepository()
+activate Factory
+Factory --> AppInstance : repo
+deactivate Factory
+AppInstance --> Service** : create(repo)
+AppInstance --> Ctrl : service
+deactivate AppInstance
 
 Ctrl -> Service : create(dto)
+activate Service
 Service -> Mapper : toModel(dto)
-Mapper -> DTO : reads attributes (code, ..., closingHour)
-DTO --> Mapper : data
-Mapper --> Lab** : create(code, address, phoneNumber,\nemail, openingHour, closingHour)
+activate Mapper
+Mapper --> Lab** : create(dto.code, dto.address, dto.phoneNumber,\ndto.email, dto.openingHour, dto.closingHour)
 activate Lab
-Lab -> Lab : validate(...)
-Lab --> Lab : ok
-||1||
+Lab -> Lab : validate(address, phoneNumber,\nemail, openingHour, closingHour)
+activate Lab
+Lab --> Lab
+deactivate Lab
+Lab --> Mapper : lab
 deactivate Lab
 Mapper --> Service : lab
+deactivate Mapper
 Service --> Ctrl : lab
+deactivate Service
 
 Ctrl -> Service : addOrUpdate(lab)
+activate Service
 Service -> Service : validate(lab)
+activate Service
+Service -> Lab : getCode()
+activate Lab
+Lab --> Service : code
+deactivate Lab
 Service -> Repo : getById(code)
+activate Repo
 Repo --> Service : nullopt
+deactivate Repo
+Service -> Lab : getPhoneNumber()
+activate Lab
+Lab --> Service : phoneNumber
+deactivate Lab
 Service -> Repo : getByPhoneNumber(phoneNumber)
+activate Repo
 Repo --> Service : nullopt
+deactivate Repo
+Service -> Lab : getEmail()
+activate Lab
+Lab --> Service : email
+deactivate Lab
 Service -> Repo : getByEmail(email)
+activate Repo
 Repo --> Service : nullopt
+deactivate Repo
 Service --> Service : ok
+deactivate Service
 Service -> Repo : save(lab)
+activate Repo
 Repo --> Service : ok
+deactivate Repo
 Service --> Ctrl : ok
+deactivate Service
+
 Ctrl --> View : ok
+deactivate Ctrl
 View --> User : informs operation success
+deactivate View
+deactivate User
 @enduml

@@ -2,6 +2,7 @@
 
 #include <stdexcept>
 #include "application/App.h"
+#include "domain/model/ClinicalAnalysisLaboratory.h"
 
 RegisterClinicalAnalysisLaboratoryController::RegisterClinicalAnalysisLaboratoryController(const wstring &userToken)
     : AuthController(userToken) {
@@ -29,8 +30,6 @@ shared_ptr<ClinicalAnalysisLaboratoryService> RegisterClinicalAnalysisLaboratory
     }
     return this->service;
 }
-
-#include "domain/model/ClinicalAnalysisLaboratory.h"
 
 Result RegisterClinicalAnalysisLaboratoryController::registerLaboratory(const ClinicalAnalysisLaboratoryDTO &dto) {
     shared_ptr<ClinicalAnalysisLaboratoryService> activeService = resolveService();

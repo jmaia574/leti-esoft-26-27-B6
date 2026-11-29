@@ -126,8 +126,11 @@ bool ClinicalAnalysisLaboratory::isValidEmail(const wstring &email) {
         return false;
     }
 
-    const size_t dotPos = trimmed.find(L'.', atPos + 1);
-    if (dotPos == wstring::npos || dotPos == atPos + 1 || dotPos == trimmed.size() - 1) {
+    const size_t firstDot = trimmed.find(L'.', atPos + 1);
+    const size_t lastDot = trimmed.rfind(L'.');
+    if (firstDot == wstring::npos || firstDot == atPos + 1 ||
+        lastDot == trimmed.size() - 1 ||
+        trimmed.find(L"..", atPos + 1) != wstring::npos) {
         return false;
     }
 

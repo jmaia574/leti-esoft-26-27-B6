@@ -1,120 +1,169 @@
-<svg xmlns="http://www.w3.org/2000/svg" version="1.1" style="width:2115px;height:930px;background:#FFFFFF;" width="2115px" height="930px" viewBox="0 0 2115 930">
-<g class="title"><text x="900.00" y="24" fill="#000" font-size="14" font-weight="700">US14 - Register a Clinical Analysis Laboratory</text><text x="991.00" y="42" fill="#000" font-size="14" font-weight="700">Class Diagram (CD)</text></g>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" style="width:2719px;height:1279px;background:#FFFFFF;" width="2719px" height="1279px" viewBox="0 0 2719 1279">
+<g class="title"><text x="1202.00" y="24" fill="#000" font-size="14" font-weight="700">US14 - Register a Clinical Analysis Laboratory</text><text x="1293.00" y="42" fill="#000" font-size="14" font-weight="700">Class Diagram (CD)</text></g>
 <g class="entity" id="cls_RegisterClinicalAnalysisLaboratoryView">
-<rect x="171.50" y="65.00" width="456.00" height="86.00" fill="#F1F1F1" style="stroke:#181818;stroke-width:0.5;" rx="2.5" ry="2.5"/>
-<text x="275.50" y="82.00" fill="#000" font-size="14">RegisterClinicalAnalysisLaboratoryView</text>
-<line x1="172.50" y1="95.00" x2="626.50" y2="95.00" style="stroke:#181818;stroke-width:0.5;"/>
-<line x1="172.50" y1="105.00" x2="626.50" y2="105.00" style="stroke:#181818;stroke-width:0.5;"/>
-<text x="183.50" y="121.00" fill="#000" font-size="14">+RegisterClinicalAnalysisLaboratoryView(wstring userToken)</text>
-<text x="183.50" y="139.00" fill="#000" font-size="14">+show() : int</text>
+<rect x="166.50" y="65.00" width="470.00" height="86.00" fill="#F1F1F1" style="stroke:#181818;stroke-width:0.5;" rx="2.5" ry="2.5"/>
+<text x="277.50" y="82.00" fill="#000" font-size="14">RegisterClinicalAnalysisLaboratoryView</text>
+<line x1="167.50" y1="95.00" x2="635.50" y2="95.00" style="stroke:#181818;stroke-width:0.5;"/>
+<line x1="167.50" y1="105.00" x2="635.50" y2="105.00" style="stroke:#181818;stroke-width:0.5;"/>
+<text x="178.50" y="121.00" fill="#000" font-size="14">+ RegisterClinicalAnalysisLaboratoryView(userToken : wstring)</text>
+<text x="178.50" y="139.00" fill="#000" font-size="14"># renderBody() : int</text>
 </g>
 <g class="entity" id="cls_RegisterClinicalAnalysisLaboratoryController">
-<rect x="153.00" y="301.00" width="493.00" height="86.00" fill="#F1F1F1" style="stroke:#181818;stroke-width:0.5;" rx="2.5" ry="2.5"/>
-<text x="259.00" y="318.00" fill="#000" font-size="14">RegisterClinicalAnalysisLaboratoryController</text>
-<line x1="154.00" y1="331.00" x2="645.00" y2="331.00" style="stroke:#181818;stroke-width:0.5;"/>
-<line x1="154.00" y1="341.00" x2="645.00" y2="341.00" style="stroke:#181818;stroke-width:0.5;"/>
-<text x="165.00" y="357.00" fill="#000" font-size="14">+RegisterClinicalAnalysisLaboratoryController(wstring userToken)</text>
-<text x="165.00" y="375.00" fill="#000" font-size="14">+registerLaboratory(ClinicalAnalysisLaboratoryDTO dto) : Result</text>
+<rect x="148.00" y="319.00" width="507.00" height="104.00" fill="#F1F1F1" style="stroke:#181818;stroke-width:0.5;" rx="2.5" ry="2.5"/>
+<text x="261.00" y="336.00" fill="#000" font-size="14">RegisterClinicalAnalysisLaboratoryController</text>
+<line x1="149.00" y1="349.00" x2="654.00" y2="349.00" style="stroke:#181818;stroke-width:0.5;"/>
+<line x1="149.00" y1="359.00" x2="654.00" y2="359.00" style="stroke:#181818;stroke-width:0.5;"/>
+<text x="160.00" y="375.00" fill="#000" font-size="14">+ RegisterClinicalAnalysisLaboratoryController(userToken : wstring)</text>
+<text x="160.00" y="393.00" fill="#000" font-size="14">+ registerLaboratory(dto : ClinicalAnalysisLaboratoryDTO) : Result</text>
+<text x="160.00" y="411.00" fill="#000" font-size="14"># ensureUserHasRole(role : wstring) : bool</text>
 </g>
 <g class="entity" id="cls_ClinicalAnalysisLaboratoryDTO">
-<rect x="1666.00" y="65.00" width="268.00" height="158.00" fill="#F1F1F1" style="stroke:#181818;stroke-width:0.5;" rx="2.5" ry="2.5"/>
-<text x="1702.00" y="82.00" fill="#000" font-size="14">ClinicalAnalysisLaboratoryDTO</text>
-<line x1="1667.00" y1="95.00" x2="1933.00" y2="95.00" style="stroke:#181818;stroke-width:0.5;"/>
-<text x="1678.00" y="111.00" fill="#000" font-size="14">+code : wstring</text>
-<text x="1678.00" y="129.00" fill="#000" font-size="14">+address : wstring</text>
-<text x="1678.00" y="147.00" fill="#000" font-size="14">+phoneNumber : wstring</text>
-<text x="1678.00" y="165.00" fill="#000" font-size="14">+email : wstring</text>
-<text x="1678.00" y="183.00" fill="#000" font-size="14">+openingHour : wstring</text>
-<text x="1678.00" y="201.00" fill="#000" font-size="14">+closingHour : wstring</text>
-<line x1="1667.00" y1="213.00" x2="1933.00" y2="213.00" style="stroke:#181818;stroke-width:0.5;"/>
+<rect x="1578.00" y="65.00" width="1096.00" height="176.00" fill="#F1F1F1" style="stroke:#181818;stroke-width:0.5;" rx="2.5" ry="2.5"/>
+<text x="2028.00" y="82.00" fill="#000" font-size="14">ClinicalAnalysisLaboratoryDTO</text>
+<line x1="1579.00" y1="95.00" x2="2673.00" y2="95.00" style="stroke:#181818;stroke-width:0.5;"/>
+<text x="1590.00" y="111.00" fill="#000" font-size="14">+ code : wstring</text>
+<text x="1590.00" y="129.00" fill="#000" font-size="14">+ address : wstring</text>
+<text x="1590.00" y="147.00" fill="#000" font-size="14">+ phoneNumber : wstring</text>
+<text x="1590.00" y="165.00" fill="#000" font-size="14">+ email : wstring</text>
+<text x="1590.00" y="183.00" fill="#000" font-size="14">+ openingHour : wstring</text>
+<text x="1590.00" y="201.00" fill="#000" font-size="14">+ closingHour : wstring</text>
+<line x1="1579.00" y1="213.00" x2="2673.00" y2="213.00" style="stroke:#181818;stroke-width:0.5;"/>
+<text x="1590.00" y="229.00" fill="#000" font-size="14">+ ClinicalAnalysisLaboratoryDTO(code : wstring, address : wstring, phoneNumber : wstring, email : wstring, openingHour : wstring, closingHour : wstring)</text>
 </g>
 <g class="entity" id="cls_App">
-<rect x="118.50" y="479.00" width="562.00" height="104.00" fill="#F1F1F1" style="stroke:#181818;stroke-width:0.5;" rx="2.5" ry="2.5"/>
-<text x="387.00" y="496.00" fill="#000" font-size="14">App</text>
-<line x1="119.50" y1="509.00" x2="679.50" y2="509.00" style="stroke:#181818;stroke-width:0.5;"/>
-<line x1="119.50" y1="519.00" x2="679.50" y2="519.00" style="stroke:#181818;stroke-width:0.5;"/>
-<text x="130.50" y="535.00" fill="#000" font-size="14">-App()</text>
-<text x="130.50" y="553.00" fill="#000" font-size="14" text-decoration="underline">+getInstance() : App&amp;</text>
-<text x="130.50" y="571.00" fill="#000" font-size="14">+getClinicalAnalysisLaboratoryService() : ClinicalAnalysisLaboratoryService</text>
+<rect x="118.50" y="518.00" width="566.00" height="122.00" fill="#F1F1F1" style="stroke:#181818;stroke-width:0.5;" rx="2.5" ry="2.5"/>
+<text x="389.00" y="535.00" fill="#000" font-size="14">App</text>
+<line x1="119.50" y1="548.00" x2="683.50" y2="548.00" style="stroke:#181818;stroke-width:0.5;"/>
+<line x1="119.50" y1="558.00" x2="683.50" y2="558.00" style="stroke:#181818;stroke-width:0.5;"/>
+<text x="130.50" y="574.00" fill="#000" font-size="14">- App()</text>
+<text x="130.50" y="592.00" fill="#000" font-size="14">- createRepositoryFactory(persistenceMode : wstring) : RepositoryFactory</text>
+<text x="130.50" y="610.00" fill="#000" font-size="14" text-decoration="underline">+ getInstance() : App</text>
+<text x="130.50" y="628.00" fill="#000" font-size="14">+ getClinicalAnalysisLaboratoryService() : ClinicalAnalysisLaboratoryService</text>
 </g>
 <g class="entity" id="cls_RepositoryFactory">
-<rect x="95.00" y="764.00" width="609.00" height="82.00" fill="#F1F1F1" style="stroke:#181818;stroke-width:0.5;" rx="2.5" ry="2.5"/>
-<text x="358.50" y="781.00" fill="#000" font-size="13" font-style="italic">&lt;&lt;interface&gt;&gt;</text>
-<text x="341.50" y="797.00" fill="#000" font-size="14">RepositoryFactory</text>
-<line x1="96.00" y1="808.00" x2="703.00" y2="808.00" style="stroke:#181818;stroke-width:0.5;"/>
-<line x1="96.00" y1="818.00" x2="703.00" y2="818.00" style="stroke:#181818;stroke-width:0.5;"/>
-<text x="107.00" y="834.00" fill="#000" font-size="14">+getClinicalAnalysisLaboratoryRepository() : ClinicalAnalysisLaboratoryRepository</text>
+<rect x="95.00" y="892.00" width="613.00" height="82.00" fill="#F1F1F1" style="stroke:#181818;stroke-width:0.5;" rx="2.5" ry="2.5"/>
+<text x="360.50" y="909.00" fill="#000" font-size="13" font-style="italic">&lt;&lt;interface&gt;&gt;</text>
+<text x="343.50" y="925.00" fill="#000" font-size="14">RepositoryFactory</text>
+<line x1="96.00" y1="936.00" x2="707.00" y2="936.00" style="stroke:#181818;stroke-width:0.5;"/>
+<line x1="96.00" y1="946.00" x2="707.00" y2="946.00" style="stroke:#181818;stroke-width:0.5;"/>
+<text x="107.00" y="962.00" fill="#000" font-size="14">+ getClinicalAnalysisLaboratoryRepository() : ClinicalAnalysisLaboratoryRepository</text>
+</g>
+<g class="entity" id="cls_MemoryRepositoryFactory">
+<rect x="95.00" y="1122.00" width="613.00" height="86.00" fill="#F1F1F1" style="stroke:#181818;stroke-width:0.5;" rx="2.5" ry="2.5"/>
+<text x="318.50" y="1139.00" fill="#000" font-size="14">MemoryRepositoryFactory</text>
+<line x1="96.00" y1="1152.00" x2="707.00" y2="1152.00" style="stroke:#181818;stroke-width:0.5;"/>
+<line x1="96.00" y1="1162.00" x2="707.00" y2="1162.00" style="stroke:#181818;stroke-width:0.5;"/>
+<text x="107.00" y="1178.00" fill="#000" font-size="14">+ MemoryRepositoryFactory()</text>
+<text x="107.00" y="1196.00" fill="#000" font-size="14">+ getClinicalAnalysisLaboratoryRepository() : ClinicalAnalysisLaboratoryRepository</text>
 </g>
 <g class="entity" id="cls_ClinicalAnalysisLaboratoryService">
-<rect x="829.00" y="479.00" width="586.00" height="122.00" fill="#F1F1F1" style="stroke:#181818;stroke-width:0.5;" rx="2.5" ry="2.5"/>
-<text x="1015.50" y="496.00" fill="#000" font-size="14">ClinicalAnalysisLaboratoryService</text>
-<line x1="830.00" y1="509.00" x2="1414.00" y2="509.00" style="stroke:#181818;stroke-width:0.5;"/>
-<line x1="830.00" y1="519.00" x2="1414.00" y2="519.00" style="stroke:#181818;stroke-width:0.5;"/>
-<text x="841.00" y="535.00" fill="#000" font-size="14">+ClinicalAnalysisLaboratoryService(ClinicalAnalysisLaboratoryRepository repo)</text>
-<text x="841.00" y="553.00" fill="#000" font-size="14">+create(ClinicalAnalysisLaboratoryDTO dto) : ClinicalAnalysisLaboratory</text>
-<text x="841.00" y="571.00" fill="#000" font-size="14">+addOrUpdate(ClinicalAnalysisLaboratory obj) : Result</text>
-<text x="841.00" y="589.00" fill="#000" font-size="14">-validate(ClinicalAnalysisLaboratory obj) : Result</text>
+<rect x="843.00" y="518.00" width="600.00" height="122.00" fill="#F1F1F1" style="stroke:#181818;stroke-width:0.5;" rx="2.5" ry="2.5"/>
+<text x="1036.50" y="535.00" fill="#000" font-size="14">ClinicalAnalysisLaboratoryService</text>
+<line x1="844.00" y1="548.00" x2="1442.00" y2="548.00" style="stroke:#181818;stroke-width:0.5;"/>
+<line x1="844.00" y1="558.00" x2="1442.00" y2="558.00" style="stroke:#181818;stroke-width:0.5;"/>
+<text x="855.00" y="574.00" fill="#000" font-size="14">+ ClinicalAnalysisLaboratoryService(repo : ClinicalAnalysisLaboratoryRepository)</text>
+<text x="855.00" y="592.00" fill="#000" font-size="14">+ create(dto : ClinicalAnalysisLaboratoryDTO) : ClinicalAnalysisLaboratory</text>
+<text x="855.00" y="610.00" fill="#000" font-size="14">+ addOrUpdate(obj : ClinicalAnalysisLaboratory) : Result</text>
+<text x="855.00" y="628.00" fill="#000" font-size="14">- validate(obj : ClinicalAnalysisLaboratory) : Result</text>
 </g>
 <g class="entity" id="cls_ClinicalAnalysisLaboratoryMapper">
-<rect x="1525.00" y="301.00" width="550.00" height="86.00" fill="#F1F1F1" style="stroke:#181818;stroke-width:0.5;" rx="2.5" ry="2.5"/>
-<text x="1693.00" y="318.00" fill="#000" font-size="14">ClinicalAnalysisLaboratoryMapper</text>
-<line x1="1526.00" y1="331.00" x2="2074.00" y2="331.00" style="stroke:#181818;stroke-width:0.5;"/>
-<line x1="1526.00" y1="341.00" x2="2074.00" y2="341.00" style="stroke:#181818;stroke-width:0.5;"/>
-<text x="1537.00" y="357.00" fill="#000" font-size="14" text-decoration="underline">+toModel(ClinicalAnalysisLaboratoryDTO dto) : ClinicalAnalysisLaboratory</text>
-<text x="1537.00" y="375.00" fill="#000" font-size="14" text-decoration="underline">+toDTO(ClinicalAnalysisLaboratory lab) : ClinicalAnalysisLaboratoryDTO</text>
+<rect x="1844.00" y="319.00" width="564.00" height="68.00" fill="#F1F1F1" style="stroke:#181818;stroke-width:0.5;" rx="2.5" ry="2.5"/>
+<text x="2019.00" y="336.00" fill="#000" font-size="14">ClinicalAnalysisLaboratoryMapper</text>
+<line x1="1845.00" y1="349.00" x2="2407.00" y2="349.00" style="stroke:#181818;stroke-width:0.5;"/>
+<line x1="1845.00" y1="359.00" x2="2407.00" y2="359.00" style="stroke:#181818;stroke-width:0.5;"/>
+<text x="1856.00" y="375.00" fill="#000" font-size="14" text-decoration="underline">+ toModel(dto : ClinicalAnalysisLaboratoryDTO) : ClinicalAnalysisLaboratory</text>
 </g>
 <g class="entity" id="cls_ClinicalAnalysisLaboratoryRepository">
-<rect x="814.00" y="764.00" width="616.00" height="136.00" fill="#F1F1F1" style="stroke:#181818;stroke-width:0.5;" rx="2.5" ry="2.5"/>
-<text x="1081.00" y="781.00" fill="#000" font-size="13" font-style="italic">&lt;&lt;interface&gt;&gt;</text>
-<text x="1005.00" y="797.00" fill="#000" font-size="14">ClinicalAnalysisLaboratoryRepository</text>
-<line x1="815.00" y1="808.00" x2="1429.00" y2="808.00" style="stroke:#181818;stroke-width:0.5;"/>
-<line x1="815.00" y1="818.00" x2="1429.00" y2="818.00" style="stroke:#181818;stroke-width:0.5;"/>
-<text x="826.00" y="834.00" fill="#000" font-size="14">+save(ClinicalAnalysisLaboratory obj) : Result</text>
-<text x="826.00" y="852.00" fill="#000" font-size="14">+getById(wstring code) : optional&lt;ClinicalAnalysisLaboratory&gt;</text>
-<text x="826.00" y="870.00" fill="#000" font-size="14">+getByPhoneNumber(wstring phoneNumber) : optional&lt;ClinicalAnalysisLaboratory&gt;</text>
-<text x="826.00" y="888.00" fill="#000" font-size="14">+getByEmail(wstring email) : optional&lt;ClinicalAnalysisLaboratory&gt;</text>
+<rect x="828.00" y="892.00" width="630.00" height="136.00" fill="#F1F1F1" style="stroke:#181818;stroke-width:0.5;" rx="2.5" ry="2.5"/>
+<text x="1102.00" y="909.00" fill="#000" font-size="13" font-style="italic">&lt;&lt;interface&gt;&gt;</text>
+<text x="1026.00" y="925.00" fill="#000" font-size="14">ClinicalAnalysisLaboratoryRepository</text>
+<line x1="829.00" y1="936.00" x2="1457.00" y2="936.00" style="stroke:#181818;stroke-width:0.5;"/>
+<line x1="829.00" y1="946.00" x2="1457.00" y2="946.00" style="stroke:#181818;stroke-width:0.5;"/>
+<text x="840.00" y="962.00" fill="#000" font-size="14">+ save(obj : ClinicalAnalysisLaboratory) : Result</text>
+<text x="840.00" y="980.00" fill="#000" font-size="14">+ getById(code : wstring) : optional&lt;ClinicalAnalysisLaboratory&gt;</text>
+<text x="840.00" y="998.00" fill="#000" font-size="14">+ getByPhoneNumber(phoneNumber : wstring) : optional&lt;ClinicalAnalysisLaboratory&gt;</text>
+<text x="840.00" y="1016.00" fill="#000" font-size="14">+ getByEmail(email : wstring) : optional&lt;ClinicalAnalysisLaboratory&gt;</text>
+</g>
+<g class="entity" id="cls_MemoryClinicalAnalysisLaboratoryRepository">
+<rect x="828.00" y="1122.00" width="630.00" height="122.00" fill="#F1F1F1" style="stroke:#181818;stroke-width:0.5;" rx="2.5" ry="2.5"/>
+<text x="1001.00" y="1139.00" fill="#000" font-size="14">MemoryClinicalAnalysisLaboratoryRepository</text>
+<line x1="829.00" y1="1152.00" x2="1457.00" y2="1152.00" style="stroke:#181818;stroke-width:0.5;"/>
+<line x1="829.00" y1="1162.00" x2="1457.00" y2="1162.00" style="stroke:#181818;stroke-width:0.5;"/>
+<text x="840.00" y="1178.00" fill="#000" font-size="14">+ save(obj : ClinicalAnalysisLaboratory) : Result</text>
+<text x="840.00" y="1196.00" fill="#000" font-size="14">+ getById(code : wstring) : optional&lt;ClinicalAnalysisLaboratory&gt;</text>
+<text x="840.00" y="1214.00" fill="#000" font-size="14">+ getByPhoneNumber(phoneNumber : wstring) : optional&lt;ClinicalAnalysisLaboratory&gt;</text>
+<text x="840.00" y="1232.00" fill="#000" font-size="14">+ getByEmail(email : wstring) : optional&lt;ClinicalAnalysisLaboratory&gt;</text>
 </g>
 <g class="entity" id="cls_ClinicalAnalysisLaboratory">
-<rect x="1527.00" y="479.00" width="546.00" height="230.00" fill="#F1F1F1" style="stroke:#181818;stroke-width:0.5;" rx="2.5" ry="2.5"/>
-<text x="1717.00" y="496.00" fill="#000" font-size="14">ClinicalAnalysisLaboratory</text>
-<line x1="1528.00" y1="509.00" x2="2072.00" y2="509.00" style="stroke:#181818;stroke-width:0.5;"/>
-<text x="1539.00" y="525.00" fill="#000" font-size="14">-code : ClinicalAnalysisLaboratoryId</text>
-<text x="1539.00" y="543.00" fill="#000" font-size="14">-address : wstring</text>
-<text x="1539.00" y="561.00" fill="#000" font-size="14">-phoneNumber : wstring</text>
-<text x="1539.00" y="579.00" fill="#000" font-size="14">-email : wstring</text>
-<text x="1539.00" y="597.00" fill="#000" font-size="14">-openingHour : wstring</text>
-<text x="1539.00" y="615.00" fill="#000" font-size="14">-closingHour : wstring</text>
-<line x1="1528.00" y1="627.00" x2="2072.00" y2="627.00" style="stroke:#181818;stroke-width:0.5;"/>
-<text x="1539.00" y="643.00" fill="#000" font-size="14">+ClinicalAnalysisLaboratory(code, address, phone, email, openH, closeH)</text>
-<text x="1539.00" y="661.00" fill="#000" font-size="14">+hasCode(wstring code) : bool</text>
-<text x="1539.00" y="679.00" fill="#000" font-size="14">+hasPhoneNumber(wstring phoneNumber) : bool</text>
-<text x="1539.00" y="697.00" fill="#000" font-size="14">+hasEmail(wstring email) : bool</text>
+<rect x="1595.00" y="518.00" width="1062.00" height="284.00" fill="#F1F1F1" style="stroke:#181818;stroke-width:0.5;" rx="2.5" ry="2.5"/>
+<text x="2043.00" y="535.00" fill="#000" font-size="14">ClinicalAnalysisLaboratory</text>
+<line x1="1596.00" y1="548.00" x2="2656.00" y2="548.00" style="stroke:#181818;stroke-width:0.5;"/>
+<text x="1607.00" y="564.00" fill="#000" font-size="14">- address : wstring</text>
+<text x="1607.00" y="582.00" fill="#000" font-size="14">- phoneNumber : wstring</text>
+<text x="1607.00" y="600.00" fill="#000" font-size="14">- email : wstring</text>
+<text x="1607.00" y="618.00" fill="#000" font-size="14">- openingHour : wstring</text>
+<text x="1607.00" y="636.00" fill="#000" font-size="14">- closingHour : wstring</text>
+<line x1="1596.00" y1="648.00" x2="2656.00" y2="648.00" style="stroke:#181818;stroke-width:0.5;"/>
+<text x="1607.00" y="664.00" fill="#000" font-size="14">+ ClinicalAnalysisLaboratory(code : wstring, address : wstring, phoneNumber : wstring, email : wstring, openingHour : wstring, closingHour : wstring)</text>
+<text x="1607.00" y="682.00" fill="#000" font-size="14">- validate(address : wstring, phoneNumber : wstring, email : wstring, openingHour : wstring, closingHour : wstring) : void</text>
+<text x="1607.00" y="700.00" fill="#000" font-size="14">+ getCode() : wstring</text>
+<text x="1607.00" y="718.00" fill="#000" font-size="14">+ getPhoneNumber() : wstring</text>
+<text x="1607.00" y="736.00" fill="#000" font-size="14">+ getEmail() : wstring</text>
+<text x="1607.00" y="754.00" fill="#000" font-size="14">+ hasCode(code : wstring) : bool</text>
+<text x="1607.00" y="772.00" fill="#000" font-size="14">+ hasPhoneNumber(phoneNumber : wstring) : bool</text>
+<text x="1607.00" y="790.00" fill="#000" font-size="14">+ hasEmail(email : wstring) : bool</text>
 </g>
-<path d="M399.50,151.00 L399.50,297.00" style="stroke:#181818;stroke-width:1;" fill="none"/><polygon points="399.50,301.00 395.50,291.00 399.50,296.00 403.50,291.00" fill="#181818" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
-<text x="407.50" y="166.00" fill="#000" font-size="13">1</text>
-<text x="407.50" y="293.00" fill="#000" font-size="13">1</text>
-<path d="M627.50,124.00 L1662.00,124.00" style="stroke:#181818;stroke-width:1;stroke-dasharray:7,7;" fill="none"/><polygon points="1666.00,124.00 1656.00,128.00 1661.00,124.00 1656.00,120.00" fill="#181818" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
-<path d="M646.00,319.00 C736.00,319.00 1606.00,152.00 1662.00,152.00" style="stroke:#181818;stroke-width:1;stroke-dasharray:7,7;" fill="none"/><polygon points="1666.00,152.00 1656.00,156.00 1661.00,152.00 1656.00,148.00" fill="#181818" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
-<path d="M399.50,387.00 L399.50,475.00" style="stroke:#181818;stroke-width:1;stroke-dasharray:7,7;" fill="none"/><polygon points="399.50,479.00 395.50,469.00 399.50,474.00 403.50,469.00" fill="#181818" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
-<path d="M576.00,387.00 C576.00,434.00 884.00,434.00 884.00,475.00" style="stroke:#181818;stroke-width:1;" fill="none"/><polygon points="884.00,479.00 880.00,469.00 884.00,474.00 888.00,469.00" fill="#181818" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/><text x="582.00" y="402.00" fill="#000" font-size="13">1</text><text x="892.00" y="471.00" fill="#000" font-size="13">0..1</text><text x="716.00" y="461.00" fill="#000" font-size="13">uses</text>
-<path d="M621.00,387.00 C621.00,417.00 1563.00,417.00 1563.00,475.00" style="stroke:#181818;stroke-width:1;stroke-dasharray:7,7;" fill="none"/><polygon points="1563.00,479.00 1559.00,469.00 1563.00,474.00 1567.00,469.00" fill="#181818" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
-<path d="M118.50,513.00 C76.50,513.00 76.50,547.00 114.50,547.00" style="stroke:#181818;stroke-width:1;" fill="none"/><polygon points="118.50,547.00 108.50,551.00 113.50,547.00 108.50,543.00" fill="#181818" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/><text x="103.50" y="508.00" fill="#000" font-size="13">1</text><text x="103.50" y="542.00" fill="#000" font-size="13">1</text><text x="30.50" y="534.00" fill="#000" font-size="13">instance</text>
-<path d="M399.50,583.00 L399.50,760.00" style="stroke:#181818;stroke-width:1;" fill="none"/><polygon points="399.50,764.00 395.50,754.00 399.50,759.00 403.50,754.00" fill="#181818" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
-<text x="407.50" y="677.50" fill="#000" font-size="13">uses</text>
-<text x="407.50" y="598.00" fill="#000" font-size="13">1</text>
-<text x="385.50" y="756.00" fill="#000" font-size="13">1</text>
-<path d="M680.50,540.00 L825.00,540.00" style="stroke:#181818;stroke-width:1;stroke-dasharray:7,7;" fill="none"/><polygon points="829.00,540.00 819.00,544.00 824.00,540.00 819.00,536.00" fill="#181818" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
-<text x="733.25" y="533.00" fill="#000" font-size="13">creates</text>
-<path d="M704.00,832.00 L810.00,832.00" style="stroke:#181818;stroke-width:1;stroke-dasharray:7,7;" fill="none"/><polygon points="814.00,832.00 804.00,836.00 809.00,832.00 804.00,828.00" fill="#181818" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
-<path d="M1122.00,601.00 L1122.00,760.00" style="stroke:#181818;stroke-width:1;" fill="none"/><polygon points="1122.00,764.00 1118.00,754.00 1122.00,759.00 1126.00,754.00" fill="#181818" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
-<text x="1130.00" y="686.50" fill="#000" font-size="13">uses</text>
-<text x="1130.00" y="616.00" fill="#000" font-size="13">1</text>
-<text x="1130.00" y="756.00" fill="#000" font-size="13">1</text>
-<path d="M1182.00,479.00 C1182.00,205.00 1621.00,205.00 1662.00,205.00" style="stroke:#181818;stroke-width:1;stroke-dasharray:7,7;" fill="none"/><polygon points="1666.00,205.00 1656.00,209.00 1661.00,205.00 1656.00,201.00" fill="#181818" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
-<path d="M1380.00,479.00 C1380.00,423.00 1561.00,423.00 1561.00,391.00" style="stroke:#181818;stroke-width:1;stroke-dasharray:7,7;" fill="none"/><polygon points="1561.00,387.00 1565.00,397.00 1561.00,392.00 1557.00,397.00" fill="#181818" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
-<path d="M1415.00,540.00 L1523.00,540.00" style="stroke:#181818;stroke-width:1;stroke-dasharray:7,7;" fill="none"/><polygon points="1527.00,540.00 1517.00,544.00 1522.00,540.00 1517.00,536.00" fill="#181818" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
-<path d="M1800.00,301.00 L1800.00,227.00" style="stroke:#181818;stroke-width:1;stroke-dasharray:7,7;" fill="none"/><polygon points="1800.00,223.00 1804.00,233.00 1800.00,228.00 1796.00,233.00" fill="#181818" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
-<path d="M1800.00,387.00 L1800.00,475.00" style="stroke:#181818;stroke-width:1;stroke-dasharray:7,7;" fill="none"/><polygon points="1800.00,479.00 1796.00,469.00 1800.00,474.00 1804.00,469.00" fill="#181818" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
-<text x="1778.50" y="426.00" fill="#000" font-size="13">creates</text>
-<path d="M1430.00,794.00 C1760.00,794.00 1760.00,745.00 1760.00,713.00" style="stroke:#181818;stroke-width:1;" fill="none"/><polygon points="1760.00,709.00 1764.00,719.00 1760.00,714.00 1756.00,719.00" fill="#181818" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/><text x="1440.00" y="810.00" fill="#000" font-size="13">1</text><text x="1768.00" y="727.00" fill="#000" font-size="13">0..*</text><text x="1458.00" y="788.00" fill="#000" font-size="13">records</text>
+<g class="entity" id="cls_ClinicalAnalysisLaboratoryId">
+<rect x="2305.00" y="892.00" width="352.00" height="140.00" fill="#F1F1F1" style="stroke:#181818;stroke-width:0.5;" rx="2.5" ry="2.5"/>
+<text x="2392.50" y="909.00" fill="#000" font-size="14">ClinicalAnalysisLaboratoryId</text>
+<line x1="2306.00" y1="922.00" x2="2656.00" y2="922.00" style="stroke:#181818;stroke-width:0.5;"/>
+<text x="2317.00" y="938.00" fill="#000" font-size="14">- value : wstring</text>
+<line x1="2306.00" y1="950.00" x2="2656.00" y2="950.00" style="stroke:#181818;stroke-width:0.5;"/>
+<text x="2317.00" y="966.00" fill="#000" font-size="14">+ ClinicalAnalysisLaboratoryId(value : wstring)</text>
+<text x="2317.00" y="984.00" fill="#000" font-size="14">+ getValue() : wstring</text>
+<text x="2317.00" y="1002.00" fill="#000" font-size="14" text-decoration="underline">+ isValidCode(value : wstring) : bool</text>
+<text x="2317.00" y="1020.00" fill="#000" font-size="14">+ operator==(other : EntityId) : bool</text>
+</g>
+<path d="M401.50,151.00 L401.50,315.00" style="stroke:#181818;stroke-width:1;" fill="none"/><polygon points="401.50,319.00 397.50,309.00 401.50,314.00 405.50,309.00" fill="#181818" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+<text x="413.50" y="239.00" fill="#000" font-size="13">uses</text>
+<text x="409.50" y="166.00" fill="#000" font-size="13">1</text>
+<text x="409.50" y="311.00" fill="#000" font-size="13">1</text>
+<path d="M636.50,108.00 L1574.00,108.00" style="stroke:#181818;stroke-width:1;stroke-dasharray:7,7;" fill="none"/><polygon points="1578.00,108.00 1568.00,112.00 1573.00,108.00 1568.00,104.00" fill="#181818" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+<text x="1085.75" y="101.00" fill="#000" font-size="13">creates</text>
+<path d="M655.00,339.00 C795.00,339.00 1438.00,189.00 1574.00,189.00" style="stroke:#181818;stroke-width:1;stroke-dasharray:7,7;" fill="none"/><polygon points="1578.00,189.00 1568.00,193.00 1573.00,189.00 1568.00,185.00" fill="#181818" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/><text x="1096.50" y="256.00" fill="#000" font-size="13">uses</text>
+<path d="M401.50,423.00 L401.50,514.00" style="stroke:#181818;stroke-width:1;stroke-dasharray:7,7;" fill="none"/><polygon points="401.50,518.00 397.50,508.00 401.50,513.00 405.50,508.00" fill="#181818" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+<text x="409.50" y="474.50" fill="#000" font-size="13">uses</text>
+<path d="M575.00,423.00 C575.00,473.00 898.00,473.00 898.00,514.00" style="stroke:#181818;stroke-width:1;" fill="none"/><polygon points="898.00,518.00 894.00,508.00 898.00,513.00 902.00,508.00" fill="#181818" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/><text x="581.00" y="438.00" fill="#000" font-size="13">1</text><text x="906.00" y="510.00" fill="#000" font-size="13">0..1</text><text x="724.50" y="500.00" fill="#000" font-size="13">uses</text>
+<path d="M630.00,423.00 C630.00,455.00 1655.00,455.00 1655.00,514.00" style="stroke:#181818;stroke-width:1;stroke-dasharray:7,7;" fill="none"/><polygon points="1655.00,518.00 1651.00,508.00 1655.00,513.00 1659.00,508.00" fill="#181818" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/><text x="1615.00" y="471.00" fill="#000" font-size="13">uses</text>
+<path d="M118.50,552.00 C76.50,552.00 76.50,590.00 114.50,590.00" style="stroke:#181818;stroke-width:1;" fill="none"/><polygon points="118.50,590.00 108.50,594.00 113.50,590.00 108.50,586.00" fill="#181818" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/><text x="103.50" y="547.00" fill="#000" font-size="13">1</text><text x="103.50" y="585.00" fill="#000" font-size="13">1</text><text x="28.50" y="575.00" fill="#000" font-size="13">instance</text>
+<path d="M401.50,640.00 L401.50,888.00" style="stroke:#181818;stroke-width:1;" fill="none"/><polygon points="401.50,892.00 397.50,882.00 401.50,887.00 405.50,882.00" fill="#181818" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+<text x="409.50" y="770.00" fill="#000" font-size="13">uses</text>
+<text x="409.50" y="655.00" fill="#000" font-size="13">1</text>
+<text x="409.50" y="884.00" fill="#000" font-size="13">1</text>
+<path d="M684.50,579.00 L839.00,579.00" style="stroke:#181818;stroke-width:1;stroke-dasharray:7,7;" fill="none"/><polygon points="843.00,579.00 833.00,583.00 838.00,579.00 833.00,575.00" fill="#181818" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+<text x="742.25" y="572.00" fill="#000" font-size="13">creates</text>
+<path d="M708.00,960.00 L824.00,960.00" style="stroke:#181818;stroke-width:1;stroke-dasharray:7,7;" fill="none"/><polygon points="828.00,960.00 818.00,964.00 823.00,960.00 818.00,956.00" fill="#181818" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+<text x="754.00" y="953.00" fill="#000" font-size="13">uses</text>
+<path d="M401.50,1122.00 L401.50,988.00" style="stroke:#181818;stroke-width:1;stroke-dasharray:7,7;" fill="none"/><polygon points="401.50,974.00 408.50,988.00 394.50,988.00" fill="#FFFFFF" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+<path d="M708.00,1183.00 L824.00,1183.00" style="stroke:#181818;stroke-width:1;stroke-dasharray:7,7;" fill="none"/><polygon points="828.00,1183.00 818.00,1187.00 823.00,1183.00 818.00,1179.00" fill="#181818" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+<text x="746.50" y="1176.00" fill="#000" font-size="13">creates</text>
+<path d="M1143.00,640.00 L1143.00,888.00" style="stroke:#181818;stroke-width:1;" fill="none"/><polygon points="1143.00,892.00 1139.00,882.00 1143.00,887.00 1147.00,882.00" fill="#181818" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+<text x="1151.00" y="770.00" fill="#000" font-size="13">uses</text>
+<text x="1151.00" y="655.00" fill="#000" font-size="13">1</text>
+<text x="1151.00" y="884.00" fill="#000" font-size="13">1</text>
+<path d="M1218.00,518.00 C1218.00,223.00 1523.00,223.00 1574.00,223.00" style="stroke:#181818;stroke-width:1;stroke-dasharray:7,7;" fill="none"/><polygon points="1578.00,223.00 1568.00,227.00 1573.00,223.00 1568.00,219.00" fill="#181818" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/><text x="1226.00" y="249.00" fill="#000" font-size="13">uses</text>
+<path d="M1413.00,518.00 C1413.00,490.00 1880.00,442.00 1880.00,391.00" style="stroke:#181818;stroke-width:1;stroke-dasharray:7,7;" fill="none"/><polygon points="1880.00,387.00 1884.00,397.00 1880.00,392.00 1876.00,397.00" fill="#181818" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/><text x="1804.00" y="407.00" fill="#000" font-size="13">uses</text>
+<path d="M1443.00,579.00 L1591.00,579.00" style="stroke:#181818;stroke-width:1;stroke-dasharray:7,7;" fill="none"/><polygon points="1595.00,579.00 1585.00,583.00 1590.00,579.00 1585.00,575.00" fill="#181818" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+<text x="1505.00" y="572.00" fill="#000" font-size="13">uses</text>
+<path d="M2126.00,319.00 L2126.00,245.00" style="stroke:#181818;stroke-width:1;stroke-dasharray:7,7;" fill="none"/><polygon points="2126.00,241.00 2130.00,251.00 2126.00,246.00 2122.00,251.00" fill="#181818" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+<text x="2134.00" y="284.00" fill="#000" font-size="13">uses</text>
+<path d="M2126.00,387.00 L2126.00,514.00" style="stroke:#181818;stroke-width:1;stroke-dasharray:7,7;" fill="none"/><polygon points="2126.00,518.00 2122.00,508.00 2126.00,513.00 2130.00,508.00" fill="#181818" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+<text x="2134.00" y="456.50" fill="#000" font-size="13">creates</text>
+<path d="M1458.00,960.00 C1715.00,960.00 1715.00,844.00 1715.00,806.00" style="stroke:#181818;stroke-width:1;stroke-dasharray:7,7;" fill="none"/><polygon points="1715.00,802.00 1719.00,812.00 1715.00,807.00 1711.00,812.00" fill="#181818" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/><text x="1500.00" y="952.00" fill="#000" font-size="13">uses</text>
+<path d="M1143.00,1122.00 L1143.00,1042.00" style="stroke:#181818;stroke-width:1;stroke-dasharray:7,7;" fill="none"/><polygon points="1143.00,1028.00 1150.00,1042.00 1136.00,1042.00" fill="#FFFFFF" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+<path d="M1458.00,1183.00 C1855.00,1183.00 1855.00,857.00 1855.00,806.00" style="stroke:#181818;stroke-width:1;" fill="none"/><polygon points="1855.00,802.00 1859.00,812.00 1855.00,807.00 1851.00,812.00" fill="#181818" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/><text x="1468.00" y="1198.00" fill="#000" font-size="13">1</text><text x="1863.00" y="820.00" fill="#000" font-size="13">0..*</text><text x="1503.00" y="1175.00" fill="#000" font-size="13">stores</text>
+<path d="M2481.00,802.00 L2481.00,888.00" style="stroke:#181818;stroke-width:1;" fill="none"/><polygon points="2481.00,892.00 2477.00,882.00 2481.00,887.00 2485.00,882.00" fill="#181818" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+<text x="2491.00" y="851.00" fill="#000" font-size="13">id</text>
+<text x="2489.00" y="817.00" fill="#000" font-size="13">1</text>
+<text x="2489.00" y="884.00" fill="#000" font-size="13">1</text>
 </svg>

@@ -45,26 +45,6 @@ TEST_F(MemoryClinicalAnalysisLaboratoryRepositoryFixture, RejectsDuplicateCodeIg
     EXPECT_EQ(repo->count(), 1);
 }
 
-TEST_F(MemoryClinicalAnalysisLaboratoryRepositoryFixture, RejectsDuplicatePhoneNumber) {
-    ASSERT_TRUE(repo->save(lab1).isOK());
-
-    shared_ptr<ClinicalAnalysisLaboratory> dupPhone = make_shared<ClinicalAnalysisLaboratory>(
-            L"LAB99", L"789 New Street", L"02079460123", L"other@uklabs.co.uk", L"09:00", L"17:00"
-    );
-    EXPECT_TRUE(repo->save(dupPhone).isNOK());
-    EXPECT_EQ(repo->count(), 1);
-}
-
-TEST_F(MemoryClinicalAnalysisLaboratoryRepositoryFixture, RejectsDuplicateEmailIgnoringCase) {
-    ASSERT_TRUE(repo->save(lab1).isOK());
-
-    shared_ptr<ClinicalAnalysisLaboratory> dupEmail = make_shared<ClinicalAnalysisLaboratory>(
-            L"LAB99", L"789 New Street", L"02079469999", L"INFO@LONDONLAB.CO.UK", L"09:00", L"17:00"
-    );
-    EXPECT_TRUE(repo->save(dupEmail).isNOK());
-    EXPECT_EQ(repo->count(), 1);
-}
-
 TEST_F(MemoryClinicalAnalysisLaboratoryRepositoryFixture, SavingSameStoredInstanceSucceedsWithoutDuplicating) {
     ASSERT_TRUE(repo->save(lab1).isOK());
     EXPECT_TRUE(repo->save(lab1).isOK());

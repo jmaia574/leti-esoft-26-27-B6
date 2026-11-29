@@ -1,6 +1,9 @@
 #include "application/App.h"
 
+#include <algorithm>
+#include <stdexcept>
 #include "application/ConfigFileReader.h"
+#include "domain/shared/StringUtils.h"
 #include "infrastructure/memory/MemoryRepositoryFactory.h"
 
 App::App() {
@@ -15,11 +18,16 @@ App &App::getInstance() {
 }
 
 shared_ptr<RepositoryFactory> App::createRepositoryFactory(const wstring &persistenceMode) {
-    // Currently, the concrete available implementation is MemoryRepositoryFactory.
-    // Future persistence mechanisms (e.g., MSSQLServer, Oracle) can be plugged in here
-    // by evaluating persistenceMode without impacting domain services or controllers.
-    (void) persistenceMode;
-    return make_shared<MemoryRepositoryFactory>();
+    wstring mode = StringUtils::trim(persistenceMode);
+    transform(mode.begin(), mode.end(), mode.begin(), [](wchar_t ch) {
+        return (ch >= L'A' && ch <= L'Z') ? static_cast<wchar_t>(ch - L'A' + L'a') : ch;
+    });
+
+    if (mode.empty() || mode == L"memory") {
+        return make_shared<MemoryRepositoryFactory>();
+    }
+
+    throw invalid_argument("Unsupported persistence mode configured in config.ini.");
 }
 
 TestTypeContainer &App::getTestTypeContainer() {

@@ -127,3 +127,18 @@ TEST_F(ClinicalAnalysisLaboratoryServiceFixture, AddOrUpdateRejectsNullAndPropag
     EXPECT_TRUE(res.isNOK());
     EXPECT_EQ(res.getMessage(), L"Database write failure");
 }
+
+TEST_F(ClinicalAnalysisLaboratoryServiceFixture, AddOrUpdateAllowsUpdatingSameStoredInstance) {
+    shared_ptr<ClinicalAnalysisLaboratoryRepositoryMock> repo =
+            make_shared<ClinicalAnalysisLaboratoryRepositoryMock>();
+    ClinicalAnalysisLaboratoryService service(repo);
+
+    shared_ptr<ClinicalAnalysisLaboratory> lab = service.create(createValidDto());
+
+    EXPECT_CALL(*repo, getById(wstring(L"LAB01"))).Times(1).WillOnce(Return(make_optional(lab)));
+    EXPECT_CALL(*repo, getByPhoneNumber(wstring(L"02079460123"))).Times(1).WillOnce(Return(make_optional(lab)));
+    EXPECT_CALL(*repo, getByEmail(wstring(L"info@londonlab.co.uk"))).Times(1).WillOnce(Return(make_optional(lab)));
+    EXPECT_CALL(*repo, save(lab)).Times(1).WillOnce(Return(Result::OK()));
+
+    EXPECT_TRUE(service.addOrUpdate(lab).isOK());
+}

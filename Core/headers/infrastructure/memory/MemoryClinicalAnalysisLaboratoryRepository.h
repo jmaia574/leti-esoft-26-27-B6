@@ -19,8 +19,6 @@ public:
 
     using MemoryRepository<ClinicalAnalysisLaboratory, ClinicalAnalysisLaboratoryId>::getById;
 
-    Result save(shared_ptr<ClinicalAnalysisLaboratory> obj) override;
-
     optional<shared_ptr<ClinicalAnalysisLaboratory>> getById(const wstring &code) override;
 
     optional<shared_ptr<ClinicalAnalysisLaboratory>> getByPhoneNumber(const wstring &phoneNumber) override;

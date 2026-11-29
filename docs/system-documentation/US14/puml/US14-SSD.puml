@@ -22,4 +22,5 @@ System --> Admin : requests data (code, address, phoneNumber,\nemail, openingHou
 
 Admin -> System : types requested data
 System --> Admin : informs operation success
+deactivate Admin
 @enduml
