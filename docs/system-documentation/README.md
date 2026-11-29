@@ -14,6 +14,7 @@ This folder contains requirements engineering, object-oriented analysis, and des
 | [US14 - Register a Clinical Analysis Laboratory](US14/US14.md) | Registers Clinical Analysis Laboratories with operating hours and unique contact channels |
 | [App Initialization](AppInit/AppInit.md) | Describes Singleton `App` initialization, `config.ini` reading, and Abstract Factory repository setup |
 | [US20 - Register a Client](US20/US20.md) | Registers clients with unique Citizen Card, NHS, and TIF identifiers using DTO, Mapper, Service, and Repository patterns |
+| [US21 - Register a Prescribed Test](US21/US21.md) | Registers prescribed tests for registered clients associated with a selected laboratory, test type, and parameters |
 | [US30 - Update Client Personal Data](US30/US30.md) | Allows registered clients to view and update editable personal data while keeping official identifiers read-only |
 
 Each user-story folder contains its Markdown document, PlantUML sources under `puml/`, and matching SVG exports under `svg/` (SSD, DM, SD, and CD diagrams).
@@ -31,7 +32,7 @@ The acceptance criteria classified as official in US10-US12 are retained from th
 | US10 and US11 | One `TestType` catalog and one `Parameter` catalog; `TestTypeParameter` links a Test Type to an existing Parameter. Numeric reference ranges follow the US11 rules. | Registering either catalog entry does not require the other. Establishing their association is a separate configuration responsibility, currently not implemented. |
 | US12 and US13 | One `Employee` model, one assigned `Role` per Employee, and one `EmployeeRepository` instance for the session. | US12 supplies employees for a non-empty US13 result. US13 can still consult an empty repository. |
 | US10-US13 | Administrator actor, English terminology, ConsoleApp, and cross-cutting authentication requirement | Shared application context; catalog registration is not a prerequisite for employee registration or consultation. |
-| US14, US20, US30 | Shared Sprint 3 architecture: Singleton `App`, `config.ini` via `ConfigFileReader`, `RepositoryFactory` / `MemoryRepositoryFactory`, `Entity`/`EntityId`, `AuthController`, `BaseAuthView`, DTO, Mapper, Service, and Repository abstractions | US20 registers the `Client` records that US30 retrieves and updates through the same `ClientService` and `ClientRepository`. US14 registers `ClinicalAnalysisLaboratory` records independently through the same `RepositoryFactory`. |
+| US14, US20, US21, US30 | Shared Sprint 3 architecture: Singleton `App`, `config.ini` via `ConfigFileReader`, `RepositoryFactory` / `MemoryRepositoryFactory`, `Entity`/`EntityId`, `AuthController`, `BaseAuthView`, DTO, Mapper, Service, and Repository abstractions | US20 registers the `Client` records that US30 updates and US21 associates with tests; US14 registers the `ClinicalAnalysisLaboratory` records selected in US21 through the same `RepositoryFactory`. |
 
 The global Domain Model permits a Test Type to have no parameter associations while being configured. This is a modeling decision supporting independent registration. Before a Test Type is used in a Registered Test, its associations must identify the prescribed parameters; this is a derived domain constraint. Neither statement implies that the association workflow already exists in the prototype.
 
@@ -56,7 +57,7 @@ US13 displays ID, name, and role as a proposed output subset. The shared entity 
 
 ## 5. Implementation Status
 
-The full project (`Core`, `ConsoleApp`, and `CoreTests`) builds cleanly with CMake, Ninja, and MinGW g++ 13.1 (C++17), with **132 / 132 automated GoogleTest/GoogleMock tests passing** across 20 test suites. The earlier Sprint 2 `Employee::getCode()` / `getID()` mismatch and Windows locale fallback issues have been resolved (historical Sprint 2 evidence remains archived in [2026-11-08 validation report](validation/2026-11-08-review.md)).
+The full project (`Core`, `ConsoleApp`, and `CoreTests`) builds cleanly with CMake, Ninja, and MinGW g++ 13.1 (C++17), with **132 / 132 automated GoogleTest/GoogleMock tests passing** across 20 test suites. The earlier Sprint 2 `Employee::getCode()` / `getID()` mismatch and Windows locale fallback issues have been resolved.
 
 | Area | Present in the repository | Remaining integration or verification |
 |:---|:---|:---|
@@ -65,8 +66,8 @@ The full project (`Core`, `ConsoleApp`, and `CoreTests`) builds cleanly with CMa
 | US12 | Registration requirements and target design | `RegisterEmployee`, sequential numeric ID, console option, and US12 tests remain pending. |
 | US13 | `Employee`, `EmployeeRepository`, `ListEmployeesByRole`, console option, and 12 passing employee tests | Full US12-to-US13 integrated workflow depends on US12 registration implementation. |
 | US14 | `ClinicalAnalysisLaboratory`, `ClinicalAnalysisLaboratoryId`, DTO/Mapper, Service, Repository/MemoryRepository, Controller, View, console option, and 29 passing GoogleTest/GoogleMock tests | Ready for relational database repository plugging via `RepositoryFactory`. |
-| US20 | `Client`, `ClientId`, `ClientDTO`, `ClientMapper`, `ClientService`, `ClientRepository`, `MemoryClientRepository`, `RegisterClientController`, `RegisterClientView`, console option, and 31 passing GoogleTest/GoogleMock tests | Ready for relational database repository plugging via `RepositoryFactory` and consumed by US30. |
-| US21 | Listed in task distribution | Requirements, design, implementation, and tests pending. |
+| US20 | `Client`, `ClientId`, `ClientDTO`, `ClientMapper`, `ClientService`, `ClientRepository`, `MemoryClientRepository`, `RegisterClientController`, `RegisterClientView`, console option, and 31 passing GoogleTest/GoogleMock tests | Ready for relational database repository plugging via `RepositoryFactory` and consumed by US21 and US30. |
+| US21 | Requirements specification, OO analysis, and design diagrams (`US21.md` + SSD, DM, SD, CD, and CD-Implementations SVGs) | C++ implementation (`Core`, `ConsoleApp`) and automated GoogleTest/GoogleMock tests remain pending. |
 | US30 | `Client::updatePersonalData`, `ClientMapper::toDTO`/`updateModel`, `ClientService::updatePersonalData`, `UpdateClientDataController`, `UpdateClientDataView`, and console integration | Dedicated US30 GoogleTest/GoogleMock test suite remains to be added. |
 | Cross-cutting | `App` Singleton, `config.ini` (`PERSISTENCE_MODE memory`), `RepositoryFactory` / `MemoryRepositoryFactory`, simulated role authentication in `ConsoleApp`, and 6 passing `StringUtils` tests | Relational database factory/repositories and production authentication remain future-sprint work. |
 

@@ -6,7 +6,7 @@ This project template includes didactic artifacts aimed to support the project d
 Specifically, it provides:
 
 - The [Team Members and Task Distribution](docs/TeamMembersAndTasks.md) across sprints;
-- [Template files](docs/(template-files)) to capture and systematize evidence of proper application of the Software Development Process, namely regarding the activities of Engineering Requirements, OO Analysis and Design.
+- The [System Documentation](docs/system-documentation/README.md) capturing evidence of proper application of the Software Development Process, namely regarding Requirements Engineering, OO Analysis, and Design.
 
 This project template serves as an umbrella for its subprojects — Core, CoreTests, and ConsoleApp — and follows the same structure as the **DemoTasks** project used in the lab classes. Accordingly:
 

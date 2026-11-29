@@ -60,7 +60,7 @@ The `UC` identifiers are the team's business-scope organization, not aliases for
 |:---|:---|:---|
 | [US14 - Register a Clinical Analysis Laboratory](../US14/US14.md) | UC02 - Manage Clinical Analysis Laboratories | Registers Clinical Analysis Laboratories via the Singleton `App`, `RepositoryFactory`, `ClinicalAnalysisLaboratoryService`, and `ClinicalAnalysisLaboratoryRepository`. |
 | [US20 - Register a Client](../US20/US20.md) | UC06 - Register Client | Registers Clients with unique Citizen Card, NHS, and TIF identifiers via `App`, `RepositoryFactory`, `ClientService`, `ClientMapper`, and `ClientRepository`. |
-| US21 - Register a Prescribed Test | UC07 - Register Prescribed Test | Depends on registered Clients (US20), Clinical Analysis Laboratories (US14), Test Types (US10), and Parameters (US11). *(Pending implementation.)* |
+| [US21 - Register a Prescribed Test](../US21/US21.md) | UC07 - Register Prescribed Test | Depends on registered Clients (US20), Clinical Analysis Laboratories (US14), Test Types (US10), and Parameters (US11). |
 | [US30 - Update Client Personal Data](../US30/US30.md) | UC13 - Update Personal Data | Reuses the `Client` entity, `ClientDTO`, `ClientMapper`, `ClientService`, and `ClientRepository` introduced in US20 to update editable personal data while keeping official identifiers read-only. |
 
 In particular, `UC10` is not `US10`, `UC11` is not `US11`, `UC12` is not `US12`, and `UC13` is not `US13`. The diagram notes show this refinement mapping; they do not assert additional UML include or extend relationships between the stories. [The integration overview](../README.md) records the current implementation status.
