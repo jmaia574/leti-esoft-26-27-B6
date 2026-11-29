@@ -2,121 +2,125 @@
 
 title US30 - Update Client Personal Data\nSequence Diagram (SD)
 
-skinparam backgroundColor white
+skinparam backgroundColor #FFFFFF
 skinparam shadowing false
 skinparam sequenceMessageAlign center
 skinparam responseMessageBelowArrow true
 
-autonumber
 autoactivate on
 
-actor "Client" as Client
-
-participant ":UpdateClientDataView" as View
-participant ":UpdateClientDataController" as Controller
-
-participant "App" as AppClass
+actor "Client" as User
+participant "view:UpdateClientDataView" as View
+participant "controller:UpdateClientDataController" as Ctrl
 participant "app:App" as App
-
+participant "factory:RepositoryFactory" as Factory
 participant "service:ClientService" as Service
-participant "repo:ClientRepository" as Repository
-
+participant "repo:ClientRepository" as Repo
 participant "ClientMapper" as Mapper
-participant "client:Client" as DomainClient
 participant "dto:ClientDTO" as DTO
+participant "client:Client" as DomainClient
+
+activate User
 
 ' =====================================================
-' 1. REQUEST TO UPDATE PERSONAL DATA
+' 1. REQUEST PERSONAL DATA UPDATE
 ' =====================================================
 
-Client -> View : asks to update personal data
+User -> View : asks to update personal data
 
-View -> Controller : getClientData()
+View -> Ctrl : getClientData()
 
-Controller -> Controller : resolveService()
+Ctrl -> Ctrl : resolveService()
 
 opt Service not yet resolved
 
-    Controller -> AppClass : getInstance()
-    AppClass --> Controller : app
+    Ctrl -> App : getInstance()
+    App --> Ctrl : app
 
-    Controller -> App : getClientService()
-    App --> Controller : service
+    Ctrl -> App : getClientService()
+
+    App -> Factory : getClientRepository()
+    Factory --> App : repo
+
+    App --> Service** : create(repo)
+    App --> Ctrl : service
 
 end
 
-Controller -> Service : getByCitizenCardNumber(userToken)
-
-Service -> Repository : getById(userToken)
-Repository --> Service : client
-
-Service --> Controller : client
-
 ' =====================================================
-' 2. CONVERT CLIENT TO DTO
+' 2. RETRIEVE CURRENT CLIENT DATA
 ' =====================================================
 
-Controller -> Mapper : toDTO(client)
+Ctrl -> Service : getByCitizenCardNumber(userToken)
 
-Mapper -> DTO : represents converted Client data
-DTO --> Mapper : dto
+Service -> Repo : getById(userToken)
+Repo --> Service : client
 
-Mapper --> Controller : dto
+Service --> Ctrl : client
 
-Controller --> View : dto
+Ctrl -> Mapper : toDTO(client)
 
-View --> Client : shows current personal data\nand requests updated values
+Mapper --> Ctrl : dto
 
-' =====================================================
-' 3. PROVIDE UPDATED INFORMATION
-' =====================================================
+Ctrl --> View : dto
 
-Client -> View : provides updated personal data
-
-View -> View : prepares updated DTO\npreserving unchanged fields
-
-View --> Client : shows preview of updated data\nand requests confirmation
-
-Client -> View : confirms the changes
+View --> User : shows current personal data\nand requests updated values
 
 ' =====================================================
-' 4. EXECUTE UPDATE
+' 3. PREPARE UPDATED DATA
 ' =====================================================
 
-View -> Controller : updateClientData(updatedDTO)
+User -> View : types updated personal data
 
-Controller -> Controller : resolveService()
+View -> View : prepares updated DTO\npreserving unchanged values
 
-Controller -> Service : updatePersonalData(userToken, updatedDTO)
+View --> User : shows updated data preview\nand requests confirmation
 
-Service -> Repository : getById(userToken)
-Repository --> Service : client
-
-Service -> Service : preserves original editable values
+User -> View : confirms the changes
 
 ' =====================================================
-' 5. UPDATE DOMAIN ENTITY
+' 4. REQUEST UPDATE
 ' =====================================================
+
+View -> Ctrl : updateClientData(updatedDTO)
+
+Ctrl -> Ctrl : resolveService()
+
+Ctrl -> Service : updatePersonalData(userToken, updatedDTO)
+
+' =====================================================
+' 5. RETRIEVE CLIENT
+' =====================================================
+
+Service -> Repo : getById(userToken)
+Repo --> Service : client
+
+' =====================================================
+' 6. UPDATE DOMAIN ENTITY
+' =====================================================
+
+Service -> Service : stores original editable values
 
 Service -> Mapper : updateModel(client, updatedDTO)
 
-Mapper -> DomainClient : updatePersonalData(name,\nbirthDate, sex, phoneNumber, email)
+Mapper -> DomainClient : updatePersonalData(name, birthDate,\nsex, phoneNumber, email)
 
 DomainClient --> Mapper : Result::OK()
 
 Mapper --> Service : Result::OK()
 
 ' =====================================================
-' 6. PERSIST CHANGES
+' 7. PERSIST UPDATED CLIENT
 ' =====================================================
 
-Service -> Repository : save(client)
-Repository --> Service : Result::OK()
+Service -> Repo : save(client)
 
-Service --> Controller : Result::OK()
+Repo --> Service : Result::OK()
 
-Controller --> View : Result::OK()
+Service --> Ctrl : Result::OK()
 
-View --> Client : informs successful update
+Ctrl --> View : Result::OK()
+
+View --> User : informs operation success
 
 @enduml

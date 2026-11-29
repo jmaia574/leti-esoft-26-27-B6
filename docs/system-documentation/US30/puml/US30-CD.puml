@@ -2,77 +2,71 @@
 
 title US30 - Update Client Personal Data\nClass Diagram (CD)
 
-skinparam backgroundColor white
-skinparam shadowing false
-skinparam classAttributeIconSize 0
-
 hide circle
-left to right direction
+
+skinparam classAttributeIconSize 0
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
 
 ' =====================================================
-' PRESENTATION LAYER
+' VIEW
 ' =====================================================
-
-abstract class BaseAuthView {
-}
 
 class UpdateClientDataView {
-    - ctrl: unique_ptr<UpdateClientDataController>
-    + UpdateClientDataView(userToken: wstring)
-    # renderBody(): int
+    - ctrl : unique_ptr<UpdateClientDataController>
+    + UpdateClientDataView(userToken : wstring)
+    # renderBody() : int
 }
 
 ' =====================================================
-' CONTROLLER LAYER
+' CONTROLLER
 ' =====================================================
-
-abstract class AuthController {
-    # userToken: wstring
-}
 
 class UpdateClientDataController {
-    - service: shared_ptr<ClientService>
-    - resolveService(): shared_ptr<ClientService>
-    + UpdateClientDataController(userToken: wstring)
-    + UpdateClientDataController(userToken: wstring, service: shared_ptr<ClientService>)
-    + getClientData(): optional<ClientDTO>
-    + updateClientData(dto: ClientDTO): Result
+    - service : shared_ptr<ClientService>
+    - resolveService() : shared_ptr<ClientService>
+    + UpdateClientDataController(userToken : wstring)
+    + UpdateClientDataController(userToken : wstring, service : shared_ptr<ClientService>)
+    + getClientData() : optional<ClientDTO>
+    + updateClientData(dto : ClientDTO) : Result
 }
 
 ' =====================================================
-' APPLICATION
-' =====================================================
-
-class App {
-    - repoFactory: shared_ptr<RepositoryFactory>
-    + {static} getInstance(): App
-    + getClientService(): shared_ptr<ClientService>
-}
-
-' =====================================================
-' DOMAIN SERVICE
-' =====================================================
-
-class ClientService {
-    - repo: shared_ptr<ClientRepository>
-    + ClientService(repo: shared_ptr<ClientRepository>)
-    + getByCitizenCardNumber(cc: wstring): optional<shared_ptr<Client>>
-    + updatePersonalData(cc: wstring, dto: ClientDTO): Result
-}
-
-' =====================================================
-' DATA TRANSFER OBJECT
+' DTO
 ' =====================================================
 
 class ClientDTO {
-    + name: wstring
-    + citizenCardNumber: wstring
-    + nhsNumber: wstring
-    + birthDate: wstring
-    + sex: wstring
-    + taxIdentificationNumber: wstring
-    + phoneNumber: wstring
-    + email: wstring
+    + name : wstring
+    + citizenCardNumber : wstring
+    + nhsNumber : wstring
+    + birthDate : wstring
+    + sex : wstring
+    + taxIdentificationNumber : wstring
+    + phoneNumber : wstring
+    + email : wstring
+}
+
+' =====================================================
+' APP
+' =====================================================
+
+class App {
+    - repoFactory : shared_ptr<RepositoryFactory>
+    - App()
+    - createRepositoryFactory(persistenceMode : wstring) : shared_ptr<RepositoryFactory>
+    + {static} getInstance() : App&
+    + getClientService() : shared_ptr<ClientService>
+}
+
+' =====================================================
+' SERVICE
+' =====================================================
+
+class ClientService {
+    - repo : shared_ptr<ClientRepository>
+    + ClientService(repo : shared_ptr<ClientRepository>)
+    + getByCitizenCardNumber(cc : wstring) : optional<shared_ptr<Client>>
+    + updatePersonalData(cc : wstring, dto : ClientDTO) : Result
 }
 
 ' =====================================================
@@ -80,87 +74,79 @@ class ClientDTO {
 ' =====================================================
 
 class ClientMapper {
-    + {static} toDTO(client: shared_ptr<Client>): ClientDTO
-    + {static} updateModel(client: shared_ptr<Client>, dto: ClientDTO): Result
+    + {static} toDTO(client : shared_ptr<Client>) : ClientDTO
+    + {static} updateModel(client : shared_ptr<Client>, dto : ClientDTO) : Result
 }
 
 ' =====================================================
-' DOMAIN ENTITY
+' REPOSITORY
 ' =====================================================
 
-class ClientId {
+interface ClientRepository <<interface>> {
+    + getById(cc : wstring) : optional<shared_ptr<Client>>
+    + getByNhsNumber(nhs : wstring) : optional<shared_ptr<Client>>
+    + getByTaxIdentificationNumber(tif : wstring) : optional<shared_ptr<Client>>
+    + save(client : shared_ptr<Client>) : Result
 }
+
+' =====================================================
+' FACTORY
+' =====================================================
+
+interface RepositoryFactory <<interface>> {
+    + getClientRepository() : shared_ptr<ClientRepository>
+}
+
+' =====================================================
+' DOMAIN
+' =====================================================
 
 class Client {
-    - name: wstring
-    - nhsNumber: wstring
-    - birthDate: wstring
-    - sex: wstring
-    - taxIdentificationNumber: wstring
-    - phoneNumber: wstring
-    - email: wstring
+    - name : wstring
+    - nhsNumber : wstring
+    - birthDate : wstring
+    - sex : wstring
+    - taxIdentificationNumber : wstring
+    - phoneNumber : wstring
+    - email : wstring
 
-    + getName(): wstring
-    + getCitizenCardNumber(): wstring
-    + getNhsNumber(): wstring
-    + getBirthDate(): wstring
-    + getSex(): wstring
-    + getTaxIdentificationNumber(): wstring
-    + getPhoneNumber(): wstring
-    + getEmail(): wstring
-
-    + updatePersonalData(name, birthDate, sex, phoneNumber, email): Result
-}
-
-' =====================================================
-' REPOSITORY AND FACTORY
-' =====================================================
-
-interface ClientRepository {
-    + getById(cc: wstring): optional<shared_ptr<Client>>
-    + save(client: shared_ptr<Client>): Result
-}
-
-interface RepositoryFactory {
-    + getClientRepository(): shared_ptr<ClientRepository>
+    + getName() : wstring
+    + getCitizenCardNumber() : wstring
+    + getNhsNumber() : wstring
+    + getBirthDate() : wstring
+    + getSex() : wstring
+    + getTaxIdentificationNumber() : wstring
+    + getPhoneNumber() : wstring
+    + getEmail() : wstring
+    + updatePersonalData(name, birthDate, sex, phoneNumber, email) : Result
 }
 
 ' =====================================================
 ' RELATIONSHIPS
 ' =====================================================
 
-BaseAuthView <|-- UpdateClientDataView
+UpdateClientDataView "1" --> "1" UpdateClientDataController
+UpdateClientDataView ..> ClientDTO
 
-AuthController <|-- UpdateClientDataController
+UpdateClientDataController ..> App
+UpdateClientDataController "1" --> "0..1" ClientService : uses
+UpdateClientDataController ..> ClientMapper
+UpdateClientDataController ..> ClientDTO
 
-UpdateClientDataView *-- UpdateClientDataController : owns
+App "1" --> "1" App : instance
+App "1" --> "1" RepositoryFactory : uses
+App ..> ClientService : creates
 
-UpdateClientDataView ..> ClientDTO : handles
+ClientService "1" --> "1" ClientRepository : uses
+ClientService ..> ClientMapper
+ClientService ..> ClientDTO
+ClientService ..> Client
 
-UpdateClientDataController --> ClientService : uses
-
-UpdateClientDataController ..> App : resolves service
-
-UpdateClientDataController ..> ClientMapper : converts
-
-UpdateClientDataController ..> ClientDTO : transfers
-
-App --> RepositoryFactory : uses
-
-App ..> ClientService : provides
-
-ClientService --> ClientRepository : uses
-
-ClientService ..> ClientDTO : receives
-
-ClientService ..> ClientMapper : delegates mapping
-
-ClientMapper ..> ClientDTO : converts
-
+ClientMapper ..> ClientDTO
 ClientMapper ..> Client : updates
 
-ClientRepository --> Client : stores
+RepositoryFactory ..> ClientRepository
 
-Client --> ClientId : identifies
+ClientRepository "1" --> "0..*" Client : records
 
 @enduml

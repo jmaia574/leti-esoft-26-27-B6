@@ -10,25 +10,24 @@ skinparam ParticipantBorderColor #2563EB
 skinparam ParticipantBackgroundColor #EFF6FF
 skinparam ActorBorderColor #334155
 skinparam ArrowColor #475569
-skinparam NoteBackgroundColor #FFF9E6
+
+autoactivate on
 
 actor "Client" as Client
 participant "UKLabsMS" as System
 
-' =====================================================
-' Main Success Scenario
-' =====================================================
+activate Client
 
-Client -> System : Requests to update personal data
+Client -> System : asks to update personal data
 
-System --> Client : Displays current personal data\nand requests the changes
+System --> Client : displays current personal data\nand requests updated values
 
-Client -> System : Provides updated personal data\n(name, date of birth, sex,\nphone number and e-mail)
+Client -> System : provides updated personal data\n(name, birthDate, sex, phoneNumber, email)
 
-System --> Client : Displays a preview of the updated data\nand requests confirmation
+System --> Client : displays updated data preview\nand requests confirmation
 
-Client -> System : Confirms the changes
+Client -> System : confirms the changes
 
-System --> Client : Confirms successful update\nof personal data
+System --> Client : informs operation success
 
 @enduml
