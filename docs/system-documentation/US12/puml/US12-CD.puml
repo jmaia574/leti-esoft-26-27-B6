@@ -15,20 +15,15 @@ class Employee {
     - phoneNumber : wstring
     - emailAddress : wstring
     - role : wstring
+    - doctorIndexNumber : optional<wstring>
     --
-    + Employee(ID, name, phoneNumber, emailAddress, role)
+    + Employee(ID, name, phoneNumber, emailAddress, role, doctorIndexNumber)
     + getID() : int
     + getName() : const wstring&
     + getPhoneNumber() : const wstring&
     + getEmailAddress() : const wstring&
     + getRole() : const wstring&
-}
-
-class SpecialistDoctor {
-    - doctorIndexNumber : wstring
-    --
-    + SpecialistDoctor(ID, name, phoneNumber, emailAddress, role, doctorIndexNumber)
-    + getDoctorIndexNumber() : const wstring&
+    + getDoctorIndexNumber() : const optional<wstring>&
 }
 
 class EmployeeRepository {
@@ -48,8 +43,7 @@ class RegisterEmployee {
     - repository : EmployeeRepository&
     --
     + RegisterEmployee(repository)
-    + execute(name, phoneNumber, emailAddress, role) : optional<int>
-    + executeSpecialistDoctor(name, phoneNumber, emailAddress, doctorIndexNumber) : optional<int>
+    + execute(name, phoneNumber, emailAddress, role, doctorIndexNumber) : optional<int>
 }
 
 class ListEmployeesByRole {
@@ -59,11 +53,11 @@ class ListEmployeesByRole {
     + execute(role) : vector<Employee>
 }
 
-Employee <|-- SpecialistDoctor
 EmployeeRepository "1" o-- "0..*" Employee : stores
 RegisterEmployee --> EmployeeRepository : uses
 RegisterEmployee ..> Employee : creates
-RegisterEmployee ..> SpecialistDoctor : creates
 ListEmployeesByRole --> EmployeeRepository : queries
+
+
 
 @enduml

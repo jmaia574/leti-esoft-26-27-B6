@@ -8,6 +8,7 @@ skinparam classBorderColor #2563EB
 skinparam classBackgroundColor #EFF6FF
 skinparam ArrowColor #475569
 skinparam NoteBackgroundColor #FFF9E6
+skinparam linetype ortho
 
 hide methods
 hide circle
@@ -19,18 +20,22 @@ class Employee {
     name
     phoneNumber
     emailAddress
-}
-
-class SpecialistDoctor {
-    doctorIndexNumber
+    doctorIndexNumber [0..1]
 }
 
 class Role {
     name
 }
 
-Administrator "0..*" -- "0..*" Employee : manages / registers >
-Employee "0..*" -- "1" Role : is assigned to >
-Employee <|-- SpecialistDoctor
+Administrator "1" ---- "1..*" Employee : manages / registers >
+Employee "0..*" --- "1" Role : is assigned to >
+
+note bottom of Employee
+Doctor Index Number is mandatory
+when the assigned role
+is Specialist Doctor.
+end note
+
+
 
 @enduml
