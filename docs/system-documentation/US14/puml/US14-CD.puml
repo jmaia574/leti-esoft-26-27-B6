@@ -2,9 +2,9 @@
 title US14 - Register a Clinical Analysis Laboratory\nClass Diagram (CD)
 
 hide circle
-skinparam classAttributeIconSize 0
 skinparam backgroundColor #FFFFFF
 skinparam shadowing false
+skinparam classAttributeIconSize 0
 
 class RegisterClinicalAnalysisLaboratoryView {
     + RegisterClinicalAnalysisLaboratoryView(userToken : wstring)
@@ -14,6 +14,7 @@ class RegisterClinicalAnalysisLaboratoryView {
 class RegisterClinicalAnalysisLaboratoryController {
     + RegisterClinicalAnalysisLaboratoryController(userToken : wstring)
     + registerLaboratory(dto : ClinicalAnalysisLaboratoryDTO) : Result
+    - resolveService() : shared_ptr<ClinicalAnalysisLaboratoryService>
     # ensureUserHasRole(role : wstring) : bool
 }
 
@@ -29,43 +30,44 @@ class ClinicalAnalysisLaboratoryDTO {
 
 class App {
     - App()
-    - createRepositoryFactory(persistenceMode : wstring) : RepositoryFactory
-    + {static} getInstance() : App
-    + getClinicalAnalysisLaboratoryService() : ClinicalAnalysisLaboratoryService
+    - createRepositoryFactory(persistenceMode : wstring) : shared_ptr<RepositoryFactory>
+    + {static} getInstance() : App&
+    + getClinicalAnalysisLaboratoryService() : shared_ptr<ClinicalAnalysisLaboratoryService>
 }
 
 interface RepositoryFactory <<interface>> {
-    + getClinicalAnalysisLaboratoryRepository() : ClinicalAnalysisLaboratoryRepository
+    + {abstract} getClinicalAnalysisLaboratoryRepository() : shared_ptr<ClinicalAnalysisLaboratoryRepository>
 }
 
 class MemoryRepositoryFactory {
     + MemoryRepositoryFactory()
-    + getClinicalAnalysisLaboratoryRepository() : ClinicalAnalysisLaboratoryRepository
+    + getClinicalAnalysisLaboratoryRepository() : shared_ptr<ClinicalAnalysisLaboratoryRepository>
 }
 
 class ClinicalAnalysisLaboratoryService {
-    + ClinicalAnalysisLaboratoryService(repo : ClinicalAnalysisLaboratoryRepository)
-    + create(dto : ClinicalAnalysisLaboratoryDTO) : ClinicalAnalysisLaboratory
-    + addOrUpdate(obj : ClinicalAnalysisLaboratory) : Result
-    - validate(obj : ClinicalAnalysisLaboratory) : Result
+    + ClinicalAnalysisLaboratoryService(repo : shared_ptr<ClinicalAnalysisLaboratoryRepository>)
+    + create(dto : ClinicalAnalysisLaboratoryDTO) : shared_ptr<ClinicalAnalysisLaboratory>
+    + addOrUpdate(obj : shared_ptr<ClinicalAnalysisLaboratory>) : Result
+    - validate(obj : shared_ptr<ClinicalAnalysisLaboratory>) : Result
 }
 
 class ClinicalAnalysisLaboratoryMapper {
-    + {static} toModel(dto : ClinicalAnalysisLaboratoryDTO) : ClinicalAnalysisLaboratory
+    + {static} toModel(dto : ClinicalAnalysisLaboratoryDTO) : shared_ptr<ClinicalAnalysisLaboratory>
 }
 
 interface ClinicalAnalysisLaboratoryRepository <<interface>> {
-    + save(obj : ClinicalAnalysisLaboratory) : Result
-    + getById(code : wstring) : optional<ClinicalAnalysisLaboratory>
-    + getByPhoneNumber(phoneNumber : wstring) : optional<ClinicalAnalysisLaboratory>
-    + getByEmail(email : wstring) : optional<ClinicalAnalysisLaboratory>
+    + {abstract} save(obj : shared_ptr<ClinicalAnalysisLaboratory>) : Result
+    + {abstract} getById(code : wstring) : optional<shared_ptr<ClinicalAnalysisLaboratory>>
+    + {abstract} getByPhoneNumber(phoneNumber : wstring) : optional<shared_ptr<ClinicalAnalysisLaboratory>>
+    + {abstract} getByEmail(email : wstring) : optional<shared_ptr<ClinicalAnalysisLaboratory>>
 }
 
 class MemoryClinicalAnalysisLaboratoryRepository {
-    + save(obj : ClinicalAnalysisLaboratory) : Result
-    + getById(code : wstring) : optional<ClinicalAnalysisLaboratory>
-    + getByPhoneNumber(phoneNumber : wstring) : optional<ClinicalAnalysisLaboratory>
-    + getByEmail(email : wstring) : optional<ClinicalAnalysisLaboratory>
+    + MemoryClinicalAnalysisLaboratoryRepository()
+    + save(obj : shared_ptr<ClinicalAnalysisLaboratory>) : Result
+    + getById(code : wstring) : optional<shared_ptr<ClinicalAnalysisLaboratory>>
+    + getByPhoneNumber(phoneNumber : wstring) : optional<shared_ptr<ClinicalAnalysisLaboratory>>
+    + getByEmail(email : wstring) : optional<shared_ptr<ClinicalAnalysisLaboratory>>
 }
 
 class ClinicalAnalysisLaboratory {
@@ -88,37 +90,38 @@ class ClinicalAnalysisLaboratoryId {
     - value : wstring
     + ClinicalAnalysisLaboratoryId(value : wstring)
     + getValue() : wstring
+    # isValueValid(value : wstring) : bool
     + {static} isValidCode(value : wstring) : bool
     + operator==(other : EntityId) : bool
 }
 
-RegisterClinicalAnalysisLaboratoryView "1" --> "1" RegisterClinicalAnalysisLaboratoryController : uses
+RegisterClinicalAnalysisLaboratoryView "1" *--> "1" RegisterClinicalAnalysisLaboratoryController
 RegisterClinicalAnalysisLaboratoryView ..> ClinicalAnalysisLaboratoryDTO : creates
 
-RegisterClinicalAnalysisLaboratoryController ..> App : uses
-RegisterClinicalAnalysisLaboratoryController "1" --> "0..1" ClinicalAnalysisLaboratoryService : uses
-RegisterClinicalAnalysisLaboratoryController ..> ClinicalAnalysisLaboratoryDTO : uses
-RegisterClinicalAnalysisLaboratoryController ..> ClinicalAnalysisLaboratory : uses
+RegisterClinicalAnalysisLaboratoryController ..> App
+RegisterClinicalAnalysisLaboratoryController "0..*" --> "0..1" ClinicalAnalysisLaboratoryService
+RegisterClinicalAnalysisLaboratoryController ..> ClinicalAnalysisLaboratoryDTO
+RegisterClinicalAnalysisLaboratoryController ..> ClinicalAnalysisLaboratory
 
-App "1" --> "1" App : instance
-App "1" --> "1" RepositoryFactory : uses
+App "1" --> "1" RepositoryFactory
+App ..> MemoryRepositoryFactory : creates
 App ..> ClinicalAnalysisLaboratoryService : creates
 
-RepositoryFactory ..> ClinicalAnalysisLaboratoryRepository : uses
 MemoryRepositoryFactory ..|> RepositoryFactory
-MemoryRepositoryFactory ..> MemoryClinicalAnalysisLaboratoryRepository : creates
+RepositoryFactory ..> ClinicalAnalysisLaboratoryRepository
+MemoryRepositoryFactory "1" --> "1" MemoryClinicalAnalysisLaboratoryRepository : creates
 
-ClinicalAnalysisLaboratoryService "1" --> "1" ClinicalAnalysisLaboratoryRepository : uses
-ClinicalAnalysisLaboratoryService ..> ClinicalAnalysisLaboratoryMapper : uses
-ClinicalAnalysisLaboratoryService ..> ClinicalAnalysisLaboratoryDTO : uses
-ClinicalAnalysisLaboratoryService ..> ClinicalAnalysisLaboratory : uses
+ClinicalAnalysisLaboratoryService "0..*" --> "1" ClinicalAnalysisLaboratoryRepository
+ClinicalAnalysisLaboratoryService ..> ClinicalAnalysisLaboratoryDTO
+ClinicalAnalysisLaboratoryService ..> ClinicalAnalysisLaboratoryMapper
+ClinicalAnalysisLaboratoryService ..> ClinicalAnalysisLaboratory
 
-ClinicalAnalysisLaboratoryMapper ..> ClinicalAnalysisLaboratoryDTO : uses
+ClinicalAnalysisLaboratoryMapper ..> ClinicalAnalysisLaboratoryDTO
 ClinicalAnalysisLaboratoryMapper ..> ClinicalAnalysisLaboratory : creates
 
-ClinicalAnalysisLaboratoryRepository ..> ClinicalAnalysisLaboratory : uses
 MemoryClinicalAnalysisLaboratoryRepository ..|> ClinicalAnalysisLaboratoryRepository
+ClinicalAnalysisLaboratoryRepository ..> ClinicalAnalysisLaboratory
 MemoryClinicalAnalysisLaboratoryRepository "1" --> "0..*" ClinicalAnalysisLaboratory : stores
 
-ClinicalAnalysisLaboratory "1" --> "1" ClinicalAnalysisLaboratoryId : id
+ClinicalAnalysisLaboratory "1" *--> "1" ClinicalAnalysisLaboratoryId : identified by
 @enduml

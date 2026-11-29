@@ -1,5 +1,5 @@
 @startuml
-title US14 - Relevant Domain Model Excerpt\nDomain Model (DM)
+title US14 - Register a Clinical Analysis Laboratory\nDomain Model (DM)
 
 left to right direction
 hide methods

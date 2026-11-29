@@ -1,3 +1,4 @@
+#include <list>
 #include <memory>
 #include <stdexcept>
 #include "gtest/gtest.h"
@@ -91,6 +92,16 @@ TEST_F(ClinicalAnalysisLaboratoryFixture, DTOAndMapperRoundTrip) {
     EXPECT_EQ(back.email, L"contact@downinglab.gov.uk");
     EXPECT_EQ(back.openingHour, L"07:30");
     EXPECT_EQ(back.closingHour, L"19:30");
+
+    const ClinicalAnalysisLaboratoryDTO backFromPtr = ClinicalAnalysisLaboratoryMapper::toDTO(lab);
+    EXPECT_EQ(backFromPtr.code, L"LAB99");
+    EXPECT_THROW(ClinicalAnalysisLaboratoryMapper::toDTO(shared_ptr<ClinicalAnalysisLaboratory>(nullptr)),
+                 invalid_argument);
+
+    const list<ClinicalAnalysisLaboratoryDTO> listDtos =
+            ClinicalAnalysisLaboratoryMapper::toDTO(list<shared_ptr<ClinicalAnalysisLaboratory>>{lab});
+    ASSERT_EQ(listDtos.size(), 1u);
+    EXPECT_EQ(listDtos.front().code, L"LAB99");
 }
 
 TEST_F(ClinicalAnalysisLaboratoryFixture, RejectsInvalidCode) {
@@ -138,6 +149,10 @@ TEST_F(ClinicalAnalysisLaboratoryFixture, ValidatesEmailFormat) {
     EXPECT_FALSE(ClinicalAnalysisLaboratory::isValidEmail(L"user@domain."));
     EXPECT_FALSE(ClinicalAnalysisLaboratory::isValidEmail(L"user@domain.com."));
     EXPECT_FALSE(ClinicalAnalysisLaboratory::isValidEmail(L"user@domain..com"));
+    EXPECT_FALSE(ClinicalAnalysisLaboratory::isValidEmail(L".user@domain.com"));
+    EXPECT_FALSE(ClinicalAnalysisLaboratory::isValidEmail(L"user.@domain.com"));
+    EXPECT_FALSE(ClinicalAnalysisLaboratory::isValidEmail(L"user..name@domain.com"));
+    EXPECT_FALSE(ClinicalAnalysisLaboratory::isValidEmail(L"user@domain.1"));
     EXPECT_FALSE(ClinicalAnalysisLaboratory::isValidEmail(L"user@@domain.com"));
     EXPECT_FALSE(ClinicalAnalysisLaboratory::isValidEmail(L"user @domain.com"));
 

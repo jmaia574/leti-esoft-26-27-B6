@@ -4,38 +4,44 @@ title US14 - Register a Clinical Analysis Laboratory\nSequence Diagram (SD)
 skinparam backgroundColor #FFFFFF
 skinparam shadowing false
 skinparam sequenceMessageAlign center
+skinparam ParticipantBorderColor #2563EB
+skinparam ParticipantBackgroundColor #EFF6FF
+skinparam ActorBorderColor #334155
+skinparam ArrowColor #475569
 
-actor "Administrator" as User
-participant "view:RegisterClinicalAnalysisLaboratoryView" as View
-participant "controller:RegisterClinicalAnalysisLaboratoryController" as Ctrl
-participant "dto:ClinicalAnalysisLaboratoryDTO" as DTO
-participant "App"
-participant "app:App" as AppInstance
-participant "factory:RepositoryFactory" as Factory
-participant "service:ClinicalAnalysisLaboratoryService" as Service
-participant "repo:ClinicalAnalysisLaboratoryRepository" as Repo
+actor "Administrator" as Admin
+participant ":RegisterClinicalAnalysisLaboratoryView" as View
+participant "app:App" as App
+participant ":RepositoryFactory" as Factory
+participant ":ClinicalAnalysisLaboratoryRepository" as Repo
 participant "ClinicalAnalysisLaboratoryMapper" as Mapper
-participant "lab:ClinicalAnalysisLaboratory" as Lab
 
-activate User
-
-User -> View : asks to register a new clinical analysis laboratory
+activate Admin
+Admin -> View : asks to register a new clinical analysis laboratory
 activate View
-View --> Ctrl** : create(userToken)
+
+create participant ":RegisterClinicalAnalysisLaboratoryController" as Ctrl
+View -->> Ctrl : RegisterClinicalAnalysisLaboratoryController(userToken)
 activate Ctrl
-Ctrl -> Ctrl : ensureUserHasRole("ADMIN")
+Ctrl -> Ctrl : ensureUserHasRole(L"ADMIN")
 activate Ctrl
 Ctrl --> Ctrl : true
 deactivate Ctrl
-Ctrl --> View
 deactivate Ctrl
-View --> User : requests data (code, address, phoneNumber,\nemail, openingHour, closingHour)
+
+View --> Admin : requests data (code, address, phoneNumber,\nemail, openingHour, closingHour)
 deactivate View
 
-User -> View : types requested data
+Admin -> View : types requested data
 activate View
-View --> DTO** : create(code, address, phoneNumber,\nemail, openingHour, closingHour)
+
+create participant ":ClinicalAnalysisLaboratoryDTO" as DTO
+View -->> DTO : ClinicalAnalysisLaboratoryDTO(code, address, phoneNumber,\nemail, openingHour, closingHour)
+
 View -> Ctrl : registerLaboratory(dto)
+activate Ctrl
+
+Ctrl -> Ctrl : resolveService()
 activate Ctrl
 
 Ctrl -> App : getInstance()
@@ -43,28 +49,37 @@ activate App
 App --> Ctrl : app
 deactivate App
 
-Ctrl -> AppInstance : getClinicalAnalysisLaboratoryService()
-activate AppInstance
-AppInstance -> Factory : getClinicalAnalysisLaboratoryRepository()
+Ctrl -> App : getClinicalAnalysisLaboratoryService()
+activate App
+App -> Factory : getClinicalAnalysisLaboratoryRepository()
 activate Factory
-Factory --> AppInstance : repo
+Factory --> App : repo
 deactivate Factory
-AppInstance --> Service** : create(repo)
-AppInstance --> Ctrl : service
-deactivate AppInstance
+
+create participant ":ClinicalAnalysisLaboratoryService" as Service
+App -->> Service : ClinicalAnalysisLaboratoryService(repo)
+activate Service
+deactivate Service
+
+App --> Ctrl : service
+deactivate App
+
+Ctrl --> Ctrl : service
+deactivate Ctrl
 
 Ctrl -> Service : create(dto)
 activate Service
 Service -> Mapper : toModel(dto)
 activate Mapper
-Mapper --> Lab** : create(dto.code, dto.address, dto.phoneNumber,\ndto.email, dto.openingHour, dto.closingHour)
+
+create participant ":ClinicalAnalysisLaboratory" as Lab
+Mapper -->> Lab : ClinicalAnalysisLaboratory(dto.code, dto.address,\ndto.phoneNumber, dto.email, dto.openingHour, dto.closingHour)
 activate Lab
 Lab -> Lab : validate(address, phoneNumber,\nemail, openingHour, closingHour)
 activate Lab
-Lab --> Lab
 deactivate Lab
-Lab --> Mapper : lab
 deactivate Lab
+
 Mapper --> Service : lab
 deactivate Mapper
 Service --> Ctrl : lab
@@ -74,42 +89,52 @@ Ctrl -> Service : addOrUpdate(lab)
 activate Service
 Service -> Service : validate(lab)
 activate Service
+
 Service -> Lab : getCode()
 activate Lab
 Lab --> Service : code
 deactivate Lab
+
 Service -> Repo : getById(code)
 activate Repo
 Repo --> Service : nullopt
 deactivate Repo
+
 Service -> Lab : getPhoneNumber()
 activate Lab
 Lab --> Service : phoneNumber
 deactivate Lab
+
 Service -> Repo : getByPhoneNumber(phoneNumber)
 activate Repo
 Repo --> Service : nullopt
 deactivate Repo
+
 Service -> Lab : getEmail()
 activate Lab
 Lab --> Service : email
 deactivate Lab
+
 Service -> Repo : getByEmail(email)
 activate Repo
 Repo --> Service : nullopt
 deactivate Repo
-Service --> Service : ok
-deactivate Service
-Service -> Repo : save(lab)
-activate Repo
-Repo --> Service : ok
-deactivate Repo
-Service --> Ctrl : ok
+
+Service --> Service : Result::OK()
 deactivate Service
 
-Ctrl --> View : ok
+Service -> Repo : save(lab)
+activate Repo
+Repo --> Service : Result::OK()
+deactivate Repo
+
+Service --> Ctrl : Result::OK()
+deactivate Service
+
+Ctrl --> View : Result::OK()
 deactivate Ctrl
-View --> User : informs operation success
+
+View --> Admin : informs operation success
 deactivate View
-deactivate User
+deactivate Admin
 @enduml

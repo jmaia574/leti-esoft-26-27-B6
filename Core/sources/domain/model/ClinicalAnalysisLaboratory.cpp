@@ -113,29 +113,41 @@ bool ClinicalAnalysisLaboratory::isValidPhoneNumber(const wstring &phoneNumber) 
 
 bool ClinicalAnalysisLaboratory::isValidEmail(const wstring &email) {
     const wstring trimmed = StringUtils::trim(email);
-    if (trimmed.empty()) {
+    if (trimmed.empty() || trimmed.size() > 254) {
+        return false;
+    }
+
+    if (any_of(trimmed.begin(), trimmed.end(), [](wchar_t ch) { return iswspace(ch); })) {
         return false;
     }
 
     const size_t atPos = trimmed.find(L'@');
-    if (atPos == wstring::npos || atPos == 0 || atPos == trimmed.size() - 1) {
+    if (atPos == wstring::npos || atPos == 0 || atPos == trimmed.size() - 1 ||
+        trimmed.find(L'@', atPos + 1) != wstring::npos) {
         return false;
     }
 
-    if (trimmed.find(L'@', atPos + 1) != wstring::npos) {
+    const wstring local = trimmed.substr(0, atPos);
+    const wstring domain = trimmed.substr(atPos + 1);
+    if (local.front() == L'.' || local.back() == L'.' || local.find(L"..") != wstring::npos) {
+        return false;
+    }
+    if (domain.front() == L'.' || domain.back() == L'.' || domain.find(L"..") != wstring::npos) {
         return false;
     }
 
-    const size_t firstDot = trimmed.find(L'.', atPos + 1);
-    const size_t lastDot = trimmed.rfind(L'.');
-    if (firstDot == wstring::npos || firstDot == atPos + 1 ||
-        lastDot == trimmed.size() - 1 ||
-        trimmed.find(L"..", atPos + 1) != wstring::npos) {
+    const size_t lastDot = domain.rfind(L'.');
+    if (lastDot == wstring::npos || lastDot == 0 || lastDot == domain.size() - 1) {
         return false;
     }
 
-    return none_of(trimmed.begin(), trimmed.end(), [](wchar_t ch) {
-        return iswspace(ch);
+    const wstring tld = domain.substr(lastDot + 1);
+    if (tld.size() < 2) {
+        return false;
+    }
+
+    return all_of(tld.begin(), tld.end(), [](wchar_t ch) {
+        return (ch >= L'A' && ch <= L'Z') || (ch >= L'a' && ch <= L'z');
     });
 }
 
