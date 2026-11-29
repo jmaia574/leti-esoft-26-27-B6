@@ -2,7 +2,7 @@
 
 ## 1. Purpose and scope
 
-This document explains the identification of conceptual classes and associations in the UK Labs Management System (UKLabsMS) domain model. The Sprint 1 business model, originally based on Section 2.1 (*Business Context*) of the **LETI-ESOFT 2026/2027 Project Assignment**, is refined here with the shared catalog and employee concepts required by Sprint 2 US10-US13. It represents business concepts, not C++ implementation classes, user interfaces, database tables or the chronological order of operations.
+This document explains the identification of conceptual classes and associations in the UK Labs Management System (UKLabsMS) domain model. The Sprint 1 business model, originally based on Section 2.1 (*Business Context*) of the **LETI-ESOFT 2026/2027 Project Assignment**, is refined here with the shared catalog, employee, laboratory, and client concepts required by Sprint 2 (`US10`-`US13`) and Sprint 3 (`US14`, `US20`, `US30`). It represents business concepts, not C++ implementation classes, user interfaces, database tables or the chronological order of operations.
 
 The model represents the UK Labs business domain. Where the number of related instances is unrestricted, the model uses an open-ended multiplicity.
 
@@ -118,7 +118,7 @@ The TestTypeParameter associations selected for a RegisteredTest must belong to 
 
 The diagram is generated from `puml/DM.puml`. Both the source and exported SVG must be committed to the repository.
 
-The domain model records intended business relationships, not proof that they have been implemented. [The integration overview](../README.md) records the actual source status: US12 registration is not implemented, the US13 employee API currently fails syntax checks, and TestTypeParameter configuration remains pending.
+The domain model records intended business relationships, not proof that all of them have been implemented. [The integration overview](../README.md) records the current implementation and verification status across Sprint 2 and Sprint 3 stories.
 
 ## 6. References
 
@@ -128,3 +128,6 @@ The domain model records intended business relationships, not proof that they ha
 - [US11 - Register a Parameter](../US11/US11.md).
 - [US12 - Register an Employee](../US12/US12.md).
 - [US13 - List Employees by Role](../US13/US13.md).
+- [US14 - Register a Clinical Analysis Laboratory](../US14/US14.md).
+- [US20 - Register a Client](../US20/US20.md).
+- [US30 - Update Client Personal Data](../US30/US30.md).

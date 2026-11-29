@@ -1,6 +1,6 @@
 # System Documentation and User-Story Integration
 
-This folder contains requirements engineering, object-oriented analysis, and design artifacts for UKLabsMS. The global artifacts describe the wider business scope; the Sprint 2 stories refine selected administration capabilities.
+This folder contains requirements engineering, object-oriented analysis, and design artifacts for UKLabsMS. The global artifacts describe the wider business scope; the Sprint 2 (`US10`-`US13`) and Sprint 3 (`US14`, `US20`, `US21`, `US30`) stories refine selected capabilities.
 
 ## 1. Documentation Map
 
@@ -14,12 +14,13 @@ This folder contains requirements engineering, object-oriented analysis, and des
 | [US14 - Register a Clinical Analysis Laboratory](US14/US14.md) | Registers Clinical Analysis Laboratories with operating hours and unique contact channels |
 | [App Initialization](AppInit/AppInit.md) | Describes Singleton `App` initialization, `config.ini` reading, and Abstract Factory repository setup |
 | [US20 - Register a Client](US20/US20.md) | Registers clients with unique Citizen Card, NHS, and TIF identifiers using DTO, Mapper, Service, and Repository patterns |
+| [US30 - Update Client Personal Data](US30/US30.md) | Allows registered clients to view and update editable personal data while keeping official identifiers read-only |
 
-The four user-story documents use the same sections: Requirements Engineering, OO Analysis, Design, Construction, Tests, Integration and Demo, Open Issues, Conclusion, and References. Each has SSD, DM, SD, and CD PlantUML sources and SVG exports.
+Each user-story folder contains its Markdown document, PlantUML sources under `puml/`, and matching SVG exports under `svg/` (SSD, DM, SD, and CD diagrams).
 
 ## 2. Scope and Requirement Origins
 
-The [global use-case documentation](global-artifacts/use-case-diagram.md) uses team identifiers `UC01`-`UC12` for the Sprint 1 business capabilities. These are not aliases for the Sprint 2 story numbers. In particular, `UC12` is View Test Results and Report, whereas `US12` is Register an Employee.
+The [global use-case documentation](global-artifacts/use-case-diagram.md) uses team identifiers `UC01`-`UC13` for the business capabilities. These are not aliases for the sprint story numbers. In particular, `UC12` is View Test Results and Report (whereas `US12` is Register an Employee), and `UC13` is Update Personal Data (whereas `US13` is List Employees by Role).
 
 The acceptance criteria classified as official in US10-US12 are retained from the supplied story documents. US13 does not contain a verified official acceptance-criteria list; its criteria remain team proposals. The assignment and forum records are referenced sources, but their complete original text is not included in this package. A design decision, existing implementation behavior, or proposed verification must not be presented as a new stakeholder requirement.
 
@@ -30,6 +31,7 @@ The acceptance criteria classified as official in US10-US12 are retained from th
 | US10 and US11 | One `TestType` catalog and one `Parameter` catalog; `TestTypeParameter` links a Test Type to an existing Parameter. Numeric reference ranges follow the US11 rules. | Registering either catalog entry does not require the other. Establishing their association is a separate configuration responsibility, currently not implemented. |
 | US12 and US13 | One `Employee` model, one assigned `Role` per Employee, and one `EmployeeRepository` instance for the session. | US12 supplies employees for a non-empty US13 result. US13 can still consult an empty repository. |
 | US10-US13 | Administrator actor, English terminology, ConsoleApp, and cross-cutting authentication requirement | Shared application context; catalog registration is not a prerequisite for employee registration or consultation. |
+| US14, US20, US30 | Shared Sprint 3 architecture: Singleton `App`, `config.ini` via `ConfigFileReader`, `RepositoryFactory` / `MemoryRepositoryFactory`, `Entity`/`EntityId`, `AuthController`, `BaseAuthView`, DTO, Mapper, Service, and Repository abstractions | US20 registers the `Client` records that US30 retrieves and updates through the same `ClientService` and `ClientRepository`. US14 registers `ClinicalAnalysisLaboratory` records independently through the same `RepositoryFactory`. |
 
 The global Domain Model permits a Test Type to have no parameter associations while being configured. This is a modeling decision supporting independent registration. Before a Test Type is used in a Registered Test, its associations must identify the prescribed parameters; this is a derived domain constraint. Neither statement implies that the association workflow already exists in the prototype.
 
@@ -53,18 +55,19 @@ US13 displays ID, name, and role as a proposed output subset. The shared entity 
 
 ## 5. Implementation Status
 
-Validation performed on 2026-11-08 used g++ 13.1 and C++17. A syntax check of the employee repository and ConsoleApp failed because both sources call `Employee::getCode()`, which is not declared by Employee. A separate executable excluding the uncompilable employee sources and tests ran the available catalog and shared-utility tests: 58 of 60 passed. All 54 US10/US11 tests passed (23 US10 and 31 US11); 4 of 6 shared-utility tests passed. The two shared case-conversion tests failed with `locale::facet::_S_create_c_locale name not valid`. The 12 employee tests were excluded, and there are no implemented US12 tests. These are partial results, not a successful full-project build or integrated workflow verification.
+The full project (`Core`, `ConsoleApp`, and `CoreTests`) builds cleanly with CMake, Ninja, and MinGW g++ 13.1 (C++17), with **132 / 132 automated GoogleTest/GoogleMock tests passing** across 20 test suites. The earlier Sprint 2 `Employee::getCode()` / `getID()` mismatch and Windows locale fallback issues have been resolved (historical Sprint 2 evidence remains archived in [2026-11-08 validation report](validation/2026-11-08-review.md)).
 
-The commands, scope, and detailed evidence are recorded in the [2026-11-08 validation report](validation/2026-11-08-review.md).
-
-| Area | Present in the supplied source | Remaining integration or verification |
+| Area | Present in the repository | Remaining integration or verification |
 |:---|:---|:---|
-| US10 | TestType, TestTypeContainer, App, registration controller and view, console option; 23 tests passed in the isolated catalog run | The full application build remains blocked by the employee API; TestTypeParameter configuration is not implemented. |
-| US11 | Parameter, ParameterRepository, RegisterParameter, metric classification and reference-value input, console option; 31 tests passed in the isolated catalog run | The full application build remains blocked by the employee API; reconcile the outstanding identifier case-comparison rule with the recorded client context. |
-| US12 | Registration requirements and target design | RegisterEmployee, the complete shared employee fields, numeric sequence, validation, console option, and US12 tests are not implemented. |
-| US13 | Employee, EmployeeRepository, ListEmployeesByRole, console option, and employee test sources | Current repository and ConsoleApp syntax checks fail on `getCode()` while Employee exposes `getID()`; the repository uses `existsByCode()`. Align this API and the textual prototype ID with the shared numeric-ID design. |
-| US12 to US13 | ConsoleApp creates one initially empty repository for the US13 service | Pass the same repository to the future registration service and demonstrate registration followed by listing. This workflow is not currently available. |
-| Cross-cutting requirements | In-memory prototype and console interface; shared-utility tests passed 4 of 6 in the isolated run | Two case-conversion tests fail because the requested locale is unavailable. Authentication, persistent storage, and the wider clinical workflows are not demonstrated by these four stories. |
+| US10 | `TestType`, `TestTypeContainer`, `App`, controller, view, console option, and 23 passing tests | `TestTypeParameter` configuration is not implemented. |
+| US11 | `Parameter`, `ParameterRepository`, `RegisterParameter`, metric classification and reference-value input, console option, and 31 passing tests | Reconcile identifier case-comparison rule if required by stakeholder clarifications. |
+| US12 | Registration requirements and target design | `RegisterEmployee`, sequential numeric ID, console option, and US12 tests remain pending. |
+| US13 | `Employee`, `EmployeeRepository`, `ListEmployeesByRole`, console option, and 12 passing employee tests | Full US12-to-US13 integrated workflow depends on US12 registration implementation. |
+| US14 | `ClinicalAnalysisLaboratory`, `ClinicalAnalysisLaboratoryId`, DTO/Mapper, Service, Repository/MemoryRepository, Controller, View, console option, and 29 passing GoogleTest/GoogleMock tests | Ready for relational database repository plugging via `RepositoryFactory`. |
+| US20 | `Client`, `ClientId`, `ClientDTO`, `ClientMapper`, `ClientService`, `ClientRepository`, `MemoryClientRepository`, `RegisterClientController`, `RegisterClientView`, console option, and 31 passing GoogleTest/GoogleMock tests | Ready for relational database repository plugging via `RepositoryFactory` and consumed by US30. |
+| US21 | Listed in task distribution | Requirements, design, implementation, and tests pending. |
+| US30 | `Client::updatePersonalData`, `ClientMapper::toDTO`/`updateModel`, `ClientService::updatePersonalData`, `UpdateClientDataController`, `UpdateClientDataView`, and console integration | Dedicated US30 GoogleTest/GoogleMock test suite remains to be added. |
+| Cross-cutting | `App` Singleton, `config.ini` (`PERSISTENCE_MODE memory`), `RepositoryFactory` / `MemoryRepositoryFactory`, simulated role authentication in `ConsoleApp`, and 6 passing `StringUtils` tests | Relational database factory/repositories and production authentication remain future-sprint work. |
 
 The revised diagrams express the aligned design. Differences that remain in code are recorded in Construction and Open Issues rather than represented as completed implementation work.
 

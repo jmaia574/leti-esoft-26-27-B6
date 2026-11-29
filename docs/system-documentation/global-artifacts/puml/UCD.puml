@@ -1,7 +1,9 @@
 @startuml
-title UKLabsMS - Business Use Cases (UC identifiers)\nSprint 2 story mapping shown in notes
+title UKLabsMS - Business Use Cases (UC identifiers)\nSprint 2 & Sprint 3 story mapping
 
 left to right direction
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
 
 ' ACTORS
 actor Receptionist
@@ -14,29 +16,31 @@ rectangle "«actor»\nBarcode Generation API" as BarcodeAPI
 actor "Staff Member" as Staff
 
 
-'USE CASES
+' USE CASES
 rectangle "UKLabsMS" {
     usecase "UC01\nAuthenticate User" as UC_AuthenticateUser
-    usecase "UC02\nManage Clinical Analysis Laboratories" as UC_Laboratories
-    usecase "UC03\nManage Employees" as UC_Employees
-    usecase "UC04\nManage Test Types" as UC_TestTypes
-    usecase "UC05\nManage Parameters" as UC_Parameters
-    usecase "UC06\nRegister Client" as UC_RegisterClient
-    usecase "UC07\nRegister Prescribed Test" as UC_RegisterTest
+    usecase "UC02\nManage Clinical Analysis Laboratories\n(US14)" as UC_Laboratories
+    usecase "UC03\nManage Employees\n(US12, US13)" as UC_Employees
+    usecase "UC04\nManage Test Types\n(US10)" as UC_TestTypes
+    usecase "UC05\nManage Parameters\n(US11)" as UC_Parameters
+    usecase "UC06\nRegister Client\n(US20)" as UC_RegisterClient
+    usecase "UC07\nRegister Prescribed Test\n(US21)" as UC_RegisterTest
     usecase "UC08\nRegister Sample" as UC_RegisterSample
     usecase "UC09\nObtain Sample Barcode" as UC_Barcode
     usecase "UC10\nRecord Chemical Analysis Results" as UC_RecordTestResults
     usecase "UC11\nPrepare Diagnostic Report" as UC_WriteDiagnosis
     usecase "UC12\nView Test Results and Report" as UC_ViewResults
+    usecase "UC13\nUpdate Personal Data\n(US30)" as UC_UpdateClientData
 }
 
-'ASSOCIATION
+' ASSOCIATIONS
 Receptionist -- UC_RegisterClient
 Receptionist -- UC_RegisterTest
 LabTech -- UC_RegisterSample
 CCT -- UC_RecordTestResults
 Doctor -- UC_WriteDiagnosis
 Client -- UC_ViewResults
+Client -- UC_UpdateClientData
 Client -- UC_AuthenticateUser
 Admin -- UC_TestTypes
 Admin -- UC_Parameters
@@ -51,34 +55,20 @@ Staff <|-- LabTech
 Staff <|-- CCT
 Staff <|-- Doctor
 
-'NOTES
-note left of UC_Employees
-  Sprint 2 refinements:
-  US12 - Register an Employee
-  US13 - List Employees by Role
-end note
+legend bottom
+  |= Sprint |= User Story |= Business Use Case |
+  | Sprint 2 | US10 - Register a Test Type | UC04 - Manage Test Types |
+  | Sprint 2 | US11 - Register a Parameter | UC05 - Manage Parameters |
+  | Sprint 2 | US12 - Register an Employee | UC03 - Manage Employees |
+  | Sprint 2 | US13 - List Employees by Role | UC03 - Manage Employees |
+  | Sprint 3 | US14 - Register a Clinical Analysis Laboratory | UC02 - Manage Clinical Analysis Laboratories |
+  | Sprint 3 | US20 - Register a Client | UC06 - Register Client |
+  | Sprint 3 | US21 - Register a Prescribed Test | UC07 - Register Prescribed Test |
+  | Sprint 3 | US30 - Update Client Personal Data | UC13 - Update Personal Data |
 
-note left of UC_TestTypes
-  Sprint 2 refinement:
-  US10 - Register a Test Type
-end note
-
-note left of UC_Parameters
-  Sprint 2 refinement:
-  US11 - Register a Parameter
-end note
-
-note right of UC_WriteDiagnosis
-  After the specialist doctor completes
-  the diagnosis report, the system
-  notifies the client via SMS and/or e-mail.
-end note
-
-note right of UC_ViewResults
-  Clients may only access their test
-  results after the specialist doctor
-  has completed the diagnosis report.
-end note
-
+  **Business Rules:**
+  - UC11: After completing the diagnostic report, the system notifies the client via SMS and/or e-mail.
+  - UC12: Clients may only access test results after the specialist doctor completes the diagnostic report.
+endlegend
 
 @enduml

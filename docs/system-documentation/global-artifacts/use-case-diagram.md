@@ -1,13 +1,12 @@
-
 # Use Case Diagram (UCD)
 
 ## 1. Introduction
 
-This document presents the Use Case Diagram of the UK Labs Management System (UKLabsMS), developed during Sprint 1 of the LETI-ESOFT 2026/2027 project.
+This document presents the Use Case Diagram of the UK Labs Management System (UKLabsMS), originally developed during Sprint 1 of the LETI-ESOFT 2026/2027 project and updated across Sprints 2 and 3.
 
 The diagram identifies the main system actors, functional requirements, and interactions derived from the UK Labs Project Assignment.
 
-The use cases represent the system's initial functional scope. Sprint 2 US10-US13 refine selected administration capabilities, as mapped in Section 4. `UC` identifiers in this document and `US` identifiers in the Sprint 2 folders are separate numbering schemes.
+The use cases represent the system's functional scope. Sprint 2 (`US10`-`US13`) and Sprint 3 (`US14`, `US20`, `US21`, `US30`) refine selected capabilities, as mapped in Section 4. `UC` identifiers in this document and `US` identifiers in the sprint folders are separate numbering schemes.
 
 ## 2. Use Case Diagram
 
@@ -19,14 +18,14 @@ The use cases represent the system's initial functional scope. Sprint 2 US10-US1
 |:--------------------------------|:---|
 | Staff Member                    | Generalized actor representing operational UK Labs staff who interact with the system. |
 | Administrator                   | Separate actor who manages the core information necessary for the system's operation. |
-| Receptionist                    | Registers clients and prescribed clinical tests. |
+| Receptionist                    | Laboratory receptionist who registers clients and prescribed clinical tests. |
 | Medical Lab Technician          | Collects biological samples and records them in the system. |
 | Clinical Chemistry Technologist | Performs chemical analyses and records the obtained results. |
 | Specialist Doctor               | Reviews analysis results, establishes diagnoses, and prepares diagnostic reports. |
-| Client                          | Consults clinical analysis results and diagnostic reports after they become available. |
+| Client                          | Updates their own personal data and consults clinical analysis results and diagnostic reports after they become available. |
 | Barcode Generation API          | External system responsible for automatically generating barcodes for collected samples. |
 
-## 4. Business Use Cases and Sprint 2 Stories
+## 4. Business Use Cases and Sprint Story Mapping
 
 | Use Case    | Description                           |
 |:------------|:--------------------------------------|
@@ -42,46 +41,49 @@ The use cases represent the system's initial functional scope. Sprint 2 US10-US1
 | UC10 | Record Chemical Analysis Results      |
 | UC11 | Prepare Diagnostic Report             |
 | UC12 | View Test Results and Report          |
+| UC13 | Update Personal Data                  |
 
-The UC identifiers are the team's business-scope organization, not aliases for assignment user-story numbers. The Sprint 2 refinements are:
+The `UC` identifiers are the team's business-scope organization, not aliases for assignment user-story numbers.
+
+### Sprint 2 Refinements
 
 | Sprint 2 User Story | Business Use Case | Integration |
 |:---|:---|:---|
 | [US10 - Register a Test Type](../US10/US10.md) | UC04 - Manage Test Types | Supplies Test Type catalog entries. Linking them to Parameters through TestTypeParameter remains a separate configuration responsibility. |
 | [US11 - Register a Parameter](../US11/US11.md) | UC05 - Manage Parameters | Supplies Parameter catalog entries and applicable reference values for shared use by test definitions. |
-| [US12 - Register an Employee](../US12/US12.md) | UC03 - Manage Employees | Creates the Employee records that the shared repository will make available to US13. |
+| [US12 - Register an Employee](../US12/US12.md) | UC03 - Manage Employees | Creates the Employee records that the shared repository makes available to US13. |
 | [US13 - List Employees by Role](../US13/US13.md) | UC03 - Manage Employees | Reads the same Employee records without modifying them. |
 
-In particular, UC10 is not US10, UC11 is not US11, and UC12 is not US12. The diagram notes show this refinement mapping; they do not assert additional UML include or extend relationships between the stories. [The integration overview](../README.md) distinguishes this intended design from the current implementation gaps.
+### Sprint 3 Refinements
+
+| Sprint 3 User Story | Business Use Case | Integration |
+|:---|:---|:---|
+| [US14 - Register a Clinical Analysis Laboratory](../US14/US14.md) | UC02 - Manage Clinical Analysis Laboratories | Registers Clinical Analysis Laboratories via the Singleton `App`, `RepositoryFactory`, `ClinicalAnalysisLaboratoryService`, and `ClinicalAnalysisLaboratoryRepository`. |
+| [US20 - Register a Client](../US20/US20.md) | UC06 - Register Client | Registers Clients with unique Citizen Card, NHS, and TIF identifiers via `App`, `RepositoryFactory`, `ClientService`, `ClientMapper`, and `ClientRepository`. |
+| US21 - Register a Prescribed Test | UC07 - Register Prescribed Test | Depends on registered Clients (US20), Clinical Analysis Laboratories (US14), Test Types (US10), and Parameters (US11). *(Pending implementation.)* |
+| [US30 - Update Client Personal Data](../US30/US30.md) | UC13 - Update Personal Data | Reuses the `Client` entity, `ClientDTO`, `ClientMapper`, `ClientService`, and `ClientRepository` introduced in US20 to update editable personal data while keeping official identifiers read-only. |
+
+In particular, `UC10` is not `US10`, `UC11` is not `US11`, `UC12` is not `US12`, and `UC13` is not `US13`. The diagram notes show this refinement mapping; they do not assert additional UML include or extend relationships between the stories. [The integration overview](../README.md) records the current implementation status.
 
 ## 5. Use Case Relationships
 
 ### Actor Generalization
 
-The Receptionist, Medical Lab Technician, Clinical Chemistry
-Technologist, and Specialist Doctor are specializations of the
-Staff Member actor. The Administrator is a separate actor, not a
-Staff Member, and authenticates independently.
+The Receptionist, Medical Lab Technician, Clinical Chemistry Technologist, and Specialist Doctor are specializations of the Staff Member actor. The Administrator is a separate actor, not a Staff Member, and authenticates independently.
 
-This generalization represents their shared role as
-UK Labs employees while preserving their specific
-responsibilities.
+This generalization represents their shared role as UK Labs employees while preserving their specific responsibilities.
 
 ### Include Relationship
 
-UC08 (Register Sample) includes UC09
-(Obtain Sample Barcode).
+UC08 (Register Sample) includes UC09 (Obtain Sample Barcode).
 
-Every collected sample must be identified using a barcode
-automatically generated through an external API.
+Every collected sample must be identified using a barcode automatically generated through an external API.
 
 ### Authentication
 
 Authentication is a prerequisite for accessing the system.
 
-The authentication mechanism may be simulated during
-the prototype development stage, as specified in the
-Project Assignment.
+The authentication mechanism may be simulated during the prototype development stage, as specified in the Project Assignment.
 
 ## 6. Business Rules
 
@@ -102,12 +104,13 @@ Project Assignment.
 - Authentication is represented as a general system function rather than included in every individual use case.
 - Client notification is modeled as an automatic system behavior following the completion of the diagnostic report (UC11), rather than as a separate use case.
 - UC12 represents the client's ability to view test results and the diagnostic report once they become available.
-- UC01 to UC12 are identifiers proposed by the team for requirements organization and traceability, distinct from the Sprint 2 user-story identifiers.
+- UC13 represents the client's ability to update their own editable personal information (refined in Sprint 3 by US30) without altering official identifiers.
+- UC01 to UC13 are identifiers proposed by the team for requirements organization and traceability, distinct from the sprint user-story identifiers.
 
 ## 8. References
 
 - LETI-ESOFT 2026/2027 - Project Assignment.
-- LETI-ESOFT 2026/2027 - Project Sprint 1.
+- LETI-ESOFT 2026/2027 - Project Sprint 1, Sprint 2, and Sprint 3.
 - [UKLabsMS Project Glossary](glossary.md).
 - [Shared Domain Model](analysis.md).
-- [Sprint 2 Integration Overview](../README.md).
+- [System Documentation and Integration Overview](../README.md).

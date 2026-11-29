@@ -6,8 +6,10 @@
 4. [US11 - Register a Parameter](system-documentation/US11/US11.md)
 5. [US12 - Register an Employee](system-documentation/US12/US12.md)
 6. [US13 - List Employees by Role](system-documentation/US13/US13.md)
-7. [App Initialization](system-documentation/AppInit/AppInit.md)
-8. [US20 - Register a Client](system-documentation/US20/US20.md)
-9. [Team Members and Task Distribution](TeamMembersAndTasks.md)
+7. [US14 - Register a Clinical Analysis Laboratory](system-documentation/US14/US14.md)
+8. [App Initialization](system-documentation/AppInit/AppInit.md)
+9. [US20 - Register a Client](system-documentation/US20/US20.md)
+10. [US30 - Update Client Personal Data](system-documentation/US30/US30.md)
+11. [Team Members and Task Distribution](TeamMembersAndTasks.md)
 
 Each user-story folder contains its Markdown document, PlantUML sources in `puml/`, and corresponding SVG exports in `svg/`. The documentation records the intended design separately from the implementation status. The template directory referenced by the original project skeleton is not included in this documentation package.
