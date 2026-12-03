@@ -7,15 +7,13 @@ skinparam shadowing false
 skinparam classAttributeIconSize 0
 
 class RegisterClinicalAnalysisLaboratoryView {
-    + RegisterClinicalAnalysisLaboratoryView(userToken : wstring)
+    + RegisterClinicalAnalysisLaboratoryView()
     # renderBody() : int
 }
 
 class RegisterClinicalAnalysisLaboratoryController {
-    + RegisterClinicalAnalysisLaboratoryController(userToken : wstring)
+    + RegisterClinicalAnalysisLaboratoryController()
     + registerLaboratory(dto : ClinicalAnalysisLaboratoryDTO) : Result
-    - resolveService() : shared_ptr<ClinicalAnalysisLaboratoryService>
-    # ensureUserHasRole(role : wstring) : bool
 }
 
 class ClinicalAnalysisLaboratoryDTO {
@@ -30,18 +28,12 @@ class ClinicalAnalysisLaboratoryDTO {
 
 class App {
     - App()
-    - createRepositoryFactory(persistenceMode : wstring) : shared_ptr<RepositoryFactory>
     + {static} getInstance() : App&
     + getClinicalAnalysisLaboratoryService() : shared_ptr<ClinicalAnalysisLaboratoryService>
 }
 
 interface RepositoryFactory <<interface>> {
     + {abstract} getClinicalAnalysisLaboratoryRepository() : shared_ptr<ClinicalAnalysisLaboratoryRepository>
-}
-
-class MemoryRepositoryFactory {
-    + MemoryRepositoryFactory()
-    + getClinicalAnalysisLaboratoryRepository() : shared_ptr<ClinicalAnalysisLaboratoryRepository>
 }
 
 class ClinicalAnalysisLaboratoryService {
@@ -56,21 +48,14 @@ class ClinicalAnalysisLaboratoryMapper {
 }
 
 interface ClinicalAnalysisLaboratoryRepository <<interface>> {
-    + {abstract} save(obj : shared_ptr<ClinicalAnalysisLaboratory>) : Result
     + {abstract} getById(code : wstring) : optional<shared_ptr<ClinicalAnalysisLaboratory>>
     + {abstract} getByPhoneNumber(phoneNumber : wstring) : optional<shared_ptr<ClinicalAnalysisLaboratory>>
     + {abstract} getByEmail(email : wstring) : optional<shared_ptr<ClinicalAnalysisLaboratory>>
-}
-
-class MemoryClinicalAnalysisLaboratoryRepository {
-    + MemoryClinicalAnalysisLaboratoryRepository()
-    + save(obj : shared_ptr<ClinicalAnalysisLaboratory>) : Result
-    + getById(code : wstring) : optional<shared_ptr<ClinicalAnalysisLaboratory>>
-    + getByPhoneNumber(phoneNumber : wstring) : optional<shared_ptr<ClinicalAnalysisLaboratory>>
-    + getByEmail(email : wstring) : optional<shared_ptr<ClinicalAnalysisLaboratory>>
+    + {abstract} save(obj : shared_ptr<ClinicalAnalysisLaboratory>) : Result
 }
 
 class ClinicalAnalysisLaboratory {
+    - code : wstring
     - address : wstring
     - phoneNumber : wstring
     - email : wstring
@@ -81,18 +66,6 @@ class ClinicalAnalysisLaboratory {
     + getCode() : wstring
     + getPhoneNumber() : wstring
     + getEmail() : wstring
-    + hasCode(code : wstring) : bool
-    + hasPhoneNumber(phoneNumber : wstring) : bool
-    + hasEmail(email : wstring) : bool
-}
-
-class ClinicalAnalysisLaboratoryId {
-    - value : wstring
-    + ClinicalAnalysisLaboratoryId(value : wstring)
-    + getValue() : wstring
-    # isValueValid(value : wstring) : bool
-    + {static} isValidCode(value : wstring) : bool
-    + operator==(other : EntityId) : bool
 }
 
 RegisterClinicalAnalysisLaboratoryView "1" *--> "1" RegisterClinicalAnalysisLaboratoryController
@@ -104,12 +77,9 @@ RegisterClinicalAnalysisLaboratoryController ..> ClinicalAnalysisLaboratoryDTO
 RegisterClinicalAnalysisLaboratoryController ..> ClinicalAnalysisLaboratory
 
 App "1" --> "1" RepositoryFactory
-App ..> MemoryRepositoryFactory : creates
 App ..> ClinicalAnalysisLaboratoryService : creates
 
-MemoryRepositoryFactory ..|> RepositoryFactory
 RepositoryFactory ..> ClinicalAnalysisLaboratoryRepository
-MemoryRepositoryFactory "1" --> "1" MemoryClinicalAnalysisLaboratoryRepository : creates
 
 ClinicalAnalysisLaboratoryService "0..*" --> "1" ClinicalAnalysisLaboratoryRepository
 ClinicalAnalysisLaboratoryService ..> ClinicalAnalysisLaboratoryDTO
@@ -119,9 +89,5 @@ ClinicalAnalysisLaboratoryService ..> ClinicalAnalysisLaboratory
 ClinicalAnalysisLaboratoryMapper ..> ClinicalAnalysisLaboratoryDTO
 ClinicalAnalysisLaboratoryMapper ..> ClinicalAnalysisLaboratory : creates
 
-MemoryClinicalAnalysisLaboratoryRepository ..|> ClinicalAnalysisLaboratoryRepository
-ClinicalAnalysisLaboratoryRepository ..> ClinicalAnalysisLaboratory
-MemoryClinicalAnalysisLaboratoryRepository "1" --> "0..*" ClinicalAnalysisLaboratory : stores
-
-ClinicalAnalysisLaboratory "1" *--> "1" ClinicalAnalysisLaboratoryId : identified by
+ClinicalAnalysisLaboratoryRepository "1" --> "0..*" ClinicalAnalysisLaboratory : stores
 @enduml

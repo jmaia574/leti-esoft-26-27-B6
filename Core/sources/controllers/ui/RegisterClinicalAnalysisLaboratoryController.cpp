@@ -23,16 +23,11 @@ RegisterClinicalAnalysisLaboratoryController::RegisterClinicalAnalysisLaboratory
     }
 }
 
-shared_ptr<ClinicalAnalysisLaboratoryService> RegisterClinicalAnalysisLaboratoryController::resolveService() {
+Result RegisterClinicalAnalysisLaboratoryController::registerLaboratory(const ClinicalAnalysisLaboratoryDTO &dto) {
     if (!this->service) {
         App &app = App::getInstance();
         this->service = app.getClinicalAnalysisLaboratoryService();
     }
-    return this->service;
-}
-
-Result RegisterClinicalAnalysisLaboratoryController::registerLaboratory(const ClinicalAnalysisLaboratoryDTO &dto) {
-    shared_ptr<ClinicalAnalysisLaboratoryService> activeService = resolveService();
-    shared_ptr<ClinicalAnalysisLaboratory> laboratory = activeService->create(dto);
-    return activeService->addOrUpdate(laboratory);
+    shared_ptr<ClinicalAnalysisLaboratory> laboratory = this->service->create(dto);
+    return this->service->addOrUpdate(laboratory);
 }

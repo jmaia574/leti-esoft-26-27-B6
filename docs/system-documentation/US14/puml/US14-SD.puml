@@ -11,6 +11,7 @@ skinparam ArrowColor #475569
 
 actor "Administrator" as Admin
 participant ":RegisterClinicalAnalysisLaboratoryView" as View
+participant "App" as AppClass
 participant "app:App" as App
 participant ":RepositoryFactory" as Factory
 participant ":ClinicalAnalysisLaboratoryRepository" as Repo
@@ -19,21 +20,14 @@ participant "ClinicalAnalysisLaboratoryMapper" as Mapper
 activate Admin
 Admin -> View : asks to register a new clinical analysis laboratory
 activate View
-
-create participant ":RegisterClinicalAnalysisLaboratoryController" as Ctrl
-View -->> Ctrl : RegisterClinicalAnalysisLaboratoryController(userToken)
-activate Ctrl
-Ctrl -> Ctrl : ensureUserHasRole(L"ADMIN")
-activate Ctrl
-Ctrl --> Ctrl : true
-deactivate Ctrl
-deactivate Ctrl
-
 View --> Admin : requests data (code, address, phoneNumber,\nemail, openingHour, closingHour)
 deactivate View
 
 Admin -> View : types requested data
 activate View
+
+create participant ":RegisterClinicalAnalysisLaboratoryController" as Ctrl
+View -->> Ctrl : RegisterClinicalAnalysisLaboratoryController()
 
 create participant ":ClinicalAnalysisLaboratoryDTO" as DTO
 View -->> DTO : ClinicalAnalysisLaboratoryDTO(code, address, phoneNumber,\nemail, openingHour, closingHour)
@@ -41,13 +35,10 @@ View -->> DTO : ClinicalAnalysisLaboratoryDTO(code, address, phoneNumber,\nemail
 View -> Ctrl : registerLaboratory(dto)
 activate Ctrl
 
-Ctrl -> Ctrl : resolveService()
-activate Ctrl
-
-Ctrl -> App : getInstance()
-activate App
-App --> Ctrl : app
-deactivate App
+Ctrl -> AppClass : getInstance()
+activate AppClass
+AppClass --> Ctrl : app
+deactivate AppClass
 
 Ctrl -> App : getClinicalAnalysisLaboratoryService()
 activate App
@@ -58,14 +49,9 @@ deactivate Factory
 
 create participant ":ClinicalAnalysisLaboratoryService" as Service
 App -->> Service : ClinicalAnalysisLaboratoryService(repo)
-activate Service
-deactivate Service
 
 App --> Ctrl : service
 deactivate App
-
-Ctrl --> Ctrl : service
-deactivate Ctrl
 
 Ctrl -> Service : create(dto)
 activate Service
@@ -97,7 +83,7 @@ deactivate Lab
 
 Service -> Repo : getById(code)
 activate Repo
-Repo --> Service : nullopt
+Repo --> Service : empty
 deactivate Repo
 
 Service -> Lab : getPhoneNumber()
@@ -107,7 +93,7 @@ deactivate Lab
 
 Service -> Repo : getByPhoneNumber(phoneNumber)
 activate Repo
-Repo --> Service : nullopt
+Repo --> Service : empty
 deactivate Repo
 
 Service -> Lab : getEmail()
@@ -117,7 +103,7 @@ deactivate Lab
 
 Service -> Repo : getByEmail(email)
 activate Repo
-Repo --> Service : nullopt
+Repo --> Service : empty
 deactivate Repo
 
 Service --> Service : Result::OK()

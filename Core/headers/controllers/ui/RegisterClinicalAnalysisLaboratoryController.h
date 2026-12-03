@@ -14,8 +14,6 @@ class RegisterClinicalAnalysisLaboratoryController : public AuthController {
 private:
     shared_ptr<ClinicalAnalysisLaboratoryService> service;
 
-    shared_ptr<ClinicalAnalysisLaboratoryService> resolveService();
-
 public:
     explicit RegisterClinicalAnalysisLaboratoryController(const wstring &userToken);
 
