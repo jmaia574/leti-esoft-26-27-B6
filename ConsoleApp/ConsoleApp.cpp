@@ -266,7 +266,7 @@ void showAdministratorMenu(
             listEmployeesByRole(listEmployeesService);
 
         } else if (option == L"4") {
-            RegisterClinicalAnalysisLaboratoryView view(L"ADMIN");
+            RegisterClinicalAnalysisLaboratoryView view;
             view.show();
 
         } else if (option != L"0") {

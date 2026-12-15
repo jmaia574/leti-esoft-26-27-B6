@@ -142,3 +142,22 @@ TEST_F(ClinicalAnalysisLaboratoryServiceFixture, AddOrUpdateAllowsUpdatingSameSt
 
     EXPECT_TRUE(service.addOrUpdate(lab).isOK());
 }
+
+TEST_F(ClinicalAnalysisLaboratoryServiceFixture, DelegatesGetByCodeAndGetAllToRepository) {
+    shared_ptr<ClinicalAnalysisLaboratoryRepositoryMock> repo =
+            make_shared<ClinicalAnalysisLaboratoryRepositoryMock>();
+    ClinicalAnalysisLaboratoryService service(repo);
+
+    shared_ptr<ClinicalAnalysisLaboratory> lab = service.create(createValidDto());
+
+    EXPECT_CALL(*repo, getById(wstring(L"LAB01"))).Times(1).WillOnce(Return(make_optional(lab)));
+    EXPECT_CALL(*repo, getAll()).Times(1).WillOnce(Return(list<shared_ptr<ClinicalAnalysisLaboratory>>{lab}));
+
+    const optional<shared_ptr<ClinicalAnalysisLaboratory>> fetched = service.getByCode(L"LAB01");
+    ASSERT_TRUE(fetched.has_value());
+    EXPECT_EQ(fetched.value(), lab);
+
+    const list<shared_ptr<ClinicalAnalysisLaboratory>> all = service.getAll();
+    ASSERT_EQ(all.size(), 1u);
+    EXPECT_EQ(all.front(), lab);
+}

@@ -2,11 +2,10 @@
 #define LETI_ESOFT_26_27_B6_REGISTERCLINICALANALYSISLABORATORYVIEW_H
 
 #include <memory>
-#include <string>
 #include "controllers/ui/RegisterClinicalAnalysisLaboratoryController.h"
-#include "views/BaseAuthView.h"
+#include "views/BaseView.h"
 
-class RegisterClinicalAnalysisLaboratoryView : public BaseAuthView {
+class RegisterClinicalAnalysisLaboratoryView : public BaseView {
 private:
     unique_ptr<RegisterClinicalAnalysisLaboratoryController> ctrl;
 
@@ -14,7 +13,7 @@ protected:
     int renderBody() override;
 
 public:
-    explicit RegisterClinicalAnalysisLaboratoryView(const wstring &userToken);
+    RegisterClinicalAnalysisLaboratoryView();
     ~RegisterClinicalAnalysisLaboratoryView() override = default;
 };
 

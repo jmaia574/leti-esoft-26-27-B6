@@ -48,6 +48,8 @@ TEST_F(ClinicalAnalysisLaboratoryFixture, EntityIdComparesCaseInsensitivelyWhile
     EXPECT_TRUE(lowerLab == upperLab);
     EXPECT_TRUE(lowerLab.hasId(ClinicalAnalysisLaboratoryId(L"Ab123")));
     EXPECT_FALSE(lowerLab == otherLab);
+    EXPECT_TRUE(lowerLab < otherLab);
+    EXPECT_FALSE(lowerLab < upperLab);
 }
 
 TEST_F(ClinicalAnalysisLaboratoryFixture, TellDontAskPredicatesEnforceCaseAndTrimming) {
@@ -172,5 +174,7 @@ TEST_F(ClinicalAnalysisLaboratoryFixture, ValidatesTimeFormatAndOperatingHours) 
     EXPECT_FALSE(ClinicalAnalysisLaboratory::areValidOperatingHours(L"18:00", L"08:00"));
 
     EXPECT_THROW(ClinicalAnalysisLaboratory(L"LAB01", L"Addr", L"123", L"a@b.com", L"25:00", L"26:00"), invalid_argument);
+    EXPECT_THROW(ClinicalAnalysisLaboratory(L"LAB01", L"Addr", L"123", L"a@b.com", L"08:00", L"24:00"), invalid_argument);
+    EXPECT_THROW(ClinicalAnalysisLaboratory(L"LAB01", L"Addr", L"123", L"a@b.com", L"08:00", L"08:00"), invalid_argument);
     EXPECT_THROW(ClinicalAnalysisLaboratory(L"LAB01", L"Addr", L"123", L"a@b.com", L"18:00", L"08:00"), invalid_argument);
 }

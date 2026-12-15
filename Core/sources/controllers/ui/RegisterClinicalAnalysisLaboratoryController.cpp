@@ -4,20 +4,9 @@
 #include "application/App.h"
 #include "domain/model/ClinicalAnalysisLaboratory.h"
 
-RegisterClinicalAnalysisLaboratoryController::RegisterClinicalAnalysisLaboratoryController(const wstring &userToken)
-    : AuthController(userToken) {
-    if (!ensureUserHasRole(L"ADMIN")) {
-        throw invalid_argument("Unauthorized role: Administrator authentication required.");
-    }
-}
-
 RegisterClinicalAnalysisLaboratoryController::RegisterClinicalAnalysisLaboratoryController(
-        const wstring &userToken,
         shared_ptr<ClinicalAnalysisLaboratoryService> service)
-    : AuthController(userToken), service(std::move(service)) {
-    if (!ensureUserHasRole(L"ADMIN")) {
-        throw invalid_argument("Unauthorized role: Administrator authentication required.");
-    }
+    : service(std::move(service)) {
     if (!this->service) {
         throw invalid_argument("ClinicalAnalysisLaboratoryService cannot be null.");
     }

@@ -95,10 +95,7 @@ bool ClinicalAnalysisLaboratory::isValidCode(const wstring &code) {
 }
 
 bool ClinicalAnalysisLaboratory::isValidAddress(const wstring &address) {
-    const wstring trimmed = StringUtils::trim(address);
-    return !trimmed.empty() && any_of(trimmed.begin(), trimmed.end(), [](wchar_t ch) {
-        return !iswspace(ch);
-    });
+    return !StringUtils::trim(address).empty();
 }
 
 bool ClinicalAnalysisLaboratory::isValidPhoneNumber(const wstring &phoneNumber) {

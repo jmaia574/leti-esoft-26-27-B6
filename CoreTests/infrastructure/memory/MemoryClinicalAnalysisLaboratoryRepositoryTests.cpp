@@ -2,7 +2,9 @@
 #include <optional>
 #include "gtest/gtest.h"
 #include "domain/model/ClinicalAnalysisLaboratory.h"
+#include "domain/repositories/RepositoryFactory.h"
 #include "infrastructure/memory/MemoryClinicalAnalysisLaboratoryRepository.h"
+#include "infrastructure/memory/MemoryRepositoryFactory.h"
 
 class MemoryClinicalAnalysisLaboratoryRepositoryFixture : public ::testing::Test {
 protected:
@@ -79,4 +81,19 @@ TEST_F(MemoryClinicalAnalysisLaboratoryRepositoryFixture, RemovesExistingAndReje
     EXPECT_TRUE(repo->remove(lab2).isNOK());
     EXPECT_TRUE(repo->remove(lab1).isOK());
     EXPECT_TRUE(repo->isEmpty());
+}
+
+TEST_F(MemoryClinicalAnalysisLaboratoryRepositoryFixture, MemoryRepositoryFactoryProvidesSharedLaboratoryRepository) {
+    shared_ptr<RepositoryFactory> factory = make_shared<MemoryRepositoryFactory>();
+    shared_ptr<ClinicalAnalysisLaboratoryRepository> repo1 = factory->getClinicalAnalysisLaboratoryRepository();
+    shared_ptr<ClinicalAnalysisLaboratoryRepository> repo2 = factory->getClinicalAnalysisLaboratoryRepository();
+
+    ASSERT_NE(repo1, nullptr);
+    ASSERT_NE(repo2, nullptr);
+    EXPECT_EQ(repo1, repo2);
+
+    ASSERT_TRUE(repo1->save(lab1).isOK());
+    const optional<shared_ptr<ClinicalAnalysisLaboratory>> found = repo2->getById(L"AB123");
+    ASSERT_TRUE(found.has_value());
+    EXPECT_EQ(found.value(), lab1);
 }

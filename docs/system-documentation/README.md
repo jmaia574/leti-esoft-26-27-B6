@@ -57,7 +57,7 @@ US13 displays ID, name, and role as a proposed output subset. The shared entity 
 
 ## 5. Implementation Status
 
-The full project (`Core`, `ConsoleApp`, and `CoreTests`) builds cleanly with CMake, Ninja, and MinGW g++ 13.1 (C++17), with **132 / 132 automated GoogleTest/GoogleMock tests passing** across 20 test suites. The earlier Sprint 2 `Employee::getCode()` / `getID()` mismatch and Windows locale fallback issues have been resolved.
+The full project (`Core`, `ConsoleApp`, and `CoreTests`) builds cleanly with CMake, Ninja, and MinGW g++ 13.1 (C++17), with **134 / 134 automated GoogleTest/GoogleMock tests passing** across 20 test suites. The earlier Sprint 2 `Employee::getCode()` / `getID()` mismatch and Windows locale fallback issues have been resolved.
 
 | Area | Present in the repository | Remaining integration or verification |
 |:---|:---|:---|
@@ -65,7 +65,7 @@ The full project (`Core`, `ConsoleApp`, and `CoreTests`) builds cleanly with CMa
 | US11 | `Parameter`, `ParameterRepository`, `RegisterParameter`, metric classification and reference-value input, console option, and 31 passing tests | Reconcile identifier case-comparison rule if required by stakeholder clarifications. |
 | US12 | Registration requirements and target design | `RegisterEmployee`, sequential numeric ID, console option, and US12 tests remain pending. |
 | US13 | `Employee`, `EmployeeRepository`, `ListEmployeesByRole`, console option, and 12 passing employee tests | Full US12-to-US13 integrated workflow depends on US12 registration implementation. |
-| US14 | `ClinicalAnalysisLaboratory`, `ClinicalAnalysisLaboratoryId`, DTO/Mapper, Service, Repository/MemoryRepository, Controller, View, console option, and 29 passing GoogleTest/GoogleMock tests | Ready for relational database repository plugging via `RepositoryFactory`. |
+| US14 | `ClinicalAnalysisLaboratory`, `ClinicalAnalysisLaboratoryId`, DTO/Mapper, Service, Repository/MemoryRepository, Controller, View, console option, and 31 passing GoogleTest/GoogleMock tests | Ready for relational database repository plugging via `RepositoryFactory`. |
 | US20 | `Client`, `ClientId`, `ClientDTO`, `ClientMapper`, `ClientService`, `ClientRepository`, `MemoryClientRepository`, `RegisterClientController`, `RegisterClientView`, console option, and 31 passing GoogleTest/GoogleMock tests | Ready for relational database repository plugging via `RepositoryFactory` and consumed by US21 and US30. |
 | US21 | Requirements specification, OO analysis, and design diagrams (`US21.md` + SSD, DM, SD, CD, and CD-Implementations SVGs) | C++ implementation (`Core`, `ConsoleApp`) and automated GoogleTest/GoogleMock tests remain pending. |
 | US30 | `Client::updatePersonalData`, `ClientMapper::toDTO`/`updateModel`, `ClientService::updatePersonalData`, `UpdateClientDataController`, `UpdateClientDataView`, and console integration | Dedicated US30 GoogleTest/GoogleMock test suite remains to be added. |

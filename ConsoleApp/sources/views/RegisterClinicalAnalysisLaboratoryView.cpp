@@ -3,10 +3,10 @@
 #include <stdexcept>
 #include "domain/dto/ClinicalAnalysisLaboratoryDTO.h"
 
-RegisterClinicalAnalysisLaboratoryView::RegisterClinicalAnalysisLaboratoryView(const wstring &userToken)
-    : BaseAuthView(userToken) {
+RegisterClinicalAnalysisLaboratoryView::RegisterClinicalAnalysisLaboratoryView()
+    : BaseView() {
     this->headers = {L"===== US14 - REGISTER CLINICAL ANALYSIS LABORATORY ====="};
-    this->ctrl = make_unique<RegisterClinicalAnalysisLaboratoryController>(userToken);
+    this->ctrl = make_unique<RegisterClinicalAnalysisLaboratoryController>();
 }
 
 int RegisterClinicalAnalysisLaboratoryView::renderBody() {

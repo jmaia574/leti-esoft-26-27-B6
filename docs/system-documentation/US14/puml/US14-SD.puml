@@ -20,14 +20,15 @@ participant "ClinicalAnalysisLaboratoryMapper" as Mapper
 activate Admin
 Admin -> View : asks to register a new clinical analysis laboratory
 activate View
+
+create participant ":RegisterClinicalAnalysisLaboratoryController" as Ctrl
+View -->> Ctrl : RegisterClinicalAnalysisLaboratoryController()
+
 View --> Admin : requests data (code, address, phoneNumber,\nemail, openingHour, closingHour)
 deactivate View
 
 Admin -> View : types requested data
 activate View
-
-create participant ":RegisterClinicalAnalysisLaboratoryController" as Ctrl
-View -->> Ctrl : RegisterClinicalAnalysisLaboratoryController()
 
 create participant ":ClinicalAnalysisLaboratoryDTO" as DTO
 View -->> DTO : ClinicalAnalysisLaboratoryDTO(code, address, phoneNumber,\nemail, openingHour, closingHour)
