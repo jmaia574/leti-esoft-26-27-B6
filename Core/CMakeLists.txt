@@ -97,6 +97,15 @@ add_library(Core
         # =====================================================
         headers/controllers/ui/UpdateClientDataController.h
         sources/controllers/ui/UpdateClientDataController.cpp
+        headers/domain/model/Diagnosis.h
+        sources/domain/model/Diagnosis.cpp
+        headers/domain/model/Report.h
+        sources/domain/model/Report.cpp
+        headers/domain/model/ParameterResult.h
+        sources/domain/model/ParameterResult.cpp
+        headers/domain/model/RegisteredTestId.h
+        headers/domain/model/RegisteredTest.h
+        sources/domain/model/RegisteredTest.cpp
 )
 
 # Make Core headers available to this library and its consumers
