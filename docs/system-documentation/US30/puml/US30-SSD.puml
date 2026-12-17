@@ -1,5 +1,4 @@
 @startuml
-
 title US30 - Update Client Personal Data\nSystem Sequence Diagram (SSD)
 
 skinparam backgroundColor #FFFFFF
@@ -12,6 +11,7 @@ skinparam ActorBorderColor #334155
 skinparam ArrowColor #475569
 
 autoactivate on
+autonumber
 
 actor "Client" as Client
 participant "UKLabsMS" as System
@@ -19,15 +19,10 @@ participant "UKLabsMS" as System
 activate Client
 
 Client -> System : asks to update personal data
-
 System --> Client : displays current personal data\nand requests updated values
 
 Client -> System : provides updated personal data\n(name, birthDate, sex, phoneNumber, email)
-
-System --> Client : displays updated data preview\nand requests confirmation
-
-Client -> System : confirms the changes
-
 System --> Client : informs operation success
 
+deactivate Client
 @enduml

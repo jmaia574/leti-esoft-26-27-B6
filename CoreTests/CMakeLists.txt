@@ -35,6 +35,9 @@ add_executable(CoreTests
         infrastructure/memory/MemoryClientRepositoryTests.cpp
         domain/services/RegisterClientServiceTests.cpp
         controllers/ui/RegisterClientControllerTests.cpp
+        domain/model/ClientUpdateTests.cpp
+        domain/services/UpdateClientDataServiceTests.cpp
+        controllers/ui/UpdateClientDataControllerTests.cpp
 )
 
 target_link_libraries(CoreTests Core)

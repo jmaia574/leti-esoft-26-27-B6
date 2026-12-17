@@ -4,126 +4,130 @@ title US30 - Update Client Personal Data\nSequence Diagram (SD)
 skinparam backgroundColor #FFFFFF
 skinparam shadowing false
 skinparam sequenceMessageAlign center
+skinparam ParticipantBorderColor #2563EB
+skinparam ParticipantBackgroundColor #EFF6FF
+skinparam ActorBorderColor #334155
+skinparam ArrowColor #475569
 
 autonumber
 
 actor "Client" as User
-participant "view:UpdateClientDataView" as View
-participant "controller:UpdateClientDataController" as Ctrl
-participant "App"
-participant "app:App" as AppInstance
-participant "factory:RepositoryFactory" as Factory
-participant "service:ClientService" as Service
-participant "repo:ClientRepository" as Repo
+participant ":UpdateClientDataView" as View
+participant "App" as AppClass
+participant "app:App" as App
+participant ":RepositoryFactory" as Factory
+participant ":ClientRepository" as Repo
 participant "ClientMapper" as Mapper
-participant "dto:ClientDTO" as DTO
 participant "client:Client" as DomainClient
 
 activate User
 
 ' =====================================================
-' 1. REQUEST PERSONAL DATA UPDATE & RETRIEVE CURRENT DATA
+' 1. RETRIEVE CURRENT CLIENT PERSONAL DATA
 ' =====================================================
 
 User -> View : asks to update personal data
 activate View
-View --> Ctrl** : create(userToken)
-activate Ctrl
-Ctrl --> View
-deactivate Ctrl
+
+create participant ":UpdateClientDataController" as Ctrl
+View -->> Ctrl : UpdateClientDataController(citizenCardNumber)
 
 View -> Ctrl : getClientData()
 activate Ctrl
 
-Ctrl -> App : getInstance()
+Ctrl -> AppClass : getInstance()
+activate AppClass
+AppClass --> Ctrl : app
+deactivate AppClass
+
+Ctrl -> App : getClientService()
 activate App
-App --> Ctrl : app
+App -> Factory : getClientRepository()
+activate Factory
+Factory --> App : repo
+deactivate Factory
+
+create participant ":ClientService" as Service
+App -->> Service : ClientService(repo)
+
+App --> Ctrl : service
 deactivate App
 
-Ctrl -> AppInstance : getClientService()
-activate AppInstance
-AppInstance -> Factory : getClientRepository()
-activate Factory
-Factory --> AppInstance : repo
-deactivate Factory
-AppInstance --> Service** : create(repo)
-AppInstance --> Ctrl : service
-deactivate AppInstance
-
-Ctrl -> Service : getByCitizenCardNumber(userToken)
+Ctrl -> Service : getPersonalData(citizenCardNumber)
 activate Service
-Service -> Repo : getById(userToken)
+
+Service -> Repo : getById(citizenCardNumber)
 activate Repo
 Repo --> Service : client
 deactivate Repo
-Service --> Ctrl : client
-deactivate Service
 
-Ctrl -> Mapper : toDTO(client)
+Service -> Mapper : toDTO(client)
 activate Mapper
-Mapper --> DTO** : create(name, citizenCardNumber, nhsNumber,\nbirthDate, sex, taxIdentificationNumber, phoneNumber, email)
-Mapper --> Ctrl : dto
+
+create participant "currentDto:ClientDTO" as CurrentDTO
+Mapper -->> CurrentDTO : ClientDTO(client.getName(), client.getCitizenCardNumber(),\nclient.getNhsNumber(), client.getBirthDate(), client.getSex(),\nclient.getTaxIdentificationNumber(), client.getPhoneNumber(), client.getEmail())
+
+Mapper --> Service : currentDto
 deactivate Mapper
 
-Ctrl --> View : dto
+Service --> Ctrl : currentDto
+deactivate Service
+
+Ctrl --> View : currentDto
 deactivate Ctrl
 
 View --> User : displays current personal data\nand requests updated values
 deactivate View
 
 ' =====================================================
-' 2. PROVIDE UPDATED DATA & CONFIRM
+' 2. VALIDATE, UPDATE DOMAIN ENTITY AND PERSIST
 ' =====================================================
 
 User -> View : provides updated personal data\n(name, birthDate, sex, phoneNumber, email)
 activate View
-View -> View : prepares updatedDTO\npreserving unchanged values
-activate View
-View --> View
-deactivate View
-View --> User : displays updated data preview\nand requests confirmation
-deactivate View
 
-' =====================================================
-' 3. UPDATE DOMAIN ENTITY & PERSIST
-' =====================================================
+create participant "updatedDto:ClientDTO" as UpdatedDTO
+View -->> UpdatedDTO : ClientDTO(name, citizenCardNumber, nhsNumber,\nbirthDate, sex, taxIdentificationNumber, phoneNumber, email)
 
-User -> View : confirms the changes
-activate View
-View -> Ctrl : updateClientData(updatedDTO)
+View -> Ctrl : updateClientData(updatedDto)
 activate Ctrl
 
-Ctrl -> Service : updatePersonalData(userToken, updatedDTO)
+Ctrl -> Service : updatePersonalData(citizenCardNumber, updatedDto)
 activate Service
 
-Service -> Repo : getById(userToken)
+Service -> Repo : getById(citizenCardNumber)
 activate Repo
 Repo --> Service : client
 deactivate Repo
 
-Service -> Mapper : updateModel(client, updatedDTO)
+Service -> Mapper : updateModel(client, updatedDto)
 activate Mapper
-Mapper -> DomainClient : updatePersonalData(name, birthDate,\nsex, phoneNumber, email)
+
+Mapper -> DomainClient : updatePersonalData(dto.name, dto.birthDate,\ndto.sex, dto.phoneNumber, dto.email)
 activate DomainClient
-DomainClient -> DomainClient : validate editable attributes
+
+DomainClient -> DomainClient : validatePersonalData(name, birthDate,\nsex, phoneNumber, email)
 activate DomainClient
-DomainClient --> DomainClient : ok
+DomainClient --> DomainClient : Result::OK()
 deactivate DomainClient
-DomainClient --> Mapper : ok
+
+DomainClient --> Mapper : Result::OK()
 deactivate DomainClient
-Mapper --> Service : ok
+
+Mapper --> Service : Result::OK()
 deactivate Mapper
 
 Service -> Repo : save(client)
 activate Repo
-Repo --> Service : ok
+Repo --> Service : Result::OK()
 deactivate Repo
 
-Service --> Ctrl : ok
+Service --> Ctrl : Result::OK()
 deactivate Service
 
-Ctrl --> View : ok
+Ctrl --> View : Result::OK()
 deactivate Ctrl
+
 View --> User : informs operation success
 deactivate View
 deactivate User

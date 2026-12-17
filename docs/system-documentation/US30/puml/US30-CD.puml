@@ -1,39 +1,23 @@
 @startuml
-
 title US30 - Update Client Personal Data\nClass Diagram (CD)
 
 hide circle
-
-skinparam classAttributeIconSize 0
 skinparam backgroundColor #FFFFFF
 skinparam shadowing false
-
-' =====================================================
-' VIEW
-' =====================================================
+skinparam classAttributeIconSize 0
 
 class UpdateClientDataView {
-    - ctrl : unique_ptr<UpdateClientDataController>
-    + UpdateClientDataView(userToken : wstring)
+    - citizenCardNumber : wstring
+    + UpdateClientDataView(citizenCardNumber : wstring)
     # renderBody() : int
 }
 
-' =====================================================
-' CONTROLLER
-' =====================================================
-
 class UpdateClientDataController {
-    - service : shared_ptr<ClientService>
-    - resolveService() : shared_ptr<ClientService>
-    + UpdateClientDataController(userToken : wstring)
-    + UpdateClientDataController(userToken : wstring, service : shared_ptr<ClientService>)
+    - citizenCardNumber : wstring
+    + UpdateClientDataController(citizenCardNumber : wstring)
     + getClientData() : optional<ClientDTO>
     + updateClientData(dto : ClientDTO) : Result
 }
-
-' =====================================================
-' DTO
-' =====================================================
 
 class ClientDTO {
     + name : wstring
@@ -44,72 +28,44 @@ class ClientDTO {
     + taxIdentificationNumber : wstring
     + phoneNumber : wstring
     + email : wstring
+    + ClientDTO(name : wstring, citizenCardNumber : wstring, nhsNumber : wstring, birthDate : wstring, sex : wstring, taxIdentificationNumber : wstring, phoneNumber : wstring, email : wstring)
 }
 
-' =====================================================
-' APP
-' =====================================================
-
 class App {
-    - repoFactory : shared_ptr<RepositoryFactory>
     - App()
-    - createRepositoryFactory(persistenceMode : wstring) : shared_ptr<RepositoryFactory>
     + {static} getInstance() : App&
     + getClientService() : shared_ptr<ClientService>
 }
 
-' =====================================================
-' SERVICE
-' =====================================================
-
-class ClientService {
-    - repo : shared_ptr<ClientRepository>
-    + ClientService(repo : shared_ptr<ClientRepository>)
-    + getByCitizenCardNumber(cc : wstring) : optional<shared_ptr<Client>>
-    + updatePersonalData(cc : wstring, dto : ClientDTO) : Result
+interface RepositoryFactory <<interface>> {
+    + {abstract} getClientRepository() : shared_ptr<ClientRepository>
 }
 
-' =====================================================
-' MAPPER
-' =====================================================
+class ClientService {
+    + ClientService(repo : shared_ptr<ClientRepository>)
+    + getPersonalData(citizenCardNumber : wstring) : optional<ClientDTO>
+    + updatePersonalData(citizenCardNumber : wstring, dto : ClientDTO) : Result
+}
 
 class ClientMapper {
     + {static} toDTO(client : shared_ptr<Client>) : ClientDTO
     + {static} updateModel(client : shared_ptr<Client>, dto : ClientDTO) : Result
 }
 
-' =====================================================
-' REPOSITORY
-' =====================================================
-
 interface ClientRepository <<interface>> {
-    + getById(cc : wstring) : optional<shared_ptr<Client>>
-    + getByNhsNumber(nhs : wstring) : optional<shared_ptr<Client>>
-    + getByTaxIdentificationNumber(tif : wstring) : optional<shared_ptr<Client>>
-    + save(client : shared_ptr<Client>) : Result
+    + {abstract} getById(citizenCardNumber : wstring) : optional<shared_ptr<Client>>
+    + {abstract} save(obj : shared_ptr<Client>) : Result
 }
-
-' =====================================================
-' FACTORY
-' =====================================================
-
-interface RepositoryFactory <<interface>> {
-    + getClientRepository() : shared_ptr<ClientRepository>
-}
-
-' =====================================================
-' DOMAIN
-' =====================================================
 
 class Client {
     - name : wstring
+    - citizenCardNumber : wstring
     - nhsNumber : wstring
     - birthDate : wstring
     - sex : wstring
     - taxIdentificationNumber : wstring
     - phoneNumber : wstring
     - email : wstring
-
     + getName() : wstring
     + getCitizenCardNumber() : wstring
     + getNhsNumber() : wstring
@@ -118,35 +74,29 @@ class Client {
     + getTaxIdentificationNumber() : wstring
     + getPhoneNumber() : wstring
     + getEmail() : wstring
-    + updatePersonalData(name, birthDate, sex, phoneNumber, email) : Result
+    + updatePersonalData(newName : wstring, newBirthDate : wstring, newSex : wstring, newPhoneNumber : wstring, newEmail : wstring) : Result
+    - validatePersonalData(name : wstring, birthDate : wstring, sex : wstring, phoneNumber : wstring, email : wstring) : Result
 }
 
-' =====================================================
-' RELATIONSHIPS
-' =====================================================
-
-UpdateClientDataView "1" --> "1" UpdateClientDataController
-UpdateClientDataView ..> ClientDTO
+UpdateClientDataView "1" *--> "1" UpdateClientDataController
+UpdateClientDataView ..> ClientDTO : creates
 
 UpdateClientDataController ..> App
-UpdateClientDataController "1" --> "0..1" ClientService : uses
-UpdateClientDataController ..> ClientMapper
+UpdateClientDataController "0..*" --> "0..1" ClientService
 UpdateClientDataController ..> ClientDTO
 
-App "1" --> "1" App : instance
-App "1" --> "1" RepositoryFactory : uses
+App "1" --> "1" RepositoryFactory
 App ..> ClientService : creates
 
-ClientService "1" --> "1" ClientRepository : uses
+RepositoryFactory ..> ClientRepository
+
+ClientService "0..*" --> "1" ClientRepository
 ClientService ..> ClientMapper
 ClientService ..> ClientDTO
 ClientService ..> Client
 
-ClientMapper ..> ClientDTO
+ClientMapper ..> ClientDTO : creates
 ClientMapper ..> Client : updates
 
-RepositoryFactory ..> ClientRepository
-
-ClientRepository "1" --> "0..*" Client : records
-
+ClientRepository "1" --> "0..*" Client : stores
 @enduml
