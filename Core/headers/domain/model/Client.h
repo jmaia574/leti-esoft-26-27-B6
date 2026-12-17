@@ -28,6 +28,12 @@ private:
                   const wstring &phoneNumber,
                   const wstring &email) const;
 
+    Result validatePersonalData(const wstring &name,
+                                const wstring &birthDate,
+                                const wstring &sex,
+                                const wstring &phoneNumber,
+                                const wstring &email) const;
+
 public:
     Client(const wstring &name,
            const wstring &citizenCardNumber,

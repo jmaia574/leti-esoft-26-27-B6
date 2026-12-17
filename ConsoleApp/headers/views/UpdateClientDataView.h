@@ -5,19 +5,20 @@
 #include <string>
 
 #include "controllers/ui/UpdateClientDataController.h"
-#include "views/BaseAuthView.h"
+#include "views/BaseView.h"
 
 using namespace std;
 
-class UpdateClientDataView : public BaseAuthView {
+class UpdateClientDataView : public BaseView {
 private:
+    wstring citizenCardNumber;
     unique_ptr<UpdateClientDataController> ctrl;
 
 protected:
     int renderBody() override;
 
 public:
-    explicit UpdateClientDataView(const wstring &userToken);
+    explicit UpdateClientDataView(const wstring &citizenCardNumber);
 
     ~UpdateClientDataView() override = default;
 };

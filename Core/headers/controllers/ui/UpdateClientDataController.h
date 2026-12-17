@@ -5,24 +5,24 @@
 #include <optional>
 #include <string>
 
-#include "controllers/ui/AuthController.h"
 #include "domain/dto/ClientDTO.h"
 #include "domain/services/ClientService.h"
 #include "domain/shared/Result.h"
 
 using namespace std;
 
-class UpdateClientDataController : public AuthController {
+class UpdateClientDataController {
 private:
+    wstring citizenCardNumber;
     shared_ptr<ClientService> service;
 
     shared_ptr<ClientService> resolveService();
 
 public:
-    explicit UpdateClientDataController(const wstring &userToken);
+    explicit UpdateClientDataController(const wstring &citizenCardNumber);
 
     UpdateClientDataController(
-        const wstring &userToken,
+        const wstring &citizenCardNumber,
         shared_ptr<ClientService> service
     );
 

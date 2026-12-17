@@ -45,6 +45,10 @@ public:
     // US30 - Update Client Personal Data
     // =====================================================
 
+    virtual optional<ClientDTO> getPersonalData(
+        const wstring &citizenCardNumber
+    );
+
     virtual Result updatePersonalData(
         const wstring &citizenCardNumber,
         const ClientDTO &dto

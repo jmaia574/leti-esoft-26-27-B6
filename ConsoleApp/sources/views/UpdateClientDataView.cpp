@@ -10,15 +10,16 @@ using namespace std;
 // =====================================================
 
 UpdateClientDataView::UpdateClientDataView(
-    const wstring &userToken
-) : BaseAuthView(userToken) {
+    const wstring &citizenCardNumber
+) : BaseView(),
+    citizenCardNumber(StringUtils::trim(citizenCardNumber)) {
 
     this->headers = {
         L"===== US30 - UPDATE PERSONAL DATA ====="
     };
 
     this->ctrl =
-        make_unique<UpdateClientDataController>(userToken);
+        make_unique<UpdateClientDataController>(this->citizenCardNumber);
 }
 
 // =====================================================
@@ -33,7 +34,7 @@ int UpdateClientDataView::renderBody() {
     if (!currentOpt.has_value()) {
         utils.printLine(
             L"No registered client found for Citizen Card Number: "
-            + this->userToken
+            + this->citizenCardNumber
         );
 
         utils.readEnterToContinue();
@@ -172,96 +173,31 @@ int UpdateClientDataView::renderBody() {
         }
 
         // =====================================================
-        // Display Confirmation Preview
+        // Execute Update
         // =====================================================
 
-        utils.printEmptyLine();
+        const Result result =
+            ctrl->updateClientData(updatedDto);
 
-        utils.printLine(
-            L"Updated Personal Data Preview:"
-        );
+        if (result.isOK()) {
 
-        utils.printLine(
-            L"\tCitizen Card Number: "
-            + updatedDto.citizenCardNumber
-        );
+            utils.printLine(
+                L"Personal data updated successfully!"
+            );
 
-        utils.printLine(
-            L"\tNHS Number: "
-            + updatedDto.nhsNumber
-        );
+            utils.readEnterToContinue();
 
-        utils.printLine(
-            L"\tTax Identification Number (TIF): "
-            + updatedDto.taxIdentificationNumber
-        );
-
-        utils.printLine(
-            L"\tName: " + updatedDto.name
-        );
-
-        utils.printLine(
-            L"\tDate of Birth: " + updatedDto.birthDate
-        );
-
-        utils.printLine(
-            L"\tSex: "
-            + (updatedDto.sex.empty()
-                ? L"(not provided)"
-                : updatedDto.sex)
-        );
-
-        utils.printLine(
-            L"\tPhone Number: "
-            + updatedDto.phoneNumber
-        );
-
-        utils.printLine(
-            L"\tE-mail Address: "
-            + updatedDto.email
-        );
-
-        // =====================================================
-        // Confirm and Execute Update
-        // =====================================================
-
-        bool confirmed = utils.readBoolean(
-            L"Do you confirm these changes?"
-        );
-
-        if (confirmed) {
-
-            Result result =
-                ctrl->updateClientData(updatedDto);
-
-            if (result.isOK()) {
-
-                utils.printLine(
-                    L"Personal data updated successfully!"
-                );
-
-                utils.readEnterToContinue();
-
-                exit = true;
-
-            } else {
-
-                utils.printLine(
-                    L"Error: " + result.getMessage()
-                );
-
-                exit = !utils.readBoolean(
-                    L"Do you want to retry?"
-                );
-            }
+            exit = true;
 
         } else {
 
             utils.printLine(
-                L"Operation cancelled!"
+                L"Error: " + result.getMessage()
             );
 
-            exit = true;
+            exit = !utils.readBoolean(
+                L"Do you want to retry?"
+            );
         }
 
     } while (!exit);

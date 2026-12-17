@@ -268,6 +268,46 @@ bool Client::hasTaxIdentificationNumber(
 //
 // =====================================================
 
+Result Client::validatePersonalData(
+    const wstring &name,
+    const wstring &birthDate,
+    const wstring &sex,
+    const wstring &phoneNumber,
+    const wstring &email
+) const {
+    if (!isValidName(name)) {
+        return Result::NOK(
+            L"Invalid client name: must be non-empty and at most 80 characters."
+        );
+    }
+
+    if (!isValidBirthDate(birthDate)) {
+        return Result::NOK(
+            L"Invalid date of birth: must be a valid past/present date in YYYY-MM-DD format."
+        );
+    }
+
+    if (!isValidSex(sex)) {
+        return Result::NOK(
+            L"Invalid sex: must be empty, Male, Female, or Other."
+        );
+    }
+
+    if (!isValidPhoneNumber(phoneNumber)) {
+        return Result::NOK(
+            L"Invalid phone number: must consist of 9 to 15 digits."
+        );
+    }
+
+    if (!isValidEmail(email)) {
+        return Result::NOK(
+            L"Invalid e-mail address format."
+        );
+    }
+
+    return Result::OK();
+}
+
 Result Client::updatePersonalData(
     const wstring &newName,
     const wstring &newBirthDate,
@@ -291,36 +331,18 @@ Result Client::updatePersonalData(
     const wstring trimmedEmail =
         StringUtils::trim(newEmail);
 
-    // Validate all fields before making changes.
+    // Validate all fields inside the domain entity before making changes.
 
-    if (!isValidName(trimmedName)) {
-        return Result::NOK(
-            L"Invalid client name: must be non-empty and at most 80 characters."
-        );
-    }
+    const Result validationResult = validatePersonalData(
+        trimmedName,
+        trimmedBirthDate,
+        trimmedSex,
+        trimmedPhone,
+        trimmedEmail
+    );
 
-    if (!isValidBirthDate(trimmedBirthDate)) {
-        return Result::NOK(
-            L"Invalid date of birth: must be a valid past/present date in YYYY-MM-DD format."
-        );
-    }
-
-    if (!isValidSex(trimmedSex)) {
-        return Result::NOK(
-            L"Invalid sex: must be empty, Male, Female, or Other."
-        );
-    }
-
-    if (!isValidPhoneNumber(trimmedPhone)) {
-        return Result::NOK(
-            L"Invalid phone number: must consist of 9 to 15 digits."
-        );
-    }
-
-    if (!isValidEmail(trimmedEmail)) {
-        return Result::NOK(
-            L"Invalid e-mail address format."
-        );
+    if (validationResult.isNOK()) {
+        return validationResult;
     }
 
     // Apply changes only after all validations succeed.

@@ -128,6 +128,19 @@ list<shared_ptr<Client>> ClientService::getAll() {
 //
 // =====================================================
 
+optional<ClientDTO> ClientService::getPersonalData(
+    const wstring &citizenCardNumber
+) {
+    optional<shared_ptr<Client>> found =
+        this->repo->getById(citizenCardNumber);
+
+    if (!found.has_value() || !found.value()) {
+        return nullopt;
+    }
+
+    return ClientMapper::toDTO(found.value());
+}
+
 Result ClientService::updatePersonalData(
     const wstring &citizenCardNumber,
     const ClientDTO &dto

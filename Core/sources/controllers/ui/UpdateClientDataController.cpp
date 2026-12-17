@@ -4,7 +4,7 @@
 #include <utility>
 
 #include "application/App.h"
-#include "domain/mappers/ClientMapper.h"
+#include "domain/shared/StringUtils.h"
 
 using namespace std;
 
@@ -13,8 +13,14 @@ using namespace std;
 // =====================================================
 
 UpdateClientDataController::UpdateClientDataController(
-    const wstring &userToken
-) : AuthController(userToken) {
+    const wstring &citizenCardNumber
+) : citizenCardNumber(StringUtils::trim(citizenCardNumber)) {
+
+    if (!StringUtils::ensureNotNullOrEmpty(this->citizenCardNumber)) {
+        throw invalid_argument(
+            "Invalid argument: 'citizenCardNumber' cannot be empty."
+        );
+    }
 }
 
 // =====================================================
@@ -22,10 +28,16 @@ UpdateClientDataController::UpdateClientDataController(
 // =====================================================
 
 UpdateClientDataController::UpdateClientDataController(
-    const wstring &userToken,
+    const wstring &citizenCardNumber,
     shared_ptr<ClientService> service
-) : AuthController(userToken),
+) : citizenCardNumber(StringUtils::trim(citizenCardNumber)),
     service(std::move(service)) {
+
+    if (!StringUtils::ensureNotNullOrEmpty(this->citizenCardNumber)) {
+        throw invalid_argument(
+            "Invalid argument: 'citizenCardNumber' cannot be empty."
+        );
+    }
 
     if (!this->service) {
         throw invalid_argument(
@@ -43,7 +55,6 @@ UpdateClientDataController::resolveService() {
 
     if (!this->service) {
         App &app = App::getInstance();
-
         this->service = app.getClientService();
     }
 
@@ -60,20 +71,13 @@ UpdateClientDataController::getClientData() {
     shared_ptr<ClientService> activeService =
         resolveService();
 
-    optional<shared_ptr<Client>> client =
-        activeService->getByCitizenCardNumber(
-            this->userToken
-        );
-
-    if (!client.has_value() || !client.value()) {
-        return nullopt;
-    }
-
-    return ClientMapper::toDTO(client.value());
+    return activeService->getPersonalData(
+        this->citizenCardNumber
+    );
 }
 
 // =====================================================
-// US30 - Update Authenticated Client Personal Data
+// US30 - Update Client Personal Data
 // =====================================================
 
 Result UpdateClientDataController::updateClientData(
@@ -83,14 +87,11 @@ Result UpdateClientDataController::updateClientData(
     shared_ptr<ClientService> activeService =
         resolveService();
 
-    // The authenticated Client ID is obtained from
-    // userToken, never from the submitted DTO.
-    //
-    // This prevents the client from selecting another
-    // Client's ID through the update request.
+    // The target Client ID is obtained from the session's
+    // citizenCardNumber, never from the submitted DTO.
 
     return activeService->updatePersonalData(
-        this->userToken,
+        this->citizenCardNumber,
         dto
     );
 }
