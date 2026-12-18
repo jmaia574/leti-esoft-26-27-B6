@@ -1,10 +1,17 @@
 #include <memory>
+#include <optional>
 #include <stdexcept>
+#include "gmock/gmock.h"
 #include "gtest/gtest.h"
+#include "application/App.h"
 #include "controllers/ui/RegisterClientController.h"
 #include "domain/dto/ClientDTO.h"
 #include "domain/services/ClientService.h"
 #include "infrastructure/memory/MemoryClientRepository.h"
+#include "../../domain/services/ClientServiceMock.h"
+
+using ::testing::_;
+using ::testing::Return;
 
 class RegisterClientControllerFixture : public ::testing::Test {
 protected:
@@ -24,46 +31,49 @@ protected:
     }
 };
 
-TEST_F(RegisterClientControllerFixture, RejectsEmptyOrUnauthorizedRole) {
-    EXPECT_THROW(RegisterClientController(L"", service), invalid_argument);
-    EXPECT_THROW(RegisterClientController(L"ADMIN", service), invalid_argument);
-    EXPECT_THROW(RegisterClientController(L"CLIENT", service), invalid_argument);
+TEST_F(RegisterClientControllerFixture, RejectsNullServiceAndDelegatesToMockedService) {
+    EXPECT_THROW(RegisterClientController(nullptr), invalid_argument);
+
+    auto mockService = make_shared<ClientServiceMock>();
+    RegisterClientController ctrl(mockService);
+    ClientDTO dto = validDto();
+    auto created = make_shared<Client>(
+        dto.name, dto.citizenCardNumber, dto.nhsNumber, dto.birthDate,
+        dto.sex, dto.taxIdentificationNumber, dto.phoneNumber, dto.email
+    );
+
+    EXPECT_CALL(*mockService, create(_)).Times(1).WillOnce(Return(created));
+    EXPECT_CALL(*mockService, addOrUpdate(created)).Times(1).WillOnce(Return(Result::OK()));
+
+    EXPECT_TRUE(ctrl.registerClient(dto).isOK());
 }
 
-TEST_F(RegisterClientControllerFixture, SaveBeforeCreateReturnsNOK) {
-    RegisterClientController ctrl(L"RECEPTIONIST", service);
-    EXPECT_TRUE(ctrl.saveCreatedClient().isNOK());
-    EXPECT_TRUE(repo->isEmpty());
-}
+TEST_F(RegisterClientControllerFixture, RegistersValidClientsWithAndWithoutOptionalSex) {
+    RegisterClientController ctrl(service);
 
-TEST_F(RegisterClientControllerFixture, RegistersValidClientWithAndWithoutSex) {
-    RegisterClientController ctrl(L"RECEPTIONIST", service);
-
-    EXPECT_NO_THROW(ctrl.createClient(validDto(L"12345678", L"1234567890", L"987654321", L"Male")));
-    EXPECT_TRUE(ctrl.saveCreatedClient().isOK());
-    EXPECT_EQ(repo->count(), 1);
-
-    EXPECT_NO_THROW(ctrl.createClient(validDto(L"87654321", L"0987654321", L"123456789", L"")));
-    EXPECT_TRUE(ctrl.saveCreatedClient().isOK());
+    EXPECT_TRUE(ctrl.registerClient(validDto(L"12345678", L"1234567890", L"987654321", L"Male")).isOK());
+    EXPECT_TRUE(ctrl.registerClient(validDto(L"87654321", L"0987654321", L"123456789", L"")).isOK());
     EXPECT_EQ(repo->count(), 2);
 }
 
-TEST_F(RegisterClientControllerFixture, RejectsDuplicatesAcrossCitizenCardNhsAndTif) {
-    RegisterClientController ctrl(L"RECEPTIONIST", service);
-    ctrl.createClient(validDto(L"12345678", L"1234567890", L"987654321"));
-    ASSERT_TRUE(ctrl.saveCreatedClient().isOK());
+TEST_F(RegisterClientControllerFixture, RejectsInvalidDataAndDuplicatesLeavingRepositoryUnchanged) {
+    RegisterClientController ctrl(service);
+    ASSERT_TRUE(ctrl.registerClient(validDto(L"12345678", L"1234567890", L"987654321")).isOK());
 
-    // Duplicate CC
-    ctrl.createClient(validDto(L"12345678", L"1111111111", L"111111111"));
-    EXPECT_TRUE(ctrl.saveCreatedClient().isNOK());
-
-    // Duplicate NHS
-    ctrl.createClient(validDto(L"22222222", L"1234567890", L"222222222"));
-    EXPECT_TRUE(ctrl.saveCreatedClient().isNOK());
-
-    // Duplicate TIF
-    ctrl.createClient(validDto(L"33333333", L"3333333333", L"987654321"));
-    EXPECT_TRUE(ctrl.saveCreatedClient().isNOK());
-
+    EXPECT_THROW(ctrl.registerClient(validDto(L"123", L"1111111111", L"111111111")), invalid_argument);
+    EXPECT_TRUE(ctrl.registerClient(validDto(L"12345678", L"1111111111", L"111111111")).isNOK());
+    EXPECT_TRUE(ctrl.registerClient(validDto(L"22222222", L"1234567890", L"222222222")).isNOK());
+    EXPECT_TRUE(ctrl.registerClient(validDto(L"33333333", L"3333333333", L"987654321")).isNOK());
     EXPECT_EQ(repo->count(), 1);
+}
+
+TEST_F(RegisterClientControllerFixture, ResolvesServiceViaAppSingletonByDefault) {
+    RegisterClientController ctrl;
+    const wstring uniqueCc = L"99887766";
+
+    EXPECT_TRUE(ctrl.registerClient(validDto(uniqueCc, L"9988776655", L"998877665", L"Prefer not to say")).isOK());
+
+    auto found = App::getInstance().getClientService()->getByCitizenCardNumber(uniqueCc);
+    ASSERT_TRUE(found.has_value());
+    EXPECT_EQ(found.value()->getSex(), L"Prefer not to say");
 }

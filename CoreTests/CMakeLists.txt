@@ -31,6 +31,7 @@ add_executable(CoreTests
 
         # US20 - Register Client
         domain/repositories/ClientRepositoryMock.h
+        domain/services/ClientServiceMock.h
         domain/model/ClientRegistrationTests.cpp
         infrastructure/memory/MemoryClientRepositoryTests.cpp
         domain/services/RegisterClientServiceTests.cpp
