@@ -38,6 +38,12 @@ add_executable(ConsoleApp
         # =====================================================
         headers/views/UpdateClientDataView.h
         sources/views/UpdateClientDataView.cpp
+
+        # =====================================================
+        # US50 - Record Test Results
+        # =====================================================
+        headers/views/RecordTestResultsView.h
+        sources/views/RecordTestResultsView.cpp
 )
 
 # Make ConsoleApp headers available

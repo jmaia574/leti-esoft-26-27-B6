@@ -8,6 +8,7 @@
 // US14 - Register Clinical Analysis Laboratory
 // US20 - Register Client
 // US30 - Update Client Personal Data
+// US50 - Record Test Results
 // LETI-ESOFT 2026/2027 - Team B6
 //
 
@@ -25,9 +26,17 @@
 #include "domain/employee/EmployeeRepository.h"
 #include "domain/employee/ListEmployeesByRole.h"
 #include "domain/shared/StringUtils.h"
+#include "application/App.h"
+#include "domain/model/Client.h"
+#include "domain/model/ClinicalAnalysisLaboratory.h"
+#include "domain/model/RegisteredTest.h"
+#include "domain/model/Sample.h"
+#include "domain/parameter/Parameter.h"
+#include "domain/testType/TestType.h"
 #include "views/RegisterClinicalAnalysisLaboratoryView.h"
 #include "views/RegisterClientView.h"
 #include "views/UpdateClientDataView.h"
+#include "views/RecordTestResultsView.h"
 
 // =====================================================
 // Shared Console Utilities
@@ -367,6 +376,119 @@ void showClientMenu() {
 }
 
 // =====================================================
+// US50 - Clinical Chemistry Technologist Menu
+// =====================================================
+
+void seedDemoTestsForUS50() {
+    auto analysisService = App::getInstance().getChemicalAnalysisService();
+
+    auto demoClient = std::make_shared<Client>(
+        L"Alice Johnson",
+        L"12345678",
+        L"1234567890",
+        L"1995-06-15",
+        L"Female",
+        L"987654321",
+        L"447911123456",
+        L"alice.johnson@uklabs.co.uk"
+    );
+    auto demoLab = std::make_shared<ClinicalAnalysisLaboratory>(
+        L"LAB01",
+        L"123 Oxford Street, London",
+        L"02079460123",
+        L"london@uklabs.co.uk",
+        L"08:00",
+        L"18:00"
+    );
+
+    auto bloodType = std::make_shared<TestType>(L"1001", L"NHS01", L"Venous blood draw");
+    auto rbc = std::make_shared<Parameter>(
+        L"RBC01", L"Red Blood Cells", L"Erythrocyte count", L"10^12/L",
+        MetricType::Numeric, 4.2, 5.4
+    );
+    auto wbc = std::make_shared<Parameter>(
+        L"WBC01", L"White Blood Cells", L"Leukocyte count", L"10^9/L",
+        MetricType::Numeric, 4.0, 11.0
+    );
+    auto plt = std::make_shared<Parameter>(
+        L"PLT01", L"Platelets", L"Thrombocyte count", L"10^9/L",
+        MetricType::Numeric, 150.0, 400.0
+    );
+
+    auto bloodTest = std::make_shared<RegisteredTest>(
+        L"TST-BLOOD-001",
+        demoClient,
+        demoLab,
+        bloodType,
+        std::list<std::shared_ptr<Parameter>>{rbc, wbc, plt},
+        L"2026-12-01",
+        L"2026-12-02"
+    );
+    bloodTest->addSample(std::make_shared<Sample>(L"SMP-BLOOD-001"));
+    bloodTest->addSample(std::make_shared<Sample>(L"SMP-BLOOD-002"));
+
+    auto covidType = std::make_shared<TestType>(L"2001", L"NHS02", L"Nasopharyngeal swab");
+    auto covidParam = std::make_shared<Parameter>(
+        L"COV19", L"COVID-19 Qualitative", L"SARS-CoV-2 detection", L"Qualitative",
+        MetricType::Qualitative
+    );
+    auto covidTest = std::make_shared<RegisteredTest>(
+        L"TST-COVID-001",
+        demoClient,
+        demoLab,
+        covidType,
+        std::list<std::shared_ptr<Parameter>>{covidParam},
+        L"2026-12-01",
+        L"2026-12-02"
+    );
+    covidTest->addSample(std::make_shared<Sample>(L"SMP-COVID-001"));
+
+    Result r1 = analysisService->registerTest(bloodTest);
+    Result r2 = analysisService->registerTest(covidTest);
+
+    std::wcout << L"\n===== DEMO TESTS FOR US50 =====\n";
+    if (r1.isOK() || r2.isOK()) {
+        std::wcout << L"Demo tests loaded successfully into the repository!\n";
+    } else {
+        std::wcout << L"Demo tests are already loaded in the repository.\n";
+    }
+    std::wcout << L"  1) Blood Test (TST-BLOOD-001) - Barcodes: SMP-BLOOD-001, SMP-BLOOD-002 (Numeric: RBC01, WBC01, PLT01)\n";
+    std::wcout << L"  2) COVID-19 Test (TST-COVID-001) - Barcode: SMP-COVID-001 (Qualitative: COV19)\n";
+    std::wcout << L"  Sample Collection Date: 2026-12-02\n";
+}
+
+void showClinicalChemistryTechnologistMenu() {
+    std::wstring option;
+
+    do {
+        std::wcout
+            << L"\n===== CLINICAL CHEMISTRY TECHNOLOGIST MENU =====\n";
+        std::wcout << L"1 - Record Test Results (US50)\n";
+        std::wcout << L"2 - Load Sample Demo Tests (for US50 demonstration)\n";
+        std::wcout << L"0 - Return\n";
+        std::wcout << L"Choose an option: ";
+
+        if (!std::getline(std::wcin, option)) {
+            break;
+        }
+
+        option = StringUtils::trim(option);
+
+        if (option == L"1") {
+            RecordTestResultsView view;
+            view.show();
+
+        } else if (option == L"2") {
+            seedDemoTestsForUS50();
+
+        } else if (option != L"0") {
+            std::wcout << L"Invalid option.\n";
+        }
+
+    } while (option != L"0");
+}
+
+// =====================================================
 // Main Application
 // =====================================================
 
@@ -414,6 +536,9 @@ int main() {
         std::wcout
             << L"3 - Client (US30)\n";
 
+        std::wcout
+            << L"4 - Clinical Chemistry Technologist (US50)\n";
+
         std::wcout << L"0 - Exit\n";
         std::wcout << L"Choose an option: ";
 
@@ -438,6 +563,10 @@ int main() {
         } else if (option == L"3") {
 
             showClientMenu();
+
+        } else if (option == L"4") {
+
+            showClinicalChemistryTechnologistMenu();
 
         } else if (option == L"0") {
 

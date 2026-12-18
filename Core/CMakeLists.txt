@@ -97,6 +97,31 @@ add_library(Core
         # =====================================================
         headers/controllers/ui/UpdateClientDataController.h
         sources/controllers/ui/UpdateClientDataController.cpp
+
+        # =====================================================
+        # US50 - Record Test Results
+        # =====================================================
+        headers/domain/model/RegisteredTestId.h
+        headers/domain/model/Sample.h
+        sources/domain/model/Sample.cpp
+        headers/domain/model/ParameterResult.h
+        sources/domain/model/ParameterResult.cpp
+        headers/domain/model/ChemicalAnalysis.h
+        sources/domain/model/ChemicalAnalysis.cpp
+        headers/domain/model/RegisteredTest.h
+        sources/domain/model/RegisteredTest.cpp
+        headers/domain/dto/TestParameterDTO.h
+        headers/domain/dto/TestForAnalysisDTO.h
+        headers/domain/dto/ParameterResultDTO.h
+        headers/domain/mappers/ChemicalAnalysisMapper.h
+        sources/domain/mappers/ChemicalAnalysisMapper.cpp
+        headers/domain/repositories/RegisteredTestRepository.h
+        headers/infrastructure/memory/MemoryRegisteredTestRepository.h
+        sources/infrastructure/memory/MemoryRegisteredTestRepository.cpp
+        headers/domain/services/ChemicalAnalysisService.h
+        sources/domain/services/ChemicalAnalysisService.cpp
+        headers/controllers/ui/RecordTestResultsController.h
+        sources/controllers/ui/RecordTestResultsController.cpp
 )
 
 # Make Core headers available to this library and its consumers

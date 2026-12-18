@@ -43,3 +43,9 @@ shared_ptr<ClinicalAnalysisLaboratoryService> App::getClinicalAnalysisLaboratory
 shared_ptr<ClientService> App::getClientService() {
     return make_shared<ClientService>(this->repoFactory->getClientRepository());
 }
+
+shared_ptr<ChemicalAnalysisService> App::getChemicalAnalysisService() {
+    return make_shared<ChemicalAnalysisService>(
+            this->repoFactory->getRegisteredTestRepository()
+    );
+}
