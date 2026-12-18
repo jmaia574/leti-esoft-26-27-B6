@@ -5,6 +5,8 @@
 #include <memory>
 #include <string>
 #include "domain/model/Client.h"
+#include "domain/model/ClinicalAnalysisLaboratory.h"
+#include "domain/testType/TestType.h"
 #include "domain/model/Entity.h"
 #include "domain/model/ParameterResult.h"
 #include "domain/model/RegisteredTestId.h"
@@ -16,8 +18,9 @@ using namespace std;
 class RegisteredTest : public Entity<RegisteredTestId> {
 private:
     shared_ptr<Client> client;
-    wstring laboratoryCode;
-    wstring testTypeCode;
+    shared_ptr<ClinicalAnalysisLaboratory> laboratory;
+    shared_ptr<TestType> testType;
+    list<shared_ptr<TestTypeParameter>> selectedParameters;
     wstring dateOfPrescription;
     wstring sampleCollectionDate;
     list<wstring> sampleBarcodes;
@@ -25,8 +28,9 @@ private:
     shared_ptr<Report> report;
 
     void validate(const shared_ptr<Client> &client,
-                  const wstring &laboratoryCode,
-                  const wstring &testTypeCode,
+                  const shared_ptr<ClinicalAnalysisLaboratory> &laboratory,
+                  const shared_ptr<TestType> &testType,
+                  const list<shared_ptr<TestTypeParameter>> &selectedParameters,
                   const wstring &dateOfPrescription,
                   const wstring &sampleCollectionDate) const;
 
@@ -35,13 +39,17 @@ private:
 public:
     RegisteredTest(const wstring &testId,
                    shared_ptr<Client> client,
-                   const wstring &laboratoryCode,
-                   const wstring &testTypeCode,
+                   shared_ptr<ClinicalAnalysisLaboratory> laboratory,
+                   shared_ptr<TestType> testType,
+                   const list<shared_ptr<TestTypeParameter>> &selectedParameters,
                    const wstring &dateOfPrescription,
                    const wstring &sampleCollectionDate);
 
     const wstring &getTestId() const;
     shared_ptr<Client> getClient() const;
+    shared_ptr<ClinicalAnalysisLaboratory> getLaboratory() const;
+    shared_ptr<TestType> getTestType() const;
+    list<shared_ptr<TestTypeParameter>> getSelectedParameters() const;
     const wstring &getLaboratoryCode() const;
     const wstring &getTestTypeCode() const;
     const wstring &getDateOfPrescription() const;

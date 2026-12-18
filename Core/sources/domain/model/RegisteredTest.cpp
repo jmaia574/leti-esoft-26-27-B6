@@ -1,5 +1,6 @@
 #include "domain/model/RegisteredTest.h"
 
+#include <algorithm>
 #include <stdexcept>
 #include <utility>
 #include "domain/shared/StringUtils.h"
@@ -19,50 +20,73 @@ bool isValidIsoDate(const wstring &value) {
             return false;
         }
     }
+    const int year = stoi(trimmed.substr(0, 4));
     const int month = stoi(trimmed.substr(5, 2));
     const int day = stoi(trimmed.substr(8, 2));
-    return month >= 1 && month <= 12 && day >= 1 && day <= 31;
+    if (year < 1 || month < 1 || month > 12 || day < 1) {
+        return false;
+    }
+    const int daysInMonth[] = {31, 28, 31, 30, 31, 30,
+                               31, 31, 30, 31, 30, 31};
+    const bool leapYear = year % 400 == 0 ||
+                          (year % 4 == 0 && year % 100 != 0);
+    const int maxDay = daysInMonth[month - 1] +
+                       (month == 2 && leapYear ? 1 : 0);
+    return day <= maxDay;
 }
 
 } // namespace
 
 RegisteredTest::RegisteredTest(const wstring &testId,
                                shared_ptr<Client> client,
-                               const wstring &laboratoryCode,
-                               const wstring &testTypeCode,
+                               shared_ptr<ClinicalAnalysisLaboratory> laboratory,
+                               shared_ptr<TestType> testType,
+                               const list<shared_ptr<TestTypeParameter>> &selectedParameters,
                                const wstring &dateOfPrescription,
                                const wstring &sampleCollectionDate)
     : Entity<RegisteredTestId>(make_shared<RegisteredTestId>(testId)) {
-    const wstring trimmedLab = StringUtils::trim(laboratoryCode);
-    const wstring trimmedType = StringUtils::trim(testTypeCode);
     const wstring trimmedPrescription = StringUtils::trim(dateOfPrescription);
     const wstring trimmedCollection = StringUtils::trim(sampleCollectionDate);
 
-    validate(client, trimmedLab, trimmedType, trimmedPrescription, trimmedCollection);
+    validate(client, laboratory, testType, selectedParameters,
+             trimmedPrescription, trimmedCollection);
 
     this->client = std::move(client);
-    this->laboratoryCode = trimmedLab;
-    this->testTypeCode = trimmedType;
+    this->laboratory = std::move(laboratory);
+    this->testType = std::move(testType);
+    this->selectedParameters = selectedParameters;
     this->dateOfPrescription = trimmedPrescription;
     this->sampleCollectionDate = trimmedCollection;
 }
 
 void RegisteredTest::validate(const shared_ptr<Client> &client,
-                              const wstring &laboratoryCode,
-                              const wstring &testTypeCode,
+                              const shared_ptr<ClinicalAnalysisLaboratory> &laboratory,
+                              const shared_ptr<TestType> &testType,
+                              const list<shared_ptr<TestTypeParameter>> &selectedParameters,
                               const wstring &dateOfPrescription,
                               const wstring &sampleCollectionDate) const {
     if (!client) {
         throw invalid_argument("RegisteredTest requires a valid Client.");
     }
-    if (laboratoryCode.empty()) {
-        throw invalid_argument("RegisteredTest requires a laboratory code.");
+    if (!laboratory) {
+        throw invalid_argument("RegisteredTest requires a valid laboratory.");
     }
-    if (testTypeCode.empty()) {
-        throw invalid_argument("RegisteredTest requires a test type code.");
+    if (!testType) {
+        throw invalid_argument("RegisteredTest requires a valid test type.");
+    }
+    if (selectedParameters.empty()) {
+        throw invalid_argument("At least one prescribed parameter is required.");
+    }
+    const auto availableParameters = testType->getTestTypeParameters();
+    for (const auto &selected : selectedParameters) {
+        if (!selected || std::find(availableParameters.begin(),
+                                   availableParameters.end(), selected)
+                         == availableParameters.end()) {
+            throw invalid_argument("Selected parameter does not belong to the test type.");
+        }
     }
     if (!isValidIsoDate(dateOfPrescription) || !isValidIsoDate(sampleCollectionDate)) {
-        throw invalid_argument("RegisteredTest dates must follow YYYY-MM-DD format.");
+        throw invalid_argument("RegisteredTest dates must be valid YYYY-MM-DD dates.");
     }
     if (sampleCollectionDate < dateOfPrescription) {
         throw invalid_argument(
@@ -95,12 +119,24 @@ shared_ptr<Client> RegisteredTest::getClient() const {
     return this->client;
 }
 
+shared_ptr<ClinicalAnalysisLaboratory> RegisteredTest::getLaboratory() const {
+    return this->laboratory;
+}
+
+shared_ptr<TestType> RegisteredTest::getTestType() const {
+    return this->testType;
+}
+
+list<shared_ptr<TestTypeParameter>> RegisteredTest::getSelectedParameters() const {
+    return this->selectedParameters;
+}
+
 const wstring &RegisteredTest::getLaboratoryCode() const {
-    return this->laboratoryCode;
+    return this->laboratory->getCode();
 }
 
 const wstring &RegisteredTest::getTestTypeCode() const {
-    return this->testTypeCode;
+    return this->testType->getInternalCode();
 }
 
 const wstring &RegisteredTest::getDateOfPrescription() const {

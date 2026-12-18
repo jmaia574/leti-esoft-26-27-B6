@@ -42,6 +42,9 @@ add_library(Core
         sources/domain/model/TestTypeParameter.cpp
         headers/domain/testType/TestType.h
         sources/domain/testType/TestType.cpp
+        headers/domain/repositories/TestTypeRepository.h
+        headers/infrastructure/memory/MemoryTestTypeRepository.h
+        sources/infrastructure/memory/MemoryTestTypeRepository.cpp
         headers/domain/testType/TestTypeContainer.h
         sources/domain/testType/TestTypeContainer.cpp
         headers/application/App.h
@@ -96,6 +99,24 @@ add_library(Core
         sources/controllers/ui/RegisterClientController.cpp
 
         # =====================================================
+        # US21 - Register Test
+        # =====================================================
+        headers/domain/model/RegisteredTestId.h
+        headers/domain/model/RegisteredTest.h
+        sources/domain/model/RegisteredTest.cpp
+        headers/domain/repositories/RegisteredTestRepository.h
+        headers/infrastructure/memory/MemoryRegisteredTestRepository.h
+        headers/domain/dto/TestTypeDTO.h
+        headers/domain/dto/TestTypeParameterDTO.h
+        headers/domain/dto/RegisteredTestDTO.h
+        headers/domain/mappers/TestTypeMapper.h
+        sources/domain/mappers/TestTypeMapper.cpp
+        headers/domain/mappers/TestTypeParameterMapper.h
+        sources/domain/mappers/TestTypeParameterMapper.cpp
+        sources/domain/mappers/RegisteredTestMapper.cpp
+        headers/domain/mappers/RegisteredTestMapper.h
+
+        # =====================================================
         # US30 - Update Client Personal Data
         # =====================================================
         headers/controllers/ui/UpdateClientDataController.h
@@ -106,12 +127,7 @@ add_library(Core
         sources/domain/model/Report.cpp
         headers/domain/model/ParameterResult.h
         sources/domain/model/ParameterResult.cpp
-        headers/domain/model/RegisteredTestId.h
-        headers/domain/model/RegisteredTest.h
-        sources/domain/model/RegisteredTest.cpp
-        headers/domain/model/TestTypeId.h
-        headers/domain/model/TestTypeParameter.h
-        sources/domain/model/TestTypeParameter.cpp
+
 )
 
 # Make Core headers available to this library and its consumers
