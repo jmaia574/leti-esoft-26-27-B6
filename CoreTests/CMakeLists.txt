@@ -36,6 +36,14 @@ add_executable(CoreTests
         infrastructure/memory/MemoryClientRepositoryTests.cpp
         domain/services/RegisterClientServiceTests.cpp
         controllers/ui/RegisterClientControllerTests.cpp
+
+        # US50 - Record Test Results
+        domain/repositories/RegisteredTestRepositoryMock.h
+        domain/services/ChemicalAnalysisServiceMock.h
+        domain/model/ChemicalAnalysisTests.cpp
+        infrastructure/memory/MemoryRegisteredTestRepositoryTests.cpp
+        domain/services/ChemicalAnalysisServiceTests.cpp
+        controllers/ui/RecordTestResultsControllerTests.cpp
 )
 
 target_link_libraries(CoreTests Core)
