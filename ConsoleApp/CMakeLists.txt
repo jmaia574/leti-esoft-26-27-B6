@@ -44,6 +44,12 @@ add_executable(ConsoleApp
         # =====================================================
         headers/views/UpdateClientDataView.h
         sources/views/UpdateClientDataView.cpp
+
+        # =====================================================
+        # US60 - Make Diagnosis and Write Report
+        # =====================================================
+        headers/views/CreateDiagnosisReportView.h
+        sources/views/CreateDiagnosisReportView.cpp
 )
 
 # Make ConsoleApp headers available

@@ -35,6 +35,8 @@ add_executable(CoreTests
         infrastructure/memory/MemoryClientRepositoryTests.cpp
         domain/services/RegisterClientServiceTests.cpp
         controllers/ui/RegisterClientControllerTests.cpp
+
+        # US30 - Update Client Personal Data
         domain/model/ClientUpdateTests.cpp
         domain/services/UpdateClientDataServiceTests.cpp
         controllers/ui/UpdateClientDataControllerTests.cpp
@@ -42,6 +44,13 @@ add_executable(CoreTests
         # US21 - Register Test
         domain/services/RegisteredTestServiceTests.cpp
         controllers/ui/RegisterTestControllerTests.cpp
+
+        # US60 - Make Diagnosis and Write Report
+        domain/repositories/RegisteredTestRepositoryMock.h
+        domain/services/NotificationServiceMock.h
+        domain/model/DiagnosisReportTests.cpp
+        domain/services/DiagnosisReportServiceTests.cpp
+        controllers/ui/CreateDiagnosisReportControllerTests.cpp
 )
 
 target_link_libraries(CoreTests Core)

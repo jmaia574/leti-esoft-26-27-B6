@@ -1,4 +1,3 @@
-
 //
 // ConsoleApp.cpp
 // UK Labs Management System
@@ -9,6 +8,7 @@
 // US20 - Register Client
 // US21 - Register Test
 // US30 - Update Client Personal Data
+// US60 - Make Diagnosis and Write Report
 // LETI-ESOFT 2026/2027 - Team B6
 //
 
@@ -22,6 +22,8 @@
 
 #include "application/App.h"
 #include "application/Bootstrap.h"
+#include "domain/dto/RegisteredTestDTO.h"
+#include "domain/model/ParameterResult.h"
 #include "domain/parameter/RegisterParameter.h"
 #include "application/testType/RegisterTestTypeController.h"
 #include "presentation/RegisterTestTypeView.h"
@@ -32,6 +34,7 @@
 #include "views/RegisterClientView.h"
 #include "views/RegisterTestView.h"
 #include "views/UpdateClientDataView.h"
+#include "views/CreateDiagnosisReportView.h"
 
 // =====================================================
 // Shared Console Utilities
@@ -60,6 +63,38 @@ bool readDouble(const std::wstring& prompt, double& value) {
     }
 
     return std::isfinite(value);
+}
+
+// =====================================================
+// US60 - Demo Seed for Analyzed Test Pending Diagnosis
+// =====================================================
+
+void seedDemoAnalyzedTestForUS60() {
+    auto &app = App::getInstance();
+    auto testService = app.getRegisteredTestService();
+
+    auto demoTest = testService->create(RegisteredTestDTO(
+        L"12345678",
+        L"LAB01",
+        L"0001",
+        {L"RBC01", L"WBC01", L"PLT01"},
+        L"2026-12-16",
+        L"2026-12-17"
+    ));
+
+    demoTest->addParameterResult(ParameterResult(
+        L"RBC01", L"Red Blood Cells", L"4.8", L"10^12/L", L"4.2 - 5.9", L"2026-12-17 14:30"
+    ));
+    demoTest->addParameterResult(ParameterResult(
+        L"WBC01", L"White Blood Cells", L"12.4", L"10^9/L", L"4.0 - 11.0", L"2026-12-17 14:32"
+    ));
+    demoTest->addParameterResult(ParameterResult(
+        L"PLT01", L"Platelets", L"240", L"10^9/L", L"150.0 - 450.0", L"2026-12-17 14:35"
+    ));
+
+    if (testService->save(demoTest).isNOK()) {
+        throw std::runtime_error("Failed to seed demo analyzed test for US60.");
+    }
 }
 
 // =====================================================
@@ -376,6 +411,36 @@ void showClientMenu() {
 }
 
 // =====================================================
+// US60 - Specialist Doctor Menu
+// =====================================================
+
+void showSpecialistDoctorMenu() {
+    std::wstring option;
+
+    do {
+        std::wcout << L"\n===== SPECIALIST DOCTOR MENU =====\n";
+        std::wcout << L"1 - Make Diagnosis and Write Report (US60)\n";
+        std::wcout << L"0 - Return\n";
+        std::wcout << L"Choose an option: ";
+
+        if (!std::getline(std::wcin, option)) {
+            break;
+        }
+
+        option = StringUtils::trim(option);
+
+        if (option == L"1") {
+            CreateDiagnosisReportView view;
+            view.show();
+
+        } else if (option != L"0") {
+            std::wcout << L"Invalid option.\n";
+        }
+
+    } while (option != L"0");
+}
+
+// =====================================================
 // Main Application
 // =====================================================
 
@@ -412,6 +477,7 @@ int main() {
         auto laboratories = app.getClinicalAnalysisLaboratoryService();
         auto testTypes = app.getTestTypeService();
         Bootstrap::load(parameterRepository, *clients, *laboratories, *testTypes);
+        seedDemoAnalyzedTestForUS60();
     } catch (const std::exception &exception) {
         std::cerr << "Application initialization failed: " << exception.what() << '\n';
         return 1;
@@ -434,6 +500,9 @@ int main() {
 
         std::wcout
             << L"3 - Client (US30)\n";
+
+        std::wcout
+            << L"4 - Specialist Doctor (US60)\n";
 
         std::wcout << L"0 - Exit\n";
         std::wcout << L"Choose an option: ";
@@ -459,6 +528,10 @@ int main() {
         } else if (option == L"3") {
 
             showClientMenu();
+
+        } else if (option == L"4") {
+
+            showSpecialistDoctorMenu();
 
         } else if (option == L"0") {
 
