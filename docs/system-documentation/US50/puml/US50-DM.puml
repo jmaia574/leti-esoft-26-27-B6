@@ -1,0 +1,55 @@
+@startuml
+title US50 - Relevant Domain Model Excerpt\nDomain Model (DM)
+
+hide methods
+hide circle
+skinparam classAttributeIconSize 0
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam classBorderColor #2563EB
+skinparam classBackgroundColor #EFF6FF
+skinparam ArrowColor #475569
+
+class ClinicalChemistryTechnologist
+
+class RegisteredTest {
+    dateOfPrescription
+    sampleCollectionDate
+}
+
+class Sample {
+    barcode
+}
+
+class ChemicalAnalysis
+
+class ParameterResult {
+    value
+    recordedAt
+}
+
+class TestTypeParameter
+
+class Parameter {
+    ID
+    name
+    description
+    metric
+    metricType
+}
+
+class ReferenceRange {
+    minimum
+    maximum
+}
+
+RegisteredTest "1" -- "0..*" Sample : has >
+RegisteredTest "0..*" -- "1..*" TestTypeParameter : specifies >
+TestTypeParameter "0..*" -- "1" Parameter : identifies >
+Parameter "1" -- "0..1" ReferenceRange : has >
+
+Sample "1" -- "0..*" ChemicalAnalysis : undergoes >
+ClinicalChemistryTechnologist "1" -- "0..*" ChemicalAnalysis : performs >
+ChemicalAnalysis "1" -- "1..*" ParameterResult : records >
+Parameter "1" -- "0..*" ParameterResult : measured by >
+@enduml

@@ -1,0 +1,162 @@
+@startuml
+title US50 - Record Test Results\nClass Diagram (CD)
+
+hide circle
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+
+class RecordTestResultsView {
+    + RecordTestResultsView()
+    # renderBody() : int
+}
+
+class RecordTestResultsController {
+    + RecordTestResultsController()
+    + getTestBySampleBarcode(sampleBarcode : wstring) : optional<TestForAnalysisDTO>
+    + recordTestResults(sampleBarcode : wstring, results : list<ParameterResultDTO>) : Result
+}
+
+class App {
+    - App()
+    + {static} getInstance() : App&
+    + getChemicalAnalysisService() : shared_ptr<ChemicalAnalysisService>
+}
+
+interface RepositoryFactory <<interface>> {
+    + {abstract} getRegisteredTestRepository() : shared_ptr<RegisteredTestRepository>
+}
+
+class ChemicalAnalysisService {
+    + ChemicalAnalysisService(repo : shared_ptr<RegisteredTestRepository>)
+    + getTestBySampleBarcode(sampleBarcode : wstring) : optional<TestForAnalysisDTO>
+    + recordTestResults(sampleBarcode : wstring, results : list<ParameterResultDTO>) : Result
+}
+
+interface RegisteredTestRepository <<interface>> {
+    + {abstract} getBySampleBarcode(sampleBarcode : wstring) : optional<shared_ptr<RegisteredTest>>
+    + {abstract} save(obj : shared_ptr<RegisteredTest>) : Result
+}
+
+class ChemicalAnalysisMapper {
+    + {static} toTestForAnalysisDTO(test : shared_ptr<RegisteredTest>) : TestForAnalysisDTO
+    + {static} toParameterResult(dto : ParameterResultDTO, parameter : shared_ptr<Parameter>) : shared_ptr<ParameterResult>
+}
+
+class TestForAnalysisDTO {
+    + testId : wstring
+    + clientName : wstring
+    + testTypeCode : wstring
+    + sampleCollectionDate : wstring
+    + parameters : list<TestParameterDTO>
+    + analysisComplete : bool
+    + reportFinalized : bool
+    + TestForAnalysisDTO(testId : wstring, clientName : wstring, testTypeCode : wstring, sampleCollectionDate : wstring, parameters : list<TestParameterDTO>, analysisComplete : bool, reportFinalized : bool)
+}
+
+class TestParameterDTO {
+    + parameterId : wstring
+    + parameterName : wstring
+    + metric : wstring
+    + isNumeric : bool
+    + minimumReferenceValue : optional<double>
+    + maximumReferenceValue : optional<double>
+    + alreadyRecorded : bool
+    + recordedValue : wstring
+    + recordedAt : wstring
+    + referenceRangeStatus : wstring
+    + TestParameterDTO(...)
+}
+
+class ParameterResultDTO {
+    + parameterId : wstring
+    + value : wstring
+    + recordedAt : wstring
+    + ParameterResultDTO(parameterId : wstring, value : wstring, recordedAt : wstring)
+}
+
+class RegisteredTest {
+    - testId : wstring
+    - dateOfPrescription : wstring
+    - sampleCollectionDate : wstring
+    - reportFinalized : bool
+    + getPrescribedParameters() : list<shared_ptr<Parameter>>
+    + getPrescribedParameter(parameterId : wstring) : optional<shared_ptr<Parameter>>
+    + recordParameterResults(paramResults : list<shared_ptr<ParameterResult>>) : Result
+    - validateBeforeRecording(paramResults : list<shared_ptr<ParameterResult>>) : Result
+}
+
+class ChemicalAnalysis {
+    + ChemicalAnalysis()
+    + addParameterResults(paramResults : list<shared_ptr<ParameterResult>>) : Result
+    + hasResultForParameter(parameterId : wstring) : bool
+    + isCompleteFor(prescribedParameters : list<shared_ptr<Parameter>>) : bool
+    - validateNoDuplicates(paramResults : list<shared_ptr<ParameterResult>>) : Result
+}
+
+class ParameterResult {
+    - value : wstring
+    - recordedAt : wstring
+    + ParameterResult(parameter : shared_ptr<Parameter>, value : wstring, recordedAt : wstring)
+    - validate(parameter : shared_ptr<Parameter>, value : wstring, recordedAt : wstring) : void
+    + getParameterId() : wstring
+    + getValue() : wstring
+    + getRecordedAt() : wstring
+    + getReferenceRangeStatusText() : wstring
+}
+
+class Parameter {
+    - ID : wstring
+    - name : wstring
+    - description : wstring
+    - metric : wstring
+    - metricType : MetricType
+    - minimumReferenceValue : optional<double>
+    - maximumReferenceValue : optional<double>
+    + getID() : wstring
+    + getName() : wstring
+    + getMetric() : wstring
+    + getMetricType() : MetricType
+    + getMinimumReferenceValue() : optional<double>
+    + getMaximumReferenceValue() : optional<double>
+}
+
+RecordTestResultsView "1" *--> "1" RecordTestResultsController
+RecordTestResultsView ..> TestForAnalysisDTO
+RecordTestResultsView ..> TestParameterDTO
+RecordTestResultsView ..> ParameterResultDTO : creates
+
+RecordTestResultsController ..> App
+RecordTestResultsController "0..*" --> "0..1" ChemicalAnalysisService
+RecordTestResultsController ..> TestForAnalysisDTO
+RecordTestResultsController ..> ParameterResultDTO
+
+App "1" --> "1" RepositoryFactory
+App ..> ChemicalAnalysisService : creates
+
+RepositoryFactory ..> RegisteredTestRepository
+
+ChemicalAnalysisService "0..*" --> "1" RegisteredTestRepository
+ChemicalAnalysisService ..> ChemicalAnalysisMapper
+ChemicalAnalysisService ..> TestForAnalysisDTO
+ChemicalAnalysisService ..> ParameterResultDTO
+ChemicalAnalysisService ..> RegisteredTest
+ChemicalAnalysisService ..> ParameterResult
+ChemicalAnalysisService ..> Parameter
+
+ChemicalAnalysisMapper ..> RegisteredTest
+ChemicalAnalysisMapper ..> Parameter
+ChemicalAnalysisMapper ..> TestParameterDTO : creates
+ChemicalAnalysisMapper ..> TestForAnalysisDTO : creates
+ChemicalAnalysisMapper ..> ParameterResultDTO
+ChemicalAnalysisMapper ..> ParameterResult : creates
+
+TestForAnalysisDTO "1" *--> "1..*" TestParameterDTO
+
+RegisteredTestRepository "1" --> "0..*" RegisteredTest : stores
+
+RegisteredTest "0..*" --> "1..*" Parameter : prescribes
+RegisteredTest "1" *--> "0..1" ChemicalAnalysis : records
+ChemicalAnalysis "1" *--> "1..*" ParameterResult : contains
+ParameterResult "0..*" --> "1" Parameter : measures
+@enduml
