@@ -2,7 +2,7 @@
 
 ## 1. Purpose and scope
 
-This document explains the identification of conceptual classes and associations in the UK Labs Management System (UKLabsMS) domain model. The Sprint 1 business model, originally based on Section 2.1 (*Business Context*) of the **LETI-ESOFT 2026/2027 Project Assignment**, is refined here with the shared catalog, employee, laboratory, client, and registered test concepts required by Sprint 2 (`US10`-`US13`) and Sprint 3 (`US14`, `US20`, `US21`, `US30`). It represents business concepts, not C++ implementation classes, user interfaces, database tables or the chronological order of operations.
+This document explains the identification of conceptual classes and associations in the UK Labs Management System (UKLabsMS) domain model. The Sprint 1 business model, originally based on Section 2.1 (*Business Context*) of the **LETI-ESOFT 2026/2027 Project Assignment**, is refined here with the shared catalog, employee, laboratory, client, registered test, sample, and chemical analysis concepts required by Sprint 2 (`US10`-`US13`), Sprint 3 (`US14`, `US20`, `US21`, `US30`), and Sprint 4 (`US31`, `US40`, `US50`, `US60`). It represents business concepts, not C++ implementation classes, user interfaces, database tables or the chronological order of operations.
 
 The model represents the UK Labs business domain. Where the number of related instances is unrestricted, the model uses an open-ended multiplicity.
 
@@ -132,3 +132,4 @@ The domain model records intended business relationships, not proof that all of 
 - [US20 - Register a Client](../US20/US20.md).
 - [US21 - Register a Prescribed Test](../US21/US21.md).
 - [US30 - Update Client Personal Data](../US30/US30.md).
+- [US50 - Record Test Results](../US50/US50.md).

@@ -2,11 +2,11 @@
 
 ## 1. Introduction
 
-This document presents the Use Case Diagram of the UK Labs Management System (UKLabsMS), originally developed during Sprint 1 of the LETI-ESOFT 2026/2027 project and updated across Sprints 2 and 3.
+This document presents the Use Case Diagram of the UK Labs Management System (UKLabsMS), originally developed during Sprint 1 of the LETI-ESOFT 2026/2027 project and updated across Sprints 2, 3, and 4.
 
 The diagram identifies the main system actors, functional requirements, and interactions derived from the UK Labs Project Assignment.
 
-The use cases represent the system's functional scope. Sprint 2 (`US10`-`US13`) and Sprint 3 (`US14`, `US20`, `US21`, `US30`) refine selected capabilities, as mapped in Section 4. `UC` identifiers in this document and `US` identifiers in the sprint folders are separate numbering schemes.
+The use cases represent the system's functional scope. Sprint 2 (`US10`-`US13`), Sprint 3 (`US14`, `US20`, `US21`, `US30`), and Sprint 4 (`US31`, `US40`, `US50`, `US60`) refine selected capabilities, as mapped in Section 4. `UC` identifiers in this document and `US` identifiers in the sprint folders are separate numbering schemes.
 
 ## 2. Use Case Diagram
 
@@ -63,6 +63,15 @@ The `UC` identifiers are the team's business-scope organization, not aliases for
 | [US21 - Register a Prescribed Test](../US21/US21.md) | UC07 - Register Prescribed Test | Depends on registered Clients (US20), Clinical Analysis Laboratories (US14), Test Types (US10), and Parameters (US11). |
 | [US30 - Update Client Personal Data](../US30/US30.md) | UC13 - Update Personal Data | Reuses the `Client` entity, `ClientDTO`, `ClientMapper`, `ClientService`, and `ClientRepository` introduced in US20 to update editable personal data while keeping official identifiers read-only. |
 
+### Sprint 4 Refinements
+
+| Sprint 4 User Story | Business Use Case | Integration |
+|:---|:---|:---|
+| US31 - View Test Results and Diagnostic Report | UC12 - View Test Results and Report | Displays client test results (framed within reference values) and diagnostic reports once finalized by US60. |
+| US40 - Record Samples Collected for a Test | UC08 - Register Sample | Associates collected `Sample` instances and Code 128 barcodes with a `RegisteredTest` via `RegisteredTestRepository`. |
+| [US50 - Record Test Results](../US50/US50.md) | UC10 - Record Chemical Analysis Results | Locates a `RegisteredTest` via any of its sample barcodes (`AC50-1`), records validated `ParameterResult` entries on `ChemicalAnalysis` via `App`, `RepositoryFactory`, `ChemicalAnalysisService`, `ChemicalAnalysisMapper`, and `RegisteredTestRepository`, evaluates reference ranges, and tracks completeness for US60. |
+| US60 - Register Diagnosis and Report | UC11 - Prepare Diagnostic Report | Consumes completed chemical analyses from US50 (only tests with all prescribed parameters recorded) to record diagnosis and finalize the report. |
+
 In particular, `UC10` is not `US10`, `UC11` is not `US11`, `UC12` is not `US12`, and `UC13` is not `US13`. The diagram notes show this refinement mapping; they do not assert additional UML include or extend relationships between the stories. [The integration overview](../README.md) records the current implementation status.
 
 ## 5. Use Case Relationships
@@ -110,7 +119,7 @@ The authentication mechanism may be simulated during the prototype development s
 ## 8. References
 
 - LETI-ESOFT 2026/2027 - Project Assignment.
-- LETI-ESOFT 2026/2027 - Project Sprint 1, Sprint 2, and Sprint 3.
+- LETI-ESOFT 2026/2027 - Project Sprint 1, Sprint 2, Sprint 3, and Sprint 4.
 - [UKLabsMS Project Glossary](glossary.md).
 - [Shared Domain Model](analysis.md).
 - [System Documentation and Integration Overview](../README.md).
