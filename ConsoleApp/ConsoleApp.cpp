@@ -297,7 +297,7 @@ void showReceptionistMenu() {
         option = StringUtils::trim(option);
 
         if (option == L"1") {
-            RegisterClientView view(L"RECEPTIONIST");
+            RegisterClientView view;
             view.show();
 
         } else if (option != L"0") {
