@@ -1,0 +1,182 @@
+@startuml
+title US31 - View Test History and Results\nSequence Diagram (SD)
+
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+skinparam ParticipantBorderColor #2563EB
+skinparam ParticipantBackgroundColor #EFF6FF
+skinparam ActorBorderColor #334155
+skinparam ArrowColor #475569
+
+actor "Client" as Client
+participant ":ViewTestHistoryView" as View
+participant "App" as AppClass
+participant "app:App" as App
+participant ":RepositoryFactory" as Factory
+participant ":RegisteredTestRepository" as Repo
+participant ":RegisteredTest" as Test
+participant ":ParameterResult" as ParamResult
+participant ":Report" as Report
+participant "RegisteredTestMapper" as Mapper
+
+activate Client
+Client -> View : asks to view test history and results
+activate View
+
+create participant ":ViewTestHistoryController" as Ctrl
+View -->> Ctrl : ViewTestHistoryController()
+
+View -> Ctrl : getCompletedTests(citizenCardNumber)
+activate Ctrl
+
+Ctrl -> AppClass : getInstance()
+activate AppClass
+AppClass --> Ctrl : app
+deactivate AppClass
+
+Ctrl -> App : getRegisteredTestService()
+activate App
+App -> Factory : getRegisteredTestRepository()
+activate Factory
+Factory --> App : testRepo
+deactivate Factory
+
+create participant ":RegisteredTestService" as Service
+App -->> Service : RegisteredTestService(testRepo)
+
+App --> Ctrl : service
+deactivate App
+
+Ctrl -> Service : getCompletedTestsByClient(citizenCardNumber)
+activate Service
+
+Service -> Repo : getByClientCitizenCardNumber(citizenCardNumber)
+activate Repo
+Repo --> Service : tests
+deactivate Repo
+
+Service -> Service : filterCompleted(tests)
+activate Service
+loop for each test in tests
+    Service -> Test : hasReport()
+    activate Test
+    Test --> Service : true
+    deactivate Test
+end
+Service --> Service : completedTests
+deactivate Service
+
+Service -> Service : sortByCollectionDateDesc(completedTests)
+activate Service
+Service -> Test : getSampleCollectionDate()
+activate Test
+Test --> Service : sampleCollectionDate
+deactivate Test
+Service --> Service : completedTests
+deactivate Service
+
+Service --> Ctrl : completedTests
+deactivate Service
+
+Ctrl -> Mapper : toSummaryDTO(completedTests)
+activate Mapper
+loop for each test in completedTests
+    Mapper -> Test : getTestId()
+    activate Test
+    Test --> Mapper : testId
+    deactivate Test
+
+    Mapper -> Test : getTestTypeCode()
+    activate Test
+    Test --> Mapper : testTypeCode
+    deactivate Test
+
+    Mapper -> Test : getSampleCollectionDate()
+    activate Test
+    Test --> Mapper : sampleCollectionDate
+    deactivate Test
+
+    create participant ":TestSummaryDTO" as SummaryDTO
+    Mapper -->> SummaryDTO : TestSummaryDTO(testId, testTypeCode, sampleCollectionDate)
+end
+Mapper --> Ctrl : testSummaryDTOs
+deactivate Mapper
+
+Ctrl --> View : testSummaryDTOs
+deactivate Ctrl
+
+View --> Client : displays list of completed tests (descending by sample collection date)
+deactivate View
+
+Client -> View : selects a completed test
+activate View
+
+View -> Ctrl : getTestResults(citizenCardNumber, testId)
+activate Ctrl
+
+Ctrl -> Service : getCompletedTestById(citizenCardNumber, testId)
+activate Service
+Service -> Repo : getById(testId)
+activate Repo
+Repo --> Service : test
+deactivate Repo
+Service -> Test : belongsToClient(citizenCardNumber)
+activate Test
+Test --> Service : true
+deactivate Test
+Service -> Test : hasReport()
+activate Test
+Test --> Service : true
+deactivate Test
+Service --> Ctrl : test
+deactivate Service
+
+Ctrl -> Mapper : toResultDTO(test)
+activate Mapper
+
+Mapper -> Test : getSampleCollectionDate()
+activate Test
+Test --> Mapper : sampleCollectionDate
+deactivate Test
+
+Mapper -> Test : getParameterResults()
+activate Test
+Test --> Mapper : parameterResults
+deactivate Test
+
+loop for each paramResult in parameterResults
+    Mapper -> ParamResult : toFormattedString()
+    activate ParamResult
+    ParamResult --> Mapper : formattedResult
+    deactivate ParamResult
+end
+
+Mapper -> Test : getReport()
+activate Test
+Test --> Mapper : report
+deactivate Test
+
+Mapper -> Report : getDiagnosisDescription()
+activate Report
+Report --> Mapper : diagnosis
+deactivate Report
+
+Mapper -> Report : getText()
+activate Report
+Report --> Mapper : reportText
+deactivate Report
+
+create participant ":TestResultDTO" as ResultDTO
+Mapper -->> ResultDTO : TestResultDTO(sampleCollectionDate, formattedResults,\ndiagnosis, reportText)
+
+Mapper --> Ctrl : testResultDTO
+deactivate Mapper
+
+Ctrl --> View : testResultDTO
+deactivate Ctrl
+
+View --> Client : displays sample collection date, parameter results with reference values,\nand diagnosis report
+deactivate View
+deactivate Client
+@enduml

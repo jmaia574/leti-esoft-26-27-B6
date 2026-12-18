@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" style="width:666px;height:420px;background:#FFFFFF;" width="666px" height="420px" viewBox="0 0 666 420">
+<g class="title"><text x="205.50" y="28" fill="#000" font-size="14" font-weight="700">US31 - View Test History and Results</text><text x="219.00" y="45" fill="#000" font-size="14" font-weight="700">System Sequence Diagram (SSD)</text></g>
+<g><title>Client</title><line x1="65.00" y1="140.00" x2="65.00" y2="330.00" style="stroke:#181818;stroke-width:0.5;stroke-dasharray:5,5;"/></g>
+<g><title>UKLabsMS</title><line x1="592.28" y1="140.00" x2="592.28" y2="330.00" style="stroke:#181818;stroke-width:0.5;stroke-dasharray:5,5;"/></g>
+<rect x="60.00" y="174.00" width="10" height="132.00" fill="#FFF" style="stroke:#181818;stroke-width:1;"/>
+<rect x="587.28" y="174.00" width="10" height="38.00" fill="#FFF" style="stroke:#181818;stroke-width:1;"/>
+<rect x="587.28" y="252.00" width="10" height="54.00" fill="#FFF" style="stroke:#181818;stroke-width:1;"/>
+<text x="47.00" y="136.00" fill="#000" font-size="14">Client</text>
+<ellipse cx="65.00" cy="72.00" rx="8" ry="8" fill="#E2E2F0" style="stroke:#334155;stroke-width:0.5;"/>
+<path d="M65.00,80.00 L65.00,107.00 M52.00,88.00 L78.00,88.00 M65.00,107.00 L52.00,122.00 M65.00,107.00 L78.00,122.00" style="stroke:#334155;stroke-width:0.5;" fill="none"/>
+<rect class="participant-box" x="544.64" y="108.50" width="95.28" height="30.50" fill="#EFF6FF" style="stroke:#2563EB;stroke-width:0.5;" rx="2.5" ry="2.5"/><text x="557.78" y="128.00" fill="#000" font-size="14">UKLabsMS</text>
+<text x="47.00" y="343.00" fill="#000" font-size="14">Client</text>
+<ellipse cx="65.00" cy="354.00" rx="8" ry="8" fill="#E2E2F0" style="stroke:#334155;stroke-width:0.5;"/>
+<path d="M65.00,362.00 L65.00,389.00 M52.00,370.00 L78.00,370.00 M65.00,389.00 L52.00,404.00 M65.00,389.00 L78.00,404.00" style="stroke:#334155;stroke-width:0.5;" fill="none"/>
+<rect class="participant-box" x="544.64" y="330.00" width="95.28" height="30.50" fill="#EFF6FF" style="stroke:#2563EB;stroke-width:0.5;" rx="2.5" ry="2.5"/><text x="557.78" y="349.50" fill="#000" font-size="14">UKLabsMS</text>
+<line x1="70.00" y1="174.00" x2="582.28" y2="174.00" style="stroke:#475569;stroke-width:1;"/>
+<polygon points="587.28,174.00 577.28,178.00 582.28,174.00 577.28,170.00" fill="#475569" style="stroke:#475569;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+<text x="224.64" y="169.00" fill="#000" font-size="13">asks to view test history and results</text>
+<line x1="587.28" y1="212.00" x2="71.00" y2="212.00" style="stroke:#475569;stroke-width:1;stroke-dasharray:2,2;"/>
+<line x1="70.00" y1="212.00" x2="80.00" y2="208.00" style="stroke:#475569;stroke-width:1;"/><line x1="70.00" y1="212.00" x2="80.00" y2="216.00" style="stroke:#475569;stroke-width:1;"/>
+<text x="123.64" y="207.00" fill="#000" font-size="13">displays list of completed tests (descending by sample collection date)</text>
+<line x1="70.00" y1="252.00" x2="582.28" y2="252.00" style="stroke:#475569;stroke-width:1;"/>
+<polygon points="587.28,252.00 577.28,256.00 582.28,252.00 577.28,248.00" fill="#475569" style="stroke:#475569;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+<text x="257.14" y="247.00" fill="#000" font-size="13">selects a completed test</text>
+<line x1="587.28" y1="306.00" x2="71.00" y2="306.00" style="stroke:#475569;stroke-width:1;stroke-dasharray:2,2;"/>
+<line x1="70.00" y1="306.00" x2="80.00" y2="302.00" style="stroke:#475569;stroke-width:1;"/><line x1="70.00" y1="306.00" x2="80.00" y2="310.00" style="stroke:#475569;stroke-width:1;"/>
+<text x="270.14" y="301.00" fill="#000" font-size="13">and diagnosis report</text>
+<text x="119.14" y="286.00" fill="#000" font-size="13">displays sample collection date, parameter results with reference values,</text>
+</svg>

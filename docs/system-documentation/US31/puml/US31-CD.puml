@@ -1,0 +1,122 @@
+@startuml
+title US31 - View Test History and Results\nClass Diagram (CD)
+
+hide circle
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+
+class ViewTestHistoryView {
+    - citizenCardNumber : wstring
+    + ViewTestHistoryView(citizenCardNumber : wstring)
+    # renderBody() : int
+}
+
+class ViewTestHistoryController {
+    + ViewTestHistoryController()
+    + getCompletedTests(citizenCardNumber : wstring) : list<TestSummaryDTO>
+    + getTestResults(citizenCardNumber : wstring, testId : wstring) : TestResultDTO
+}
+
+class App {
+    - App()
+    + {static} getInstance() : App&
+    + getRegisteredTestService() : shared_ptr<RegisteredTestService>
+}
+
+interface RepositoryFactory <<interface>> {
+    + {abstract} getRegisteredTestRepository() : shared_ptr<RegisteredTestRepository>
+}
+
+class RegisteredTestService {
+    + RegisteredTestService(testRepo : shared_ptr<RegisteredTestRepository>)
+    + getCompletedTestsByClient(citizenCardNumber : wstring) : list<shared_ptr<RegisteredTest>>
+    + getCompletedTestById(citizenCardNumber : wstring, testId : wstring) : shared_ptr<RegisteredTest>
+    - filterCompleted(tests : list<shared_ptr<RegisteredTest>>) : list<shared_ptr<RegisteredTest>>
+    - sortByCollectionDateDesc(tests : list<shared_ptr<RegisteredTest>>) : list<shared_ptr<RegisteredTest>>
+}
+
+interface RegisteredTestRepository <<interface>> {
+    + {abstract} getByClientCitizenCardNumber(citizenCardNumber : wstring) : list<shared_ptr<RegisteredTest>>
+    + {abstract} getById(testId : wstring) : optional<shared_ptr<RegisteredTest>>
+}
+
+class RegisteredTest {
+    - dateOfPrescription : wstring
+    - sampleCollectionDate : wstring
+    + hasReport() : bool
+    + belongsToClient(citizenCardNumber : wstring) : bool
+    + getTestId() : wstring
+    + getTestTypeCode() : wstring
+    + getSampleCollectionDate() : wstring
+    + getParameterResults() : list<ParameterResult>
+    + getReport() : shared_ptr<Report>
+}
+
+class ParameterResult {
+    - parameterCode : wstring
+    - parameterName : wstring
+    - value : wstring
+    - metric : wstring
+    - referenceRange : wstring
+    - recordedAt : wstring
+    + toFormattedString() : wstring
+}
+
+class Report {
+    - text : wstring
+    - createdAt : wstring
+    + getDiagnosisDescription() : wstring
+    + getText() : wstring
+}
+
+class RegisteredTestMapper {
+    + {static} toSummaryDTO(tests : list<shared_ptr<RegisteredTest>>) : list<TestSummaryDTO>
+    + {static} toResultDTO(test : shared_ptr<RegisteredTest>) : TestResultDTO
+}
+
+class TestSummaryDTO {
+    + testId : wstring
+    + testTypeCode : wstring
+    + sampleCollectionDate : wstring
+    + TestSummaryDTO(testId : wstring, testTypeCode : wstring, sampleCollectionDate : wstring)
+}
+
+class TestResultDTO {
+    + sampleCollectionDate : wstring
+    + parameterResults : list<wstring>
+    + diagnosis : wstring
+    + reportText : wstring
+    + TestResultDTO(sampleCollectionDate : wstring, parameterResults : list<wstring>, diagnosis : wstring, reportText : wstring)
+}
+
+ViewTestHistoryView "1" *--> "1" ViewTestHistoryController
+ViewTestHistoryView ..> TestSummaryDTO
+ViewTestHistoryView ..> TestResultDTO
+
+ViewTestHistoryController ..> App
+ViewTestHistoryController "0..*" --> "0..1" RegisteredTestService
+ViewTestHistoryController ..> RegisteredTestMapper
+ViewTestHistoryController ..> RegisteredTest
+ViewTestHistoryController ..> TestSummaryDTO
+ViewTestHistoryController ..> TestResultDTO
+
+App "1" --> "1" RepositoryFactory
+App ..> RegisteredTestService : creates
+
+RepositoryFactory ..> RegisteredTestRepository
+
+RegisteredTestService "0..*" --> "1" RegisteredTestRepository
+RegisteredTestService ..> RegisteredTest
+
+RegisteredTestRepository "1" --> "0..*" RegisteredTest : stores
+
+RegisteredTest "1" *--> "0..*" ParameterResult
+RegisteredTest "1" *--> "0..1" Report
+
+RegisteredTestMapper ..> RegisteredTest
+RegisteredTestMapper ..> ParameterResult
+RegisteredTestMapper ..> Report
+RegisteredTestMapper ..> TestSummaryDTO : creates
+RegisteredTestMapper ..> TestResultDTO : creates
+@enduml

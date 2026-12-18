@@ -1,0 +1,26 @@
+@startuml
+title US31 - View Test History and Results\nSystem Sequence Diagram (SSD)
+
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+skinparam ParticipantBorderColor #2563EB
+skinparam ParticipantBackgroundColor #EFF6FF
+skinparam ActorBorderColor #334155
+skinparam ArrowColor #475569
+
+autoactivate on
+
+actor "Client" as Client
+participant "UKLabsMS" as System
+
+activate Client
+
+Client -> System : asks to view test history and results
+System --> Client : displays list of completed tests (descending by sample collection date)
+
+Client -> System : selects a completed test
+System --> Client : displays sample collection date, parameter results with reference values,\nand diagnosis report
+deactivate Client
+@enduml
