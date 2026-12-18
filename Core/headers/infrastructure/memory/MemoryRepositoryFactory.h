@@ -5,6 +5,7 @@
 #include "domain/repositories/RepositoryFactory.h"
 #include "infrastructure/memory/MemoryClientRepository.h"
 #include "infrastructure/memory/MemoryClinicalAnalysisLaboratoryRepository.h"
+#include "infrastructure/memory/MemoryRegisteredTestRepository.h"
 
 using namespace std;
 
@@ -13,6 +14,8 @@ private:
     shared_ptr<ClientRepository> clients = make_shared<MemoryClientRepository>();
     shared_ptr<ClinicalAnalysisLaboratoryRepository> laboratories =
             make_shared<MemoryClinicalAnalysisLaboratoryRepository>();
+    shared_ptr<RegisteredTestRepository> registeredTests =
+            make_shared<MemoryRegisteredTestRepository>();
 
 public:
     MemoryRepositoryFactory() = default;
@@ -21,6 +24,8 @@ public:
     shared_ptr<ClientRepository> getClientRepository() override;
 
     shared_ptr<ClinicalAnalysisLaboratoryRepository> getClinicalAnalysisLaboratoryRepository() override;
+
+    shared_ptr<RegisteredTestRepository> getRegisteredTestRepository() override;
 };
 
 #endif // LETI_ESOFT_26_27_B6_MEMORYREPOSITORYFACTORY_H

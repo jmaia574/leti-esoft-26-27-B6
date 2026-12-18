@@ -8,3 +8,8 @@ shared_ptr<ClinicalAnalysisLaboratoryRepository>
 MemoryRepositoryFactory::getClinicalAnalysisLaboratoryRepository() {
     return this->laboratories;
 }
+
+shared_ptr<RegisteredTestRepository>
+MemoryRepositoryFactory::getRegisteredTestRepository() {
+    return this->registeredTests;
+}
