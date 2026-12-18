@@ -10,6 +10,7 @@
 #include "../repositories/RegisteredTestRepositoryMock.h"
 #include "domain/services/RegisteredTestService.h"
 #include "infrastructure/memory/MemoryRepositoryFactory.h"
+#include "infrastructure/barcode/SimulatedBarcodeGenerator.h"
 
 using namespace std;
 using ::testing::Return;
@@ -31,11 +32,12 @@ protected:
     void SetUp() override {
         mockTestRepo = make_shared<StrictMock<RegisteredTestRepositoryMock>>();
         service = make_shared<RegisteredTestService>(
-            factory.getClientRepository(),
-            factory.getClinicalAnalysisLaboratoryRepository(),
-            factory.getTestTypeRepository(),
-            mockTestRepo
-        );
+    factory.getClientRepository(),
+    factory.getClinicalAnalysisLaboratoryRepository(),
+    factory.getTestTypeRepository(),
+    mockTestRepo,
+    make_shared<SimulatedBarcodeGenerator>()
+);
 
         clientA = make_shared<Client>(
             L"John Doe", L"12345678", L"1234567890", L"1992-04-10",
