@@ -11,6 +11,7 @@
 #include "domain/model/ParameterResult.h"
 #include "domain/model/RegisteredTestId.h"
 #include "domain/model/Report.h"
+#include "domain/model/Sample.h"
 #include "domain/shared/Result.h"
 
 using namespace std;
@@ -23,7 +24,7 @@ private:
     list<shared_ptr<TestTypeParameter>> selectedParameters;
     wstring dateOfPrescription;
     wstring sampleCollectionDate;
-    list<wstring> sampleBarcodes;
+    list<Sample> samples;
     list<ParameterResult> parameterResults;
     shared_ptr<Report> report;
 
@@ -56,19 +57,23 @@ public:
     const wstring &getTestTypeCode() const;
     const wstring &getDateOfPrescription() const;
     const wstring &getSampleCollectionDate() const;
-    const list<wstring> &getSampleBarcodes() const;
+    const list<Sample> &getSamples() const;
+    list<wstring> getSampleBarcodes() const;
     const list<ParameterResult> &getParameterResults() const;
     shared_ptr<Report> getReport() const;
 
     bool hasTestId(const wstring &testId) const;
     bool belongsToClient(const wstring &citizenCardNumber) const;
+    bool belongsToLaboratory(const wstring &laboratoryCode) const;
     bool hasSamples() const;
     bool hasChemicalAnalysisResults() const;
     bool hasReport() const;
     bool isPendingDiagnosis() const;
 
     // Lifecycle operations shared across Sprint 4 (US40, US50, US60)
-    Result addSampleBarcode(const wstring &barcode);
+    Result recordSamples(const list<wstring> &barcodes, const wstring &employeeId);
+    // Internal recovery operation: only after a failed sample registration save.
+    void rollbackRecordedSamples() noexcept;
     Result addParameterResult(const ParameterResult &result);
     Result assignReport(shared_ptr<Report> report);
     void clearReport();

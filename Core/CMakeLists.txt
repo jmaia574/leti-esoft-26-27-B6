@@ -134,6 +134,12 @@ add_library(Core
         sources/domain/model/Report.cpp
         headers/domain/model/ParameterResult.h
         sources/domain/model/ParameterResult.cpp
+
+        # =====================================================
+        # US40 - Record Samples
+        # =====================================================
+        headers/domain/model/Sample.h
+        sources/domain/model/Sample.cpp
 )
 
 # Make Core headers available to this library and its consumers

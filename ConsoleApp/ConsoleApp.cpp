@@ -7,6 +7,7 @@
 // US13 - List Employees by Role
 // US14 - Register Clinical Analysis Laboratory
 // US20 - Register Client
+// US21 - Register Test
 // US30 - Update Client Personal Data
 // LETI-ESOFT 2026/2027 - Team B6
 //
@@ -19,6 +20,8 @@
 #include <cmath>
 #include <vector>
 
+#include "application/App.h"
+#include "application/Bootstrap.h"
 #include "domain/parameter/RegisterParameter.h"
 #include "application/testType/RegisterTestTypeController.h"
 #include "presentation/RegisterTestTypeView.h"
@@ -27,6 +30,7 @@
 #include "domain/shared/StringUtils.h"
 #include "views/RegisterClinicalAnalysisLaboratoryView.h"
 #include "views/RegisterClientView.h"
+#include "views/RegisterTestView.h"
 #include "views/UpdateClientDataView.h"
 
 // =====================================================
@@ -277,7 +281,7 @@ void showAdministratorMenu(
 }
 
 // =====================================================
-// US20 - Laboratory Receptionist Menu
+// US20 and US21 - Laboratory Receptionist Menu
 // =====================================================
 
 void showReceptionistMenu() {
@@ -287,6 +291,7 @@ void showReceptionistMenu() {
         std::wcout
             << L"\n===== LABORATORY RECEPTIONIST MENU =====\n";
         std::wcout << L"1 - Register a Client (US20)\n";
+        std::wcout << L"2 - Register a Test (US21)\n";
         std::wcout << L"0 - Return\n";
         std::wcout << L"Choose an option: ";
 
@@ -298,6 +303,10 @@ void showReceptionistMenu() {
 
         if (option == L"1") {
             RegisterClientView view(L"RECEPTIONIST");
+            view.show();
+
+        } else if (option == L"2") {
+            RegisterTestView view(L"RECEPTIONIST");
             view.show();
 
         } else if (option != L"0") {
@@ -396,6 +405,18 @@ int main() {
         employeeRepository
     );
 
+    // Load demonstration data once using the same repositories as the controllers.
+    try {
+        auto &app = App::getInstance();
+        auto clients = app.getClientService();
+        auto laboratories = app.getClinicalAnalysisLaboratoryService();
+        auto testTypes = app.getTestTypeService();
+        Bootstrap::load(parameterRepository, *clients, *laboratories, *testTypes);
+    } catch (const std::exception &exception) {
+        std::cerr << "Application initialization failed: " << exception.what() << '\n';
+        return 1;
+    }
+
     std::wstring option;
 
     do {
@@ -409,7 +430,7 @@ int main() {
             << L"1 - Administrator (US10, US11, US13, US14)\n";
 
         std::wcout
-            << L"2 - Laboratory Receptionist (US20)\n";
+            << L"2 - Laboratory Receptionist (US20, US21)\n";
 
         std::wcout
             << L"3 - Client (US30)\n";

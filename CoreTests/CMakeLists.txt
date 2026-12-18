@@ -38,6 +38,10 @@ add_executable(CoreTests
         domain/model/ClientUpdateTests.cpp
         domain/services/UpdateClientDataServiceTests.cpp
         controllers/ui/UpdateClientDataControllerTests.cpp
+
+        # US21 - Register Test
+        domain/services/RegisteredTestServiceTests.cpp
+        controllers/ui/RegisterTestControllerTests.cpp
 )
 
 target_link_libraries(CoreTests Core)

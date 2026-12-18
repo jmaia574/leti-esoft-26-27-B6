@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <stdexcept>
+#include <set>
 #include <utility>
 #include "domain/shared/StringUtils.h"
 
@@ -144,8 +145,16 @@ const wstring &RegisteredTest::getSampleCollectionDate() const {
     return this->sampleCollectionDate;
 }
 
-const list<wstring> &RegisteredTest::getSampleBarcodes() const {
-    return this->sampleBarcodes;
+const list<Sample> &RegisteredTest::getSamples() const {
+    return this->samples;
+}
+
+list<wstring> RegisteredTest::getSampleBarcodes() const {
+    list<wstring> barcodes;
+    for (const auto &sample : this->samples) {
+        barcodes.push_back(sample.getBarcode());
+    }
+    return barcodes;
 }
 
 const list<ParameterResult> &RegisteredTest::getParameterResults() const {
@@ -165,8 +174,12 @@ bool RegisteredTest::belongsToClient(const wstring &citizenCardNumber) const {
     return this->client && this->client->hasCitizenCardNumber(citizenCardNumber);
 }
 
+bool RegisteredTest::belongsToLaboratory(const wstring &laboratoryCode) const {
+    return this->laboratory->hasCode(laboratoryCode);
+}
+
 bool RegisteredTest::hasSamples() const {
-    return !this->sampleBarcodes.empty();
+    return !this->samples.empty();
 }
 
 bool RegisteredTest::hasChemicalAnalysisResults() const {
@@ -181,13 +194,38 @@ bool RegisteredTest::isPendingDiagnosis() const {
     return hasChemicalAnalysisResults() && !hasReport();
 }
 
-Result RegisteredTest::addSampleBarcode(const wstring &barcode) {
-    const wstring trimmed = StringUtils::trim(barcode);
-    if (trimmed.empty()) {
-        return Result::NOK(L"Sample barcode cannot be empty.");
+Result RegisteredTest::recordSamples(const list<wstring> &barcodes,
+                                     const wstring &employeeId) {
+    if (hasSamples()) {
+        return Result::NOK(L"Samples have already been recorded for this test.");
     }
-    this->sampleBarcodes.push_back(trimmed);
-    return Result::OK();
+    if (barcodes.empty()) {
+        return Result::NOK(L"At least one sample is required.");
+    }
+
+    list<Sample> newSamples;
+    set<wstring> uniqueBarcodes;
+
+    try {
+        for (const auto &barcode : barcodes) {
+            if (!uniqueBarcodes.insert(barcode).second) {
+                return Result::NOK(L"Duplicate sample barcode.");
+            }
+            newSamples.emplace_back(barcode, employeeId);
+        }
+    } catch (const invalid_argument &) {
+        return Result::NOK(L"Invalid sample barcode or employee ID.");
+    }
+
+    // Commit the entire collection only after all samples are valid.
+    Result success = Result::OK();
+    this->samples.swap(newSamples);
+    return success;
+}
+
+void RegisteredTest::rollbackRecordedSamples() noexcept {
+    // The test had no samples before recordSamples() succeeded.
+    this->samples.clear();
 }
 
 Result RegisteredTest::addParameterResult(const ParameterResult &result) {

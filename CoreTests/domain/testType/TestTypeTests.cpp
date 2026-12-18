@@ -1,7 +1,8 @@
 #include <gtest/gtest.h>
 
 #include "domain/testType/TestType.h"
-#include "domain/testType/TestTypeContainer.h"
+#include "infrastructure/memory/MemoryTestTypeRepository.h"
+#include <algorithm>
 #include "application/App.h"
 #include "application/testType/RegisterTestTypeController.h"
 #include "presentation/RegisterTestTypeView.h"
@@ -59,90 +60,95 @@ TEST(TestTypeTests, ConstructorRejectsInvalidNhsCode) {
     );
 }
 
-TEST(TestTypeContainerTests, CreatesAndSavesTestType) {
-    TestTypeContainer container;
-    const TestType testType(L"0123", L"A1b2C", L"Sample collection");
+TEST(MemoryTestTypeRepositoryTests, CreatesAndSavesTestType) {
+    MemoryTestTypeRepository repo;
+    const auto testType = std::make_shared<TestType>(L"0123", L"A1b2C", L"Sample collection");
 
-    EXPECT_TRUE(container.save(testType));
-    ASSERT_NE(container.findByInternalCode(L"0123"), nullptr);
-    EXPECT_EQ(container.count(), 1);
+    EXPECT_TRUE(repo.save(testType).isOK());
+    ASSERT_EQ(repo.getById(L"0123").value(), testType);
+    EXPECT_EQ(repo.count(), 1);
 }
 
-TEST(TestTypeContainerTests, RejectsDuplicateInternalCode) {
-    TestTypeContainer container;
-    const TestType first(L"0123", L"A1b2C", L"First collection method");
-    const TestType duplicate(L"0123", L"Z9y8X", L"Second collection method");
+TEST(MemoryTestTypeRepositoryTests, RejectsDuplicateInternalCode) {
+    MemoryTestTypeRepository repo;
+    const auto first = std::make_shared<TestType>(L"0123", L"A1b2C", L"First collection method");
+    const auto duplicate = std::make_shared<TestType>(L"0123", L"Z9y8X", L"Second collection method");
 
-    EXPECT_TRUE(container.save(first));
-    EXPECT_FALSE(container.save(duplicate));
-    EXPECT_EQ(container.count(), 1);
+    EXPECT_TRUE(repo.save(first).isOK());
+    EXPECT_FALSE(repo.save(duplicate).isOK());
+    EXPECT_EQ(repo.count(), 1);
 }
 
-TEST(TestTypeContainerTests, RejectsDuplicateNhsCode) {
-    TestTypeContainer container;
-    const TestType first(L"0123", L"A1b2C", L"First collection method");
-    const TestType duplicate(L"4567", L"A1b2C", L"Second collection method");
+TEST(MemoryTestTypeRepositoryTests, RejectsDuplicateNhsCode) {
+    MemoryTestTypeRepository repo;
+    const auto first = std::make_shared<TestType>(L"0123", L"A1b2C", L"First collection method");
+    const auto duplicate = std::make_shared<TestType>(L"4567", L"A1b2C", L"Second collection method");
 
-    EXPECT_TRUE(container.save(first));
-    EXPECT_FALSE(container.save(duplicate));
-    EXPECT_EQ(container.count(), 1);
+    EXPECT_TRUE(repo.save(first).isOK());
+    EXPECT_FALSE(repo.save(duplicate).isOK());
+    EXPECT_EQ(repo.count(), 1);
 }
 
-TEST(TestTypeContainerTests, RejectsDuplicateNhsCodeIgnoringCase) {
-    TestTypeContainer container;
-    const TestType first(L"0123", L"AB123", L"First collection method");
-    const TestType duplicate(L"4567", L"ab123", L"Second collection method");
+TEST(MemoryTestTypeRepositoryTests, RejectsDuplicateNhsCodeIgnoringCase) {
+    MemoryTestTypeRepository repo;
+    const auto first = std::make_shared<TestType>(L"0123", L"AB123", L"First collection method");
+    const auto duplicate = std::make_shared<TestType>(L"4567", L"ab123", L"Second collection method");
 
-    ASSERT_TRUE(container.save(first));
-    EXPECT_TRUE(container.existsByNhsCode(L"aB123"));
-    EXPECT_FALSE(container.save(duplicate));
-    EXPECT_EQ(container.count(), 1);
+    ASSERT_TRUE(repo.save(first).isOK());
+    EXPECT_FALSE(repo.save(duplicate).isOK());
+    EXPECT_EQ(repo.count(), 1);
 }
 
-TEST(TestTypeContainerTests, CreatesTestTypeWithValidatedAttributes) {
-    TestTypeContainer container;
+TEST(MemoryTestTypeRepositoryTests, SavesTestTypeWithValidatedAttributes) {
+    MemoryTestTypeRepository repo;
 
-    const TestType testType = container.create(
+    const auto testType = std::make_shared<TestType>(
         L"0123",
         L"A1b2C",
         L"Sample collection"
     );
 
-    EXPECT_EQ(testType.getInternalCode(), L"0123");
+    ASSERT_TRUE(repo.save(testType).isOK());
+    const auto stored = repo.getById(L"0123");
+    ASSERT_TRUE(stored.has_value());
+    EXPECT_EQ((*stored)->getInternalCode(), L"0123");
 }
 
 TEST(AppTests, ReturnsTheSameApplicationInstance) {
     EXPECT_EQ(&App::getInstance(), &App::getInstance());
 }
 
-TEST(RegisterTestTypeControllerTests, UsesApplicationContainerByDefault) {
+TEST(RegisterTestTypeControllerTests, UsesApplicationRepositoryByDefault) {
     RegisterTestTypeController controller;
-    TestTypeContainer& container = App::getInstance().getTestTypeContainer();
 
     ASSERT_TRUE(controller.registerTestType(
         L"9876",
         L"Z9Y8X",
-        L"Application container test"
+        L"Application repository test"
     ));
 
-    EXPECT_NE(container.findByInternalCode(L"9876"), nullptr);
+    const auto testTypes = App::getInstance().getTestTypeService()->getAll();
+    const auto found = std::find_if(testTypes.begin(), testTypes.end(),
+        [](const auto &testType) { return testType->getInternalCode() == L"9876"; });
+    ASSERT_NE(found, testTypes.end());
+    EXPECT_EQ((*found)->getNhsCode(), L"Z9Y8X");
 }
 
 TEST(RegisterTestTypeControllerTests, RegistersValidTestType) {
-    TestTypeContainer container;
-    RegisterTestTypeController controller(container);
+    auto repo = std::make_shared<MemoryTestTypeRepository>();
+    RegisterTestTypeController controller(std::make_shared<TestTypeService>(repo));
 
     EXPECT_TRUE(controller.registerTestType(
         L"0123",
         L"A1b2C",
         L"Sample collection"
     ));
-    EXPECT_EQ(container.count(), 1);
+    EXPECT_EQ(repo->count(), 1);
 }
 
 TEST(RegisterTestTypeControllerTests, RetainsSubmittedAttributes) {
-    TestTypeContainer container;
-    RegisterTestTypeController controller(container);
+    auto repo = std::make_shared<MemoryTestTypeRepository>();
+    RegisterTestTypeController controller(std::make_shared<TestTypeService>(repo));
 
     ASSERT_TRUE(controller.registerTestType(
         L"0123",
@@ -150,8 +156,9 @@ TEST(RegisterTestTypeControllerTests, RetainsSubmittedAttributes) {
         L"Sample collection"
     ));
 
-    const TestType* registered = container.findByInternalCode(L"0123");
-    ASSERT_NE(registered, nullptr);
+    const auto found = repo->getById(L"0123");
+    ASSERT_TRUE(found.has_value());
+    const auto registered = *found;
     EXPECT_EQ(registered->getNhsCode(), L"A1b2C");
     EXPECT_EQ(
         registered->getCollectionMethodDescription(),
@@ -160,8 +167,8 @@ TEST(RegisterTestTypeControllerTests, RetainsSubmittedAttributes) {
 }
 
 TEST(RegisterTestTypeControllerTests, RejectsDuplicateNhsCodeIgnoringCase) {
-    TestTypeContainer container;
-    RegisterTestTypeController controller(container);
+    auto repo = std::make_shared<MemoryTestTypeRepository>();
+    RegisterTestTypeController controller(std::make_shared<TestTypeService>(repo));
 
     EXPECT_TRUE(controller.registerTestType(
         L"0123",
@@ -173,12 +180,12 @@ TEST(RegisterTestTypeControllerTests, RejectsDuplicateNhsCodeIgnoringCase) {
         L"a1B2c",
         L"Second method"
     ));
-    EXPECT_EQ(container.count(), 1);
+    EXPECT_EQ(repo->count(), 1);
 }
 
 TEST(RegisterTestTypeControllerTests, RejectsDuplicateInternalCode) {
-    TestTypeContainer container;
-    RegisterTestTypeController controller(container);
+    auto repo = std::make_shared<MemoryTestTypeRepository>();
+    RegisterTestTypeController controller(std::make_shared<TestTypeService>(repo));
 
     ASSERT_TRUE(controller.registerTestType(
         L"0123",
@@ -190,23 +197,23 @@ TEST(RegisterTestTypeControllerTests, RejectsDuplicateInternalCode) {
         L"Z9y8X",
         L"Second method"
     ));
-    EXPECT_EQ(container.count(), 1);
+    EXPECT_EQ(repo->count(), 1);
 }
 
 TEST(RegisterTestTypeControllerTests, DoesNotStoreInvalidTestType) {
-    TestTypeContainer container;
-    RegisterTestTypeController controller(container);
+    auto repo = std::make_shared<MemoryTestTypeRepository>();
+    RegisterTestTypeController controller(std::make_shared<TestTypeService>(repo));
 
     EXPECT_THROW(
         controller.registerTestType(L"123", L"A1b2C", L"Sample collection"),
         std::invalid_argument
     );
-    EXPECT_EQ(container.count(), 0);
+    EXPECT_EQ(repo->count(), 0);
 }
 
 TEST(RegisterTestTypeControllerTests, DoesNotStoreTestTypeWithInvalidNhsCode) {
-    TestTypeContainer container;
-    RegisterTestTypeController controller(container);
+    auto repo = std::make_shared<MemoryTestTypeRepository>();
+    RegisterTestTypeController controller(std::make_shared<TestTypeService>(repo));
 
     EXPECT_THROW(
         controller.registerTestType(
@@ -216,12 +223,12 @@ TEST(RegisterTestTypeControllerTests, DoesNotStoreTestTypeWithInvalidNhsCode) {
         ),
         std::invalid_argument
     );
-    EXPECT_EQ(container.count(), 0);
+    EXPECT_EQ(repo->count(), 0);
 }
 
 TEST(RegisterTestTypeViewTests, CollectsInputAndDisplaysSuccess) {
-    TestTypeContainer container;
-    RegisterTestTypeController controller(container);
+    auto repo = std::make_shared<MemoryTestTypeRepository>();
+    RegisterTestTypeController controller(std::make_shared<TestTypeService>(repo));
     RegisterTestTypeView view(controller);
     std::wistringstream input(
         L"0123\nA1b2C\nSample collection\n"
@@ -234,12 +241,12 @@ TEST(RegisterTestTypeViewTests, CollectsInputAndDisplaysSuccess) {
         output.str().find(L"Test type registered successfully"),
         std::wstring::npos
     );
-    EXPECT_EQ(container.count(), 1);
+    EXPECT_EQ(repo->count(), 1);
 }
 
 TEST(RegisterTestTypeViewTests, DisplaysRejectionForDuplicateCode) {
-    TestTypeContainer container;
-    RegisterTestTypeController controller(container);
+    auto repo = std::make_shared<MemoryTestTypeRepository>();
+    RegisterTestTypeController controller(std::make_shared<TestTypeService>(repo));
     RegisterTestTypeView view(controller);
     std::wistringstream firstInput(
         L"0123\nA1b2C\nFirst method\n"
@@ -257,12 +264,12 @@ TEST(RegisterTestTypeViewTests, DisplaysRejectionForDuplicateCode) {
         duplicateOutput.str().find(L"already exists"),
         std::wstring::npos
     );
-    EXPECT_EQ(container.count(), 1);
+    EXPECT_EQ(repo->count(), 1);
 }
 
 TEST(RegisterTestTypeViewTests, DisplaysValidationFailure) {
-    TestTypeContainer container;
-    RegisterTestTypeController controller(container);
+    auto repo = std::make_shared<MemoryTestTypeRepository>();
+    RegisterTestTypeController controller(std::make_shared<TestTypeService>(repo));
     RegisterTestTypeView view(controller);
     std::wistringstream input(
         L"12x3\nA1b2C\nSample collection\n"
@@ -275,5 +282,5 @@ TEST(RegisterTestTypeViewTests, DisplaysValidationFailure) {
         output.str().find(L"Internal Code must contain exactly four digits"),
         std::wstring::npos
     );
-    EXPECT_EQ(container.count(), 0);
+    EXPECT_EQ(repo->count(), 0);
 }
