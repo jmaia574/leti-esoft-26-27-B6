@@ -6,27 +6,31 @@
 TestType::TestType(
     const std::wstring& internalCode,
     const std::wstring& nhsCode,
-    const std::wstring& collectionMethodDescription
+    const std::wstring& collectionMethodDescription,
+    const std::list<std::shared_ptr<TestTypeParameter>>& testTypeParameters
 )
-    : internalCode(internalCode),
+    : Entity<TestTypeId>(std::make_shared<TestTypeId>(internalCode)),
       nhsCode(nhsCode),
-      collectionMethodDescription(collectionMethodDescription)
+      collectionMethodDescription(collectionMethodDescription),
+      testTypeParameters(testTypeParameters)
 {
-    if (!isValidInternalCode(internalCode)) {
-        throw std::invalid_argument(
-            "Internal Code must contain exactly four digits."
-        );
-    }
-
     if (!isValidNhsCode(nhsCode)) {
         throw std::invalid_argument(
             "NHS Code must contain exactly five alphanumeric characters."
         );
     }
+
+    for (const auto& association : testTypeParameters) {
+        if (!association) {
+            throw std::invalid_argument(
+                "Test type parameter cannot be null."
+            );
+        }
+    }
 }
 
 const std::wstring& TestType::getInternalCode() const {
-    return internalCode;
+    return this->id->getValue();
 }
 
 const std::wstring& TestType::getNhsCode() const {
@@ -37,15 +41,12 @@ const std::wstring& TestType::getCollectionMethodDescription() const {
     return collectionMethodDescription;
 }
 
+std::list<std::shared_ptr<TestTypeParameter>> TestType::getTestTypeParameters() const {
+    return testTypeParameters;
+}
+
 bool TestType::isValidInternalCode(const std::wstring& internalCode) {
-    return internalCode.size() == 4 &&
-           std::all_of(
-               internalCode.begin(),
-               internalCode.end(),
-               [](wchar_t character) {
-                   return character >= L'0' && character <= L'9';
-               }
-           );
+    return TestTypeId::isValidCode(internalCode);
 }
 
 bool TestType::isValidNhsCode(const std::wstring& nhsCode) {

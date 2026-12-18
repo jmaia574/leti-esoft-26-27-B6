@@ -37,6 +37,9 @@ add_library(Core
         # =====================================================
         # US10 - Register Test Type
         # =====================================================
+        headers/domain/model/TestTypeId.h
+        headers/domain/model/TestTypeParameter.h
+        sources/domain/model/TestTypeParameter.cpp
         headers/domain/testType/TestType.h
         sources/domain/testType/TestType.cpp
         headers/domain/testType/TestTypeContainer.h
@@ -106,6 +109,9 @@ add_library(Core
         headers/domain/model/RegisteredTestId.h
         headers/domain/model/RegisteredTest.h
         sources/domain/model/RegisteredTest.cpp
+        headers/domain/model/TestTypeId.h
+        headers/domain/model/TestTypeParameter.h
+        sources/domain/model/TestTypeParameter.cpp
 )
 
 # Make Core headers available to this library and its consumers
