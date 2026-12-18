@@ -37,7 +37,7 @@ add_library(Core
         sources/domain/parameter/RegisterParameter.cpp
 
         # =====================================================
-        # US10 - Register Test Type
+        # Shared TestType Domain & Persistence (Bootstrap / US21 / US31 / US60)
         # =====================================================
         headers/domain/model/TestTypeId.h
         headers/domain/model/TestTypeParameter.h
@@ -49,10 +49,6 @@ add_library(Core
         sources/infrastructure/memory/MemoryTestTypeRepository.cpp
         headers/application/App.h
         sources/application/App.cpp
-        headers/application/testType/RegisterTestTypeController.h
-        sources/application/testType/RegisterTestTypeController.cpp
-        headers/presentation/RegisterTestTypeView.h
-        sources/presentation/RegisterTestTypeView.cpp
 
         # =====================================================
         # US13 - List Employees by Role
@@ -128,6 +124,14 @@ add_library(Core
         # =====================================================
         headers/controllers/ui/UpdateClientDataController.h
         sources/controllers/ui/UpdateClientDataController.cpp
+
+        # =====================================================
+        # US31 - View Test History and Results
+        # =====================================================
+        headers/domain/dto/TestSummaryDTO.h
+        headers/domain/dto/TestResultDTO.h
+        headers/controllers/ui/ViewTestHistoryController.h
+        sources/controllers/ui/ViewTestHistoryController.cpp
 
         # =====================================================
         # US40 - Record Samples

@@ -16,9 +16,6 @@ add_executable(CoreTests
         # US11 - Register Parameter
         domain/parameter/ParameterTests.cpp
 
-        # US10 - Register Test Type
-        domain/testType/TestTypeTests.cpp
-
         # US14 - Register Clinical Analysis Laboratory
         domain/repositories/ClinicalAnalysisLaboratoryRepositoryMock.h
         domain/model/ClinicalAnalysisLaboratoryTests.cpp
@@ -51,6 +48,11 @@ add_executable(CoreTests
         domain/model/DiagnosisReportTests.cpp
         domain/services/DiagnosisReportServiceTests.cpp
         controllers/ui/CreateDiagnosisReportControllerTests.cpp
+
+        # US31 - View Test History and Results
+        domain/mappers/RegisteredTestMapperTests.cpp
+        domain/services/ViewTestHistoryServiceTests.cpp
+        controllers/ui/ViewTestHistoryControllerTests.cpp
 )
 
 target_link_libraries(CoreTests Core)

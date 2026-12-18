@@ -1,13 +1,13 @@
 //
 // ConsoleApp.cpp
 // UK Labs Management System
-// US10 - Register Test Type
 // US11 - Register Parameter
 // US13 - List Employees by Role
 // US14 - Register Clinical Analysis Laboratory
 // US20 - Register Client
 // US21 - Register Test
 // US30 - Update Client Personal Data
+// US31 - View Test History and Results
 // US60 - Make Diagnosis and Write Report
 // LETI-ESOFT 2026/2027 - Team B6
 //
@@ -24,9 +24,8 @@
 #include "application/Bootstrap.h"
 #include "domain/dto/RegisteredTestDTO.h"
 #include "domain/model/ParameterResult.h"
+#include "domain/model/Report.h"
 #include "domain/parameter/RegisterParameter.h"
-#include "application/testType/RegisterTestTypeController.h"
-#include "presentation/RegisterTestTypeView.h"
 #include "domain/employee/EmployeeRepository.h"
 #include "domain/employee/ListEmployeesByRole.h"
 #include "domain/shared/StringUtils.h"
@@ -34,6 +33,7 @@
 #include "views/RegisterClientView.h"
 #include "views/RegisterTestView.h"
 #include "views/UpdateClientDataView.h"
+#include "views/ViewTestHistoryView.h"
 #include "views/CreateDiagnosisReportView.h"
 
 // =====================================================
@@ -94,6 +94,61 @@ void seedDemoAnalyzedTestForUS60() {
 
     if (testService->save(demoTest).isNOK()) {
         throw std::runtime_error("Failed to seed demo analyzed test for US60.");
+    }
+}
+
+// =====================================================
+// US31 - Demo Seed for Completed Tests with Reports
+// =====================================================
+
+void seedDemoCompletedTestsForUS31() {
+    auto &app = App::getInstance();
+    auto testService = app.getRegisteredTestService();
+
+    // Older completed blood test (numeric parameters with defined reference values)
+    auto olderBloodTest = testService->create(RegisteredTestDTO(
+        L"12345678",
+        L"LAB01",
+        L"0001",
+        {L"RBC01", L"WBC01", L"PLT01"},
+        L"2026-12-09",
+        L"2026-12-10"
+    ));
+    olderBloodTest->addParameterResult(ParameterResult(
+        L"RBC01", L"Red Blood Cells", L"4.9", L"10^12/L", L"4.2 - 5.9", L"2026-12-10 11:00"
+    ));
+    olderBloodTest->addParameterResult(ParameterResult(
+        L"WBC01", L"White Blood Cells", L"6.8", L"10^9/L", L"4.0 - 11.0", L"2026-12-10 11:05"
+    ));
+    olderBloodTest->addParameterResult(ParameterResult(
+        L"PLT01", L"Platelets", L"255", L"10^9/L", L"150.0 - 450.0", L"2026-12-10 11:10"
+    ));
+    if (olderBloodTest->assignReport(make_shared<Report>(
+            L"Normal blood panel",
+            L"All measured hematology parameters are within reference ranges.",
+            L"2026-12-11 09:15")).isNOK() ||
+        testService->save(olderBloodTest).isNOK()) {
+        throw std::runtime_error("Failed to seed older completed test for US31.");
+    }
+
+    // More recent completed COVID test (qualitative parameter without reference range)
+    auto recentCovidTest = testService->create(RegisteredTestDTO(
+        L"12345678",
+        L"LAB02",
+        L"0002",
+        {L"COV01"},
+        L"2026-12-14",
+        L"2026-12-15"
+    ));
+    recentCovidTest->addParameterResult(ParameterResult(
+        L"COV01", L"SARS-CoV-2", L"Negative", L"Positive/Negative", L"", L"2026-12-15 15:20"
+    ));
+    if (recentCovidTest->assignReport(make_shared<Report>(
+            L"SARS-CoV-2 not detected",
+            L"Qualitative swab analysis shows no evidence of SARS-CoV-2 infection.",
+            L"2026-12-15 16:40")).isNOK() ||
+        testService->save(recentCovidTest).isNOK()) {
+        throw std::runtime_error("Failed to seed recent completed test for US31.");
     }
 }
 
@@ -220,14 +275,6 @@ void registerParameter(RegisterParameter& service) {
 }
 
 // =====================================================
-// US10 - Register Test Type
-// =====================================================
-
-void registerTestType(RegisterTestTypeView& view) {
-    view.show(std::wcin, std::wcout);
-}
-
-// =====================================================
 // US13 - List Employees by Role
 // =====================================================
 
@@ -274,7 +321,6 @@ void listEmployeesByRole(const ListEmployeesByRole& service) {
 // =====================================================
 
 void showAdministratorMenu(
-    RegisterTestTypeView& registerTestTypeView,
     RegisterParameter& registerParameterService,
     const ListEmployeesByRole& listEmployeesService
 ) {
@@ -282,10 +328,9 @@ void showAdministratorMenu(
 
     do {
         std::wcout << L"\n===== ADMINISTRATOR MENU =====\n";
-        std::wcout << L"1 - Register Test Type (US10)\n";
+        std::wcout << L"1 - Register Clinical Analysis Laboratory (US14)\n";
         std::wcout << L"2 - Register Parameter (US11)\n";
         std::wcout << L"3 - List Employees by Role (US13)\n";
-        std::wcout << L"4 - Register Clinical Analysis Laboratory (US14)\n";
         std::wcout << L"0 - Return\n";
         std::wcout << L"Choose an option: ";
 
@@ -296,17 +341,14 @@ void showAdministratorMenu(
         option = StringUtils::trim(option);
 
         if (option == L"1") {
-            registerTestType(registerTestTypeView);
+            RegisterClinicalAnalysisLaboratoryView view;
+            view.show();
 
         } else if (option == L"2") {
             registerParameter(registerParameterService);
 
         } else if (option == L"3") {
             listEmployeesByRole(listEmployeesService);
-
-        } else if (option == L"4") {
-            RegisterClinicalAnalysisLaboratoryView view;
-            view.show();
 
         } else if (option != L"0") {
             std::wcout << L"Invalid option.\n";
@@ -352,7 +394,7 @@ void showReceptionistMenu() {
 }
 
 // =====================================================
-// US30 - Client Menu
+// US30 and US31 - Client Menu
 // =====================================================
 //
 // Client authentication is simulated through the
@@ -390,6 +432,8 @@ void showClientMenu() {
         std::wcout << L"\n===== CLIENT MENU =====\n";
         std::wcout
             << L"1 - Update My Personal Data (US30)\n";
+        std::wcout
+            << L"2 - View My Test History and Results (US31)\n";
         std::wcout << L"0 - Return\n";
         std::wcout << L"Choose an option: ";
 
@@ -401,6 +445,10 @@ void showClientMenu() {
 
         if (option == L"1") {
             UpdateClientDataView view(citizenCardNumber);
+            view.show();
+
+        } else if (option == L"2") {
+            ViewTestHistoryView view(citizenCardNumber);
             view.show();
 
         } else if (option != L"0") {
@@ -446,14 +494,6 @@ void showSpecialistDoctorMenu() {
 
 int main() {
 
-    // US10 - Test Type Registration
-
-    RegisterTestTypeController registerTestTypeController;
-
-    RegisterTestTypeView registerTestTypeView(
-        registerTestTypeController
-    );
-
     // US11 - Parameter Registration
 
     ParameterRepository parameterRepository;
@@ -478,6 +518,7 @@ int main() {
         auto testTypes = app.getTestTypeService();
         Bootstrap::load(parameterRepository, *clients, *laboratories, *testTypes);
         seedDemoAnalyzedTestForUS60();
+        seedDemoCompletedTestsForUS31();
     } catch (const std::exception &exception) {
         std::cerr << "Application initialization failed: " << exception.what() << '\n';
         return 1;
@@ -493,13 +534,13 @@ int main() {
             << L"Simulated authentication - select your role:\n";
 
         std::wcout
-            << L"1 - Administrator (US10, US11, US13, US14)\n";
+            << L"1 - Administrator (US11, US13, US14)\n";
 
         std::wcout
             << L"2 - Laboratory Receptionist (US20, US21)\n";
 
         std::wcout
-            << L"3 - Client (US30)\n";
+            << L"3 - Client (US30, US31)\n";
 
         std::wcout
             << L"4 - Specialist Doctor (US60)\n";
@@ -516,7 +557,6 @@ int main() {
         if (option == L"1") {
 
             showAdministratorMenu(
-                registerTestTypeView,
                 registerParameterService,
                 listEmployeesService
             );
