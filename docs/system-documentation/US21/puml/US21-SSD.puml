@@ -1,17 +1,9 @@
 @startuml
 autoactivate on
-autonumber
+autonumber "<b>0'.'</b>"
 title US21 - Register a test\nSystem Sequence Diagram (SSD)
 
-skinparam backgroundColor #FFFFFF
-skinparam shadowing false
 skinparam sequenceMessageAlign center
-skinparam responseMessageBelowArrow true
-skinparam ParticipantBorderColor #2563EB
-skinparam ParticipantBackgroundColor #EFF6FF
-skinparam ActorBorderColor #334155
-skinparam ArrowColor #475569
-skinparam NoteBackgroundColor #FFF9E6
 
 actor "Laboratory Receptionist" as Receptionist
 participant "UKLabsMS" as System

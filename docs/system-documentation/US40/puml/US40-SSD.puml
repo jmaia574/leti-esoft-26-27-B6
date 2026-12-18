@@ -1,0 +1,29 @@
+@startuml
+autoactivate on
+autonumber "<b>0'.'</b>"
+
+title US40 - Record samples\nSystem Sequence Diagram (SSD)
+
+skinparam sequenceMessageAlign center
+
+actor "Medical Lab\nTechnician" as Technician
+participant "UKLabsMS" as System
+participant "Barcode Generation API" as BarcodeAPI <<actor>>
+
+activate Technician
+Technician -> System : asks to record samples
+System --> Technician : shows eligible tests and asks to select one
+
+Technician -> System : selects the intended test
+System --> Technician : requests the number of samples collected
+
+Technician -> System : types the number of samples
+System --> Technician : shows registration details and requests confirmation
+
+Technician -> System : confirms the registration
+loop for each sample to be recorded
+    System -> BarcodeAPI : requests a barcode
+    BarcodeAPI --> System : returns a unique barcode
+end
+System --> Technician : informs that the samples were successfully recorded
+@enduml

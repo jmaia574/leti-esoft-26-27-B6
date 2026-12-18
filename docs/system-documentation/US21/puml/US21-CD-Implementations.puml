@@ -1,12 +1,9 @@
-
 @startuml
 
 title US21 - Register a test\nClass Diagram - Implementations
 
 hide circle
 skinparam classAttributeIconSize 0
-skinparam backgroundColor #FFFFFF
-skinparam shadowing false
 skinparam linetype ortho
 
 class RegisterTestView {

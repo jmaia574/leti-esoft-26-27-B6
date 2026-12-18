@@ -1,0 +1,184 @@
+@startuml
+autoactivate on
+autonumber "<b>0'.'</b>"
+
+title US40 - Record samples\nSequence Diagram (SD)
+
+actor "Medical Lab Technician" as Technician
+participant ":RecordSamplesView" as View
+participant ":RecordSamplesController" as Ctrl
+participant RegisteredTestMapper as TestMapper
+participant "test:RegisteredTest" as Test
+participant "id:RegisteredTestId" as TestId
+participant "client:Client" as Client
+participant "testType:TestType" as TestType
+participant "eligibleTestDTOs\n:List<EligibleRegisteredTestDTO>" as DTOs
+participant "eligibleTestDTO:EligibleRegisteredTestDTO" as DTO
+participant "barcodeGenerator:BarcodeGenerator" as BarcodeGen
+participant "barcodes:List<wstring>" as Barcodes
+participant "newSamples:List<Sample>" as NewSamples
+participant "sample:Sample" as Sample
+participant "samples:List<Sample>" as Samples
+activate Technician
+
+Technician -> View : asks to record samples
+
+View --> Ctrl** : create(userToken)
+
+note right of Ctrl
+    Access restricted to the
+    Medical Lab Technician role.
+end note
+
+View -> Ctrl : getEligibleTests()
+
+Ctrl -> Ctrl : getCurrentLaboratoryCode()
+Ctrl --> Ctrl : laboratoryCode
+
+Ctrl -> App : getInstance()
+App --> Ctrl : app
+
+Ctrl -> AppInstance : getRegisteredTestService()
+
+AppInstance -> Factory : getClientRepository()
+Factory --> AppInstance : clientRepo
+
+AppInstance -> Factory : getClinicalAnalysisLaboratoryRepository()
+Factory --> AppInstance : labRepo
+
+AppInstance -> Factory : getTestTypeRepository()
+Factory --> AppInstance : testTypeRepo
+
+AppInstance -> Factory : getRegisteredTestRepository()
+Factory --> AppInstance : testRepo
+
+AppInstance --> TestService** : create(clientRepo, labRepo,\ntestTypeRepo, testRepo, barcodeGenerator)
+
+AppInstance --> Ctrl : testService
+
+Ctrl -> TestService : getEligibleTests(laboratoryCode)
+
+TestService -> TestRepo : findEligibleTests(laboratoryCode)
+TestRepo --> TestService : eligibleTests
+
+TestService --> Ctrl : eligibleTests
+
+Ctrl --> DTOs** : create()
+
+loop for each eligible test
+
+    Ctrl -> TestMapper : toDTO(test)
+
+    TestMapper -> Test : getId()
+    Test --> TestMapper : id
+
+    TestMapper -> TestId : getValue()
+    TestId --> TestMapper : testId
+
+    TestMapper -> Test : getClient()
+    Test --> TestMapper : client
+
+    TestMapper -> Client : getName()
+    Client --> TestMapper : clientName
+
+    TestMapper -> Client : getCitizenCardNumber()
+    Client --> TestMapper : citizenCardNumber
+
+    TestMapper -> Test : getTestType()
+    Test --> TestMapper : testType
+
+    TestMapper -> TestType : getCollectionMethodDescription()
+    TestType --> TestMapper : testTypeDescription
+
+    TestMapper --> DTO** : create(testId, clientName,\ncitizenCardNumber, testTypeDescription)
+
+
+    TestMapper --> Ctrl : eligibleTestDTO
+
+    Ctrl -> DTOs : push_back(eligibleTestDTO)
+    DTOs --> Ctrl
+
+end
+
+Ctrl --> View : eligibleTestDTOs
+
+View --> Technician : shows eligible tests and asks to select one
+
+Technician -> View : selects the intended test
+
+View --> Technician : requests the number of samples collected
+
+Technician -> View : types the number of samples
+
+View --> Technician : shows registration details\nand requests confirmation
+
+Technician -> View : confirms the registration
+
+View -> Ctrl : recordSamples(testId, numberOfSamples)
+
+Ctrl -> Ctrl : getAuthenticatedEmployeeId()
+Ctrl --> Ctrl : employeeId
+
+Ctrl -> Ctrl : getCurrentLaboratoryCode()
+Ctrl --> Ctrl : laboratoryCode
+
+Ctrl -> TestService : recordSamples(testId, numberOfSamples,\nemployeeId, laboratoryCode)
+
+TestService -> TestRepo : getById(testId)
+TestRepo --> TestService : test
+
+TestService -> Test : belongsToLaboratory(laboratoryCode)
+Test --> TestService : true
+
+TestService -> Test : hasSamples()
+Test --> TestService : false
+
+note right of TestService
+    numberOfSamples must be positive.
+end note
+
+TestService --> Barcodes** : create()
+
+loop numberOfSamples times
+
+    TestService -> BarcodeGen : generateBarcode()
+    BarcodeGen --> TestService : barcode
+
+    TestService -> Barcodes : push_back(barcode)
+    Barcodes --> TestService
+
+end
+
+TestService -> Test : recordSamples(barcodes, employeeId)
+
+Test --> NewSamples** : create()
+
+loop for each barcode
+
+    Test --> Sample** : create(barcode, employeeId)
+
+    Test -> NewSamples : push_back(sample)
+    NewSamples --> Test
+
+end
+
+Test -> Samples : swap(newSamples)
+Samples --> Test
+
+Test --> TestService : result
+
+TestService -> TestRepo : save(test)
+TestRepo --> TestService : result
+note right of TestService
+    If persistence fails,
+    the original sample collection
+    must be restored.
+end note
+
+TestService --> Ctrl : result
+
+Ctrl --> View : result
+
+View --> Technician : informs that the samples\nwere successfully recorded
+
+@enduml

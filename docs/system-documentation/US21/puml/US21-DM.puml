@@ -1,13 +1,9 @@
-
 @startuml
 
 title US21 - Register a test\nRelevant Domain Model Excerpt
 
 hide methods
 hide circle
-skinparam classAttributeIconSize 0
-skinparam backgroundColor #FFFFFF
-skinparam shadowing false
 
 class Client {
     name

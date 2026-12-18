@@ -1,7 +1,6 @@
-
 @startuml
 autoactivate on
-autonumber
+autonumber "<b>0'.'</b>"
 
 title US21 - Register a test\nSequence Diagram (SD)
 

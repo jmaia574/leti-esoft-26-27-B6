@@ -1,0 +1,215 @@
+@startuml
+
+title US40 - Record samples\nClass Diagram (CD)
+hide circle
+skinparam classAttributeIconSize 0
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam linetype ortho
+
+' Presentation
+abstract class BaseView {
+    + show(): int
+    # {abstract} renderBody(): int
+}
+
+abstract class BaseAuthView {
+    # userToken: wstring
+    + BaseAuthView(wstring userToken)
+}
+
+class RecordSamplesView {
+    + RecordSamplesView(wstring userToken)
+    # renderBody(): int
+}
+
+class AuthController {
+    # userToken: wstring
+    + AuthController(wstring userToken)
+    # ensureUserTokenIsValid(): bool
+    # ensureUserHasRole(wstring role): bool
+    # getAuthenticatedEmployeeId(): wstring
+    # getCurrentLaboratoryCode(): wstring
+}
+
+class RecordSamplesController {
+    + RecordSamplesController(wstring userToken)
+    + getEligibleTests(): list<EligibleRegisteredTestDTO>
+    + recordSamples(wstring testId, int numberOfSamples): Result
+}
+
+' Application
+class App <<Singleton>> {
+    - App()
+    + {static} getInstance(): App&
+    + getRegisteredTestService(): shared_ptr<RegisteredTestService>
+}
+
+interface RepositoryFactory {
+    + getClientRepository(): shared_ptr<ClientRepository>
+    + getClinicalAnalysisLaboratoryRepository(): shared_ptr<ClinicalAnalysisLaboratoryRepository>
+    + getTestTypeRepository(): shared_ptr<TestTypeRepository>
+    + getRegisteredTestRepository(): shared_ptr<RegisteredTestRepository>
+}
+
+' DTO and Mapper
+class EligibleRegisteredTestDTO <<DTO>> {
+    + testId: wstring
+    + clientName: wstring
+    + citizenCardNumber: wstring
+    + testTypeDescription: wstring
+    + EligibleRegisteredTestDTO(wstring testId, wstring clientName, wstring citizenCardNumber, wstring testTypeDescription)
+}
+
+class RegisteredTestMapper {
+    + {static} toDTO(shared_ptr<RegisteredTest> test): EligibleRegisteredTestDTO
+}
+
+' Service and barcode generation abstraction
+class RegisteredTestService {
+    + RegisteredTestService(shared_ptr<ClientRepository> clientRepo, shared_ptr<ClinicalAnalysisLaboratoryRepository> labRepo, shared_ptr<TestTypeRepository> testTypeRepo, shared_ptr<RegisteredTestRepository> testRepo, shared_ptr<BarcodeGenerator> barcodeGenerator)
+    + getEligibleTests(wstring laboratoryCode): list<shared_ptr<RegisteredTest>>
+    + recordSamples(wstring testId, int numberOfSamples, wstring employeeId, wstring laboratoryCode): Result
+}
+
+interface BarcodeGenerator {
+    + generateBarcode(): wstring
+}
+
+' Persistence
+interface ClientRepository
+interface ClinicalAnalysisLaboratoryRepository
+interface TestTypeRepository
+
+interface RegisteredTestRepository {
+    + getById(wstring testId): optional<shared_ptr<RegisteredTest>>
+    + findEligibleTests(wstring laboratoryCode): list<shared_ptr<RegisteredTest>>
+}
+
+interface "Repository<RegisteredTest, RegisteredTestId>" as GenericRegisteredTestRepository {
+    + getById(shared_ptr<RegisteredTestId> id): optional<shared_ptr<RegisteredTest>>
+    + save(shared_ptr<RegisteredTest> test): Result
+}
+
+' Domain
+class RegisteredTest {
+    - dateOfPrescription: wstring
+    - sampleCollectionDate: wstring
+    + getClient(): shared_ptr<Client>
+    + getTestType(): shared_ptr<TestType>
+    + belongsToLaboratory(wstring laboratoryCode): bool
+    + hasSamples(): bool
+    + recordSamples(list<wstring> barcodes, wstring employeeId): Result
+    + rollbackRecordedSamples(): void
+}
+
+class Sample {
+    - barcode: wstring
+    - employeeId: wstring
+    + Sample(wstring barcode, wstring employeeId)
+    + getBarcode(): wstring
+}
+
+class Client {
+    + getName(): wstring
+    + getCitizenCardNumber(): wstring
+}
+
+class ClinicalAnalysisLaboratory {
+    + getCode(): wstring
+}
+
+class TestType {
+    + getCollectionMethodDescription(): wstring
+}
+
+class TestTypeParameter
+
+abstract class EntityId {
+    - value: wstring
+    # EntityId(wstring value)
+    # {abstract} isValueValid(wstring value): bool
+    + getValue(): wstring
+}
+
+class RegisteredTestId {
+    + RegisteredTestId(wstring value)
+    # isValueValid(wstring value): bool
+}
+
+class "Entity<RegisteredTestId>" as RegisteredTestEntity {
+    + getId(): shared_ptr<RegisteredTestId>
+}
+
+class Result {
+    + isOK(): bool
+    + isNOK(): bool
+}
+
+' UI / controller
+BaseAuthView --|> BaseView
+RecordSamplesView --|> BaseAuthView
+RecordSamplesView "1" *-- "1" RecordSamplesController : ctrl
+RecordSamplesView ..> EligibleRegisteredTestDTO
+RecordSamplesController --|> AuthController
+RecordSamplesController --> "0..1" RegisteredTestService : testService
+RecordSamplesController ..> App
+RecordSamplesController ..> RegisteredTestMapper
+RecordSamplesController ..> EligibleRegisteredTestDTO
+RecordSamplesController ..> RegisteredTest
+
+' Application / factory
+App --> "1" RepositoryFactory : repoFactory
+App --> "1" BarcodeGenerator : barcodeGenerator
+App ..> RegisteredTestService : creates
+RepositoryFactory ..> ClientRepository
+RepositoryFactory ..> ClinicalAnalysisLaboratoryRepository
+RepositoryFactory ..> TestTypeRepository
+RepositoryFactory ..> RegisteredTestRepository
+
+' Service / repository
+RegisteredTestService --> "1" ClientRepository : clientRepo
+RegisteredTestService --> "1" ClinicalAnalysisLaboratoryRepository : labRepo
+RegisteredTestService --> "1" TestTypeRepository : testTypeRepo
+RegisteredTestService --> "1" RegisteredTestRepository : testRepo
+RegisteredTestService --> "1" BarcodeGenerator : barcodeGenerator
+RegisteredTestService ..> RegisteredTest
+RegisteredTestService ..> Result
+RegisteredTestRepository --|> GenericRegisteredTestRepository
+RegisteredTestRepository --> "0..*" RegisteredTest : records
+
+' Mapping
+RegisteredTestMapper ..> RegisteredTest
+RegisteredTestMapper ..> RegisteredTestId
+RegisteredTestMapper ..> Client
+RegisteredTestMapper ..> TestType
+RegisteredTestMapper ..> EligibleRegisteredTestDTO : creates
+
+' Domain associations
+RegisteredTest --|> RegisteredTestEntity
+RegisteredTestId --|> EntityId
+RegisteredTestEntity --> "1" RegisteredTestId : id
+RegisteredTest "0..*" --> "1" Client : client
+RegisteredTest "0..*" --> "1" ClinicalAnalysisLaboratory : laboratory
+RegisteredTest "0..*" --> "1" TestType : testType
+RegisteredTest "0..*" --> "1..*" TestTypeParameter : selectedParameters
+RegisteredTest "1" *-- "0..*" Sample : samples
+
+note right of AuthController
+  Employee identity and current laboratory
+  come from the simulated authenticated context.
+end note
+
+note right of Sample
+  employeeId references the registered Employee.
+  No separate sample repository is required.
+end note
+
+note bottom of RegisteredTest
+  Samples are created in a temporary list
+  and committed together using swap().
+  rollbackRecordedSamples() is an internal
+  recovery operation, not a user feature.
+end note
+
+@enduml
