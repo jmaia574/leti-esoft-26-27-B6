@@ -34,6 +34,12 @@ add_executable(ConsoleApp
         sources/views/RegisterClientView.cpp
 
         # =====================================================
+        # US21 - Register Test
+        # =====================================================
+        headers/views/RegisterTestView.h
+        sources/views/RegisterTestView.cpp
+
+        # =====================================================
         # US30 - Update Client Personal Data
         # =====================================================
         headers/views/UpdateClientDataView.h

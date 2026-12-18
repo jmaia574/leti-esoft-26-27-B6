@@ -13,6 +13,8 @@ add_library(Core
         # Sprint 3 - Base Domain Model & Persistence Architecture
         # =====================================================
         headers/application/ConfigFileReader.h
+        headers/application/Bootstrap.h
+        sources/application/Bootstrap.cpp
         headers/domain/model/EntityId.h
         sources/domain/model/EntityId.cpp
         headers/domain/model/Entity.h
@@ -45,8 +47,6 @@ add_library(Core
         headers/domain/repositories/TestTypeRepository.h
         headers/infrastructure/memory/MemoryTestTypeRepository.h
         sources/infrastructure/memory/MemoryTestTypeRepository.cpp
-        headers/domain/testType/TestTypeContainer.h
-        sources/domain/testType/TestTypeContainer.cpp
         headers/application/App.h
         sources/application/App.cpp
         headers/application/testType/RegisterTestTypeController.h
@@ -115,6 +115,13 @@ add_library(Core
         sources/domain/mappers/TestTypeParameterMapper.cpp
         sources/domain/mappers/RegisteredTestMapper.cpp
         headers/domain/mappers/RegisteredTestMapper.h
+        headers/domain/services/TestTypeService.h
+        sources/domain/services/TestTypeService.cpp
+        headers/domain/services/RegisteredTestService.h
+        sources/domain/services/RegisteredTestService.cpp
+        headers/controllers/ui/RegisterTestController.h
+        sources/controllers/ui/RegisterTestController.cpp
+
 
         # =====================================================
         # US30 - Update Client Personal Data
@@ -127,7 +134,6 @@ add_library(Core
         sources/domain/model/Report.cpp
         headers/domain/model/ParameterResult.h
         sources/domain/model/ParameterResult.cpp
-
 )
 
 # Make Core headers available to this library and its consumers

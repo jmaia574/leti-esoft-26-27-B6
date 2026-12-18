@@ -12,10 +12,11 @@
 #include <string>
 #include <vector>
 #include <cstddef>
+#include <memory>
 
 class ParameterRepository {
 private:
-    std::vector<Parameter> parameters;
+    std::vector<std::shared_ptr<Parameter>> parameters;
 
 public:
     // Checks whether a parameter with the given ID exists.
@@ -24,6 +25,9 @@ public:
     // Stores a parameter if its ID is not already registered.
     // Returns false if the ID already exists.
     bool add(const Parameter& parameter);
+
+    // Store an existing shared parameter without copying the domain object.
+    bool add(std::shared_ptr<Parameter> parameter);
 
     // Returns the parameter with the specified ID.
     // Returns nullptr if the parameter does not exist.

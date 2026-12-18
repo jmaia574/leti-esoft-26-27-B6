@@ -5,9 +5,7 @@
 #include <utility>
 #include "domain/shared/StringUtils.h"
 
-namespace {
-
-bool isValidIsoDate(const wstring &value) {
+bool RegisteredTest::isValidDate(const wstring &value) {
     const wstring trimmed = StringUtils::trim(value);
     if (trimmed.length() != 10 || trimmed[4] != L'-' || trimmed[7] != L'-') {
         return false;
@@ -35,7 +33,6 @@ bool isValidIsoDate(const wstring &value) {
     return day <= maxDay;
 }
 
-} // namespace
 
 RegisteredTest::RegisteredTest(const wstring &testId,
                                shared_ptr<Client> client,
@@ -85,7 +82,7 @@ void RegisteredTest::validate(const shared_ptr<Client> &client,
             throw invalid_argument("Selected parameter does not belong to the test type.");
         }
     }
-    if (!isValidIsoDate(dateOfPrescription) || !isValidIsoDate(sampleCollectionDate)) {
+    if (!isValidDate(dateOfPrescription) || !isValidDate(sampleCollectionDate)) {
         throw invalid_argument("RegisteredTest dates must be valid YYYY-MM-DD dates.");
     }
     if (sampleCollectionDate < dateOfPrescription) {

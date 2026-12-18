@@ -1,10 +1,14 @@
 #include "application/testType/RegisterTestTypeController.h"
 #include "application/App.h"
+#include <stdexcept>
+#include <utility>
 
 RegisterTestTypeController::RegisterTestTypeController(
-    TestTypeContainer& container
-)
-    : container(&container) {
+    std::shared_ptr<TestTypeService> service
+) : service(std::move(service)) {
+    if (!this->service) {
+        throw std::invalid_argument("TestTypeService cannot be null.");
+    }
 }
 
 bool RegisterTestTypeController::registerTestType(
@@ -12,15 +16,12 @@ bool RegisterTestTypeController::registerTestType(
     const std::wstring& nhsCode,
     const std::wstring& collectionMethodDescription
 ) {
-    TestTypeContainer& activeContainer = container != nullptr
-        ? *container
-        : App::getInstance().getTestTypeContainer();
+    if (!service) {
+        service = App::getInstance().getTestTypeService();
+    }
 
-    const TestType testType = activeContainer.create(
-        internalCode,
-        nhsCode,
-        collectionMethodDescription
+    const auto testType = std::make_shared<TestType>(
+        internalCode, nhsCode, collectionMethodDescription
     );
-
-    return activeContainer.save(testType);
+    return service->save(testType).isOK();
 }

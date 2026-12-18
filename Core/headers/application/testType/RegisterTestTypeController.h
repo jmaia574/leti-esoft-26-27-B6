@@ -1,17 +1,18 @@
 #ifndef LETI_ESOFT_26_27_B6_REGISTERTESTTYPECONTROLLER_H
 #define LETI_ESOFT_26_27_B6_REGISTERTESTTYPECONTROLLER_H
 
-#include "domain/testType/TestTypeContainer.h"
+#include <memory>
+#include "domain/services/TestTypeService.h"
 
 #include <string>
 
 class RegisterTestTypeController {
 private:
-    TestTypeContainer* container = nullptr;
+    std::shared_ptr<TestTypeService> service;
 
 public:
     RegisterTestTypeController() = default;
-    explicit RegisterTestTypeController(TestTypeContainer& container);
+    explicit RegisterTestTypeController(std::shared_ptr<TestTypeService> service);
 
     bool registerTestType(
         const std::wstring& internalCode,

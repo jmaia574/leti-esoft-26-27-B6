@@ -37,6 +37,8 @@ private:
     Result validatePendingDiagnosis() const;
 
 public:
+    static bool isValidDate(const wstring &value);
+
     RegisteredTest(const wstring &testId,
                    shared_ptr<Client> client,
                    shared_ptr<ClinicalAnalysisLaboratory> laboratory,

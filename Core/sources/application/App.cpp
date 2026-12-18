@@ -30,10 +30,6 @@ shared_ptr<RepositoryFactory> App::createRepositoryFactory(const wstring &persis
     throw invalid_argument("Unsupported persistence mode configured in config.ini.");
 }
 
-TestTypeContainer &App::getTestTypeContainer() {
-    return this->testTypeContainer;
-}
-
 shared_ptr<ClinicalAnalysisLaboratoryService> App::getClinicalAnalysisLaboratoryService() {
     return make_shared<ClinicalAnalysisLaboratoryService>(
             this->repoFactory->getClinicalAnalysisLaboratoryRepository()
@@ -42,4 +38,17 @@ shared_ptr<ClinicalAnalysisLaboratoryService> App::getClinicalAnalysisLaboratory
 
 shared_ptr<ClientService> App::getClientService() {
     return make_shared<ClientService>(this->repoFactory->getClientRepository());
+}
+
+shared_ptr<TestTypeService> App::getTestTypeService() {
+    return make_shared<TestTypeService>(this->repoFactory->getTestTypeRepository());
+}
+
+shared_ptr<RegisteredTestService> App::getRegisteredTestService() {
+    return make_shared<RegisteredTestService>(
+        this->repoFactory->getClientRepository(),
+        this->repoFactory->getClinicalAnalysisLaboratoryRepository(),
+        this->repoFactory->getTestTypeRepository(),
+        this->repoFactory->getRegisteredTestRepository()
+    );
 }

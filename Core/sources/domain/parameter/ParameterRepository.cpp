@@ -7,6 +7,7 @@
 #include "domain/parameter/ParameterRepository.h"
 
 #include <algorithm>
+#include <utility>
 
 // =====================================================
 // Check if a parameter ID already exists
@@ -21,13 +22,15 @@ bool ParameterRepository::existsByID(const std::wstring& ID) const {
 // =====================================================
 
 bool ParameterRepository::add(const Parameter& parameter) {
+    return add(std::make_shared<Parameter>(parameter));
+}
 
-    // Prevent duplicate parameter IDs.
-    if (existsByID(parameter.getID())) {
+bool ParameterRepository::add(std::shared_ptr<Parameter> parameter) {
+    if (!parameter || existsByID(parameter->getID())) {
         return false;
     }
 
-    parameters.push_back(parameter);
+    parameters.push_back(std::move(parameter));
     return true;
 }
 
@@ -41,8 +44,8 @@ const Parameter* ParameterRepository::findByID(
     auto it = std::find_if(
         parameters.begin(),
         parameters.end(),
-        [&ID](const Parameter& parameter) {
-            return parameter.getID() == ID;
+        [&ID](const std::shared_ptr<Parameter>& parameter) {
+            return parameter->getID() == ID;
         }
     );
 
@@ -50,7 +53,7 @@ const Parameter* ParameterRepository::findByID(
         return nullptr;
     }
 
-    return &(*it);
+    return it->get();
 }
 
 // =====================================================

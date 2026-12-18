@@ -1,0 +1,64 @@
+#include "application/Bootstrap.h"
+#include <stdexcept>
+
+namespace {
+    void ensureSaved(const Result &result, const char *message) {
+        if (result.isNOK()) {
+            throw std::runtime_error(message);
+        }
+    }
+}
+
+void Bootstrap::load(ParameterRepository &parameters,
+                     ClientService &clients,
+                     ClinicalAnalysisLaboratoryService &laboratories,
+                     TestTypeService &testTypes) {
+    // US11 - Registered parameters (synthetic demonstration data).
+    auto rbc = make_shared<Parameter>(L"RBC01", L"Red Blood Cells",
+        L"Red blood cell count", L"10^12/L", MetricType::Numeric, 4.2, 5.9);
+    auto wbc = make_shared<Parameter>(L"WBC01", L"White Blood Cells",
+        L"White blood cell count", L"10^9/L", MetricType::Numeric, 4.0, 11.0);
+    auto plt = make_shared<Parameter>(L"PLT01", L"Platelets",
+        L"Platelet count", L"10^9/L", MetricType::Numeric, 150.0, 450.0);
+    auto cov = make_shared<Parameter>(L"COV01", L"SARS-CoV-2",
+        L"Virus detection", L"Positive/Negative", MetricType::Qualitative);
+
+    for (const auto &parameter : {rbc, wbc, plt, cov}) {
+        if (!parameters.add(parameter)) {
+            throw std::runtime_error("Failed to bootstrap parameter.");
+        }
+    }
+
+    // US10 - Registered test types and their configured parameters.
+    auto blood = make_shared<TestType>(L"0001", L"NH001", L"Blood collection",
+        list<shared_ptr<TestTypeParameter>>{
+            make_shared<TestTypeParameter>(rbc),
+            make_shared<TestTypeParameter>(wbc),
+            make_shared<TestTypeParameter>(plt)
+        });
+    auto covid = make_shared<TestType>(L"0002", L"NH002", L"Swab collection",
+        list<shared_ptr<TestTypeParameter>>{make_shared<TestTypeParameter>(cov)});
+
+    ensureSaved(testTypes.save(blood), "Failed to bootstrap blood test type.");
+    ensureSaved(testTypes.save(covid), "Failed to bootstrap swab test type.");
+
+    // US14 - Registered clinical analysis laboratories.
+    ensureSaved(laboratories.addOrUpdate(laboratories.create(
+        ClinicalAnalysisLaboratoryDTO(L"LAB01", L"London - Demo laboratory 1",
+            L"02079460901", L"lab01@example.com", L"08:00", L"18:00"))),
+        "Failed to bootstrap laboratory LAB01.");
+    ensureSaved(laboratories.addOrUpdate(laboratories.create(
+        ClinicalAnalysisLaboratoryDTO(L"LAB02", L"Manchester - Demo laboratory 2",
+            L"02079460902", L"lab02@example.com", L"09:00", L"17:00"))),
+        "Failed to bootstrap laboratory LAB02.");
+
+    // US20 - Registered clients.
+    ensureSaved(clients.addOrUpdate(clients.create(
+        ClientDTO(L"John Doe", L"12345678", L"1234567890", L"1992-04-10",
+            L"Male", L"987654321", L"447700900001", L"john.doe@example.com"))),
+        "Failed to bootstrap first client.");
+    ensureSaved(clients.addOrUpdate(clients.create(
+        ClientDTO(L"Jane Smith", L"87654321", L"0987654321", L"1988-09-15",
+            L"Female", L"123456789", L"447700900002", L"jane.smith@example.com"))),
+        "Failed to bootstrap second client.");
+}
