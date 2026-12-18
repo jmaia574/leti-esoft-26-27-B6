@@ -21,6 +21,8 @@ participant "client:Client" as Client
 participant "testType:TestType" as TestType
 participant "eligibleTestDTOs\n:List<EligibleRegisteredTestDTO>" as DTOs
 participant "eligibleTestDTO:EligibleRegisteredTestDTO" as DTO
+participant "registeredTest:RegisteredTest" as ExistingTest
+participant "existingSample:Sample" as ExistingSample
 participant "barcodeGenerator:BarcodeGenerator" as BarcodeGen
 participant "barcodes:List<wstring>" as Barcodes
 participant "newSamples:List<Sample>" as NewSamples
@@ -142,7 +144,23 @@ Test --> TestService : false
 
 note right of TestService
     numberOfSamples must be positive.
+    employeeId must not be blank.
 end note
+
+TestService -> TestRepo : getAll()
+TestRepo --> TestService : registeredTests
+
+loop for each registered test
+    TestService -> ExistingTest : getSamples()
+    ExistingTest --> TestService : existingSamples
+    loop for each existing sample
+        TestService -> ExistingSample : getBarcode()
+        ExistingSample --> TestService : existingBarcode
+        note right of TestService
+            Add existingBarcode to usedBarcodes.
+        end note
+    end
+end
 
 TestService --> Barcodes** : create()
 
@@ -150,6 +168,10 @@ loop numberOfSamples times
 
     TestService -> BarcodeGen : generateBarcode()
     BarcodeGen --> TestService : barcode
+    note right of TestService
+        Insert barcode into usedBarcodes.
+        Reject the operation if already present.
+    end note
 
     TestService -> Barcodes : push_back(barcode)
     Barcodes --> TestService
