@@ -3,20 +3,23 @@
 #include "domain/shared/StringUtils.h"
 #include <algorithm>
 #include <stdexcept>
+#include <set>
 #include <utility>
 
 RegisteredTestService::RegisteredTestService(
     shared_ptr<ClientRepository> clientRepo,
     shared_ptr<ClinicalAnalysisLaboratoryRepository> labRepo,
     shared_ptr<TestTypeRepository> testTypeRepo,
-    shared_ptr<RegisteredTestRepository> testRepo
+    shared_ptr<RegisteredTestRepository> testRepo,
+    shared_ptr<BarcodeGenerator> barcodeGenerator
 ) : clientRepo(std::move(clientRepo)),
     labRepo(std::move(labRepo)),
     testTypeRepo(std::move(testTypeRepo)),
-    testRepo(std::move(testRepo)) {
+    testRepo(std::move(testRepo)),
+    barcodeGenerator(std::move(barcodeGenerator)) {
     if (!this->clientRepo || !this->labRepo ||
-        !this->testTypeRepo || !this->testRepo) {
-        throw invalid_argument("RegisteredTestService requires all repositories.");
+        !this->testTypeRepo || !this->testRepo || !this->barcodeGenerator) {
+        throw invalid_argument("RegisteredTestService requires all repositories and a barcode generator.");
     }
 }
 
@@ -113,4 +116,78 @@ Result RegisteredTestService::save(shared_ptr<RegisteredTest> test) {
         return Result::NOK(L"Registered test object not provided.");
     }
     return testRepo->save(test);
+}
+
+
+list<shared_ptr<RegisteredTest>> RegisteredTestService::getEligibleTests(
+    const wstring &laboratoryCode
+) {
+    return this->testRepo->findEligibleTests(laboratoryCode);
+}
+
+Result RegisteredTestService::recordSamples(const wstring &testId,
+                                             int numberOfSamples,
+                                             const wstring &employeeId,
+                                             const wstring &laboratoryCode) {
+    shared_ptr<RegisteredTest> test;
+
+    // No persistent state is changed during validation and barcode generation.
+    try {
+        const auto found = this->testRepo->getById(testId);
+        if (!found || !*found) {
+            return Result::NOK(L"Registered test not found.");
+        }
+        test = *found;
+
+        if (!test->belongsToLaboratory(laboratoryCode)) {
+            return Result::NOK(L"The test does not belong to the current laboratory.");
+        }
+        if (test->hasSamples()) {
+            return Result::NOK(L"Samples have already been recorded for this test.");
+        }
+        if (numberOfSamples <= 0) {
+            return Result::NOK(L"The number of samples must be positive.");
+        }
+        if (StringUtils::trim(employeeId).empty()) {
+            return Result::NOK(L"The authenticated employee ID is required.");
+        }
+
+        // Check across the whole repository, not just the current laboratory.
+        set<wstring> usedBarcodes;
+        for (const auto &registeredTest : this->testRepo->getAll()) {
+            for (const auto &sample : registeredTest->getSamples()) {
+                usedBarcodes.insert(sample.getBarcode());
+            }
+        }
+
+        list<wstring> barcodes;
+        for (int i = 0; i < numberOfSamples; ++i) {
+            const wstring barcode = this->barcodeGenerator->generateBarcode();
+            if (!usedBarcodes.insert(barcode).second) {
+                return Result::NOK(L"Duplicate sample barcode generated.");
+            }
+            barcodes.push_back(barcode);
+        }
+
+        // RegisteredTest creates the entire collection before committing it.
+        const Result recorded = test->recordSamples(barcodes, employeeId);
+        if (recorded.isNOK()) {
+            return recorded;
+        }
+    } catch (...) {
+        return Result::NOK(L"Sample validation, barcode generation or creation failed.");
+    }
+
+    // Only roll back after a successful association of the new samples.
+    // The memory repository shares this very same RegisteredTest instance.
+    try {
+        Result saved = this->testRepo->save(test);
+        if (saved.isNOK()) {
+            test->rollbackRecordedSamples();
+        }
+        return saved;
+    } catch (...) {
+        test->rollbackRecordedSamples();
+        return Result::NOK(L"Sample persistence failed.");
+    }
 }

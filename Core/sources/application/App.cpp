@@ -5,8 +5,9 @@
 #include "application/ConfigFileReader.h"
 #include "domain/shared/StringUtils.h"
 #include "infrastructure/memory/MemoryRepositoryFactory.h"
+#include "infrastructure/barcode/SimulatedBarcodeGenerator.h"
 
-App::App() {
+App::App() : barcodeGenerator(make_shared<SimulatedBarcodeGenerator>()) {
     ConfigFileReader reader;
     ConfigObject cfg = reader.read_config("config.ini");
     this->repoFactory = this->createRepositoryFactory(cfg.persistenceMode);
@@ -49,6 +50,7 @@ shared_ptr<RegisteredTestService> App::getRegisteredTestService() {
         this->repoFactory->getClientRepository(),
         this->repoFactory->getClinicalAnalysisLaboratoryRepository(),
         this->repoFactory->getTestTypeRepository(),
-        this->repoFactory->getRegisteredTestRepository()
+        this->repoFactory->getRegisteredTestRepository(),
+        this->barcodeGenerator
     );
 }

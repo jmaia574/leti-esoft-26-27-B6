@@ -5,6 +5,7 @@
 #include <memory>
 #include <string>
 #include "domain/dto/RegisteredTestDTO.h"
+#include "domain/dto/EligibleRegisteredTestDTO.h"
 #include "domain/model/RegisteredTest.h"
 
 using namespace std;
@@ -18,6 +19,10 @@ public:
         const shared_ptr<ClinicalAnalysisLaboratory> &laboratory,
         const shared_ptr<TestType> &testType,
         const list<shared_ptr<TestTypeParameter>> &selectedParameters
+    );
+
+    static EligibleRegisteredTestDTO toDTO(
+        const shared_ptr<RegisteredTest> &test
     );
 };
 

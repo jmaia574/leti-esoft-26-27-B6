@@ -62,3 +62,11 @@ void Bootstrap::load(ParameterRepository &parameters,
             L"Female", L"123456789", L"447700900002", L"jane.smith@example.com"))),
         "Failed to bootstrap second client.");
 }
+
+void Bootstrap::loadEmployees(EmployeeRepository &employees) {
+    // The simulated MLT-LAB01 and MLT-LAB02 sessions refer to this employee.
+    if (!employees.add(Employee(L"MLT01", L"Alex Morgan",
+                                L"MEDICAL_LAB_TECHNICIAN"))) {
+        throw std::runtime_error("Failed to bootstrap medical lab technician.");
+    }
+}

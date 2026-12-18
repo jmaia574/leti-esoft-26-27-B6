@@ -7,6 +7,13 @@ title US40 - Record samples\nSequence Diagram (SD)
 actor "Medical Lab Technician" as Technician
 participant ":RecordSamplesView" as View
 participant ":RecordSamplesController" as Ctrl
+
+participant App
+participant "app:App" as AppInstance
+participant "testService\n:RegisteredTestService" as TestService
+participant "factory\n:RepositoryFactory" as Factory
+participant "testRepo\n:RegisteredTestRepository" as TestRepo
+
 participant RegisteredTestMapper as TestMapper
 participant "test:RegisteredTest" as Test
 participant "id:RegisteredTestId" as TestId

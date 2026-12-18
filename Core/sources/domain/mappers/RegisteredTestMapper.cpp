@@ -1,4 +1,5 @@
 #include "domain/mappers/RegisteredTestMapper.h"
+#include <stdexcept>
 
 shared_ptr<RegisteredTest> RegisteredTestMapper::toModel(
     const wstring &testId,
@@ -16,5 +17,27 @@ shared_ptr<RegisteredTest> RegisteredTestMapper::toModel(
         selectedParameters,
         dto.prescriptionDate,
         dto.sampleCollectionDate
+    );
+}
+
+EligibleRegisteredTestDTO RegisteredTestMapper::toDTO(
+    const shared_ptr<RegisteredTest> &test
+) {
+    if (!test) {
+        throw invalid_argument("Registered test cannot be null.");
+    }
+
+    const auto id = test->getId();
+    const auto testId = id->getValue();
+
+    const auto client = test->getClient();
+    const auto clientName = client->getName();
+    const auto citizenCardNumber = client->getCitizenCardNumber();
+
+    const auto testType = test->getTestType();
+    const auto testTypeDescription = testType->getCollectionMethodDescription();
+
+    return EligibleRegisteredTestDTO(
+        testId, clientName, citizenCardNumber, testTypeDescription
     );
 }

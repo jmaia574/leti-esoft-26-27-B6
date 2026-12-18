@@ -9,6 +9,7 @@
 // US20 - Register Client
 // US21 - Register Test
 // US30 - Update Client Personal Data
+// US40 - Record Samples
 // LETI-ESOFT 2026/2027 - Team B6
 //
 
@@ -32,6 +33,7 @@
 #include "views/RegisterClientView.h"
 #include "views/RegisterTestView.h"
 #include "views/UpdateClientDataView.h"
+#include "views/RecordSamplesView.h"
 
 // =====================================================
 // Shared Console Utilities
@@ -376,6 +378,55 @@ void showClientMenu() {
 }
 
 // =====================================================
+// US40 - Medical Lab Technician Menu
+// =====================================================
+
+void showMedicalLabTechnicianMenu() {
+    std::wstring option;
+    std::wstring userToken;
+    std::wstring laboratoryCode;
+
+    // Choose a fixed simulated session, not editable registration data.
+    do {
+        std::wcout << L"\n===== MEDICAL LAB TECHNICIAN AUTHENTICATION (SIMULATED) =====\n";
+        std::wcout << L"1 - LAB01 - London\n";
+        std::wcout << L"2 - LAB02 - Manchester\n";
+        std::wcout << L"0 - Return\n";
+        std::wcout << L"Choose an option: ";
+        if (!std::getline(std::wcin, option)) return;
+        option = StringUtils::trim(option);
+
+        if (option == L"0") return;
+        if (option == L"1") {
+            userToken = L"MLT-LAB01";
+            laboratoryCode = L"LAB01";
+        } else if (option == L"2") {
+            userToken = L"MLT-LAB02";
+            laboratoryCode = L"LAB02";
+        } else {
+            std::wcout << L"Invalid option.\n";
+        }
+    } while (userToken.empty());
+
+    do {
+        std::wcout << L"\n===== MEDICAL LAB TECHNICIAN MENU =====\n";
+        std::wcout << L"Current laboratory: " << laboratoryCode << L"\n";
+        std::wcout << L"1 - Record Samples (US40)\n";
+        std::wcout << L"0 - Return\n";
+        std::wcout << L"Choose an option: ";
+        if (!std::getline(std::wcin, option)) return;
+        option = StringUtils::trim(option);
+
+        if (option == L"1") {
+            RecordSamplesView view(userToken);
+            view.show();
+        } else if (option != L"0") {
+            std::wcout << L"Invalid option.\n";
+        }
+    } while (option != L"0");
+}
+
+// =====================================================
 // Main Application
 // =====================================================
 
@@ -412,6 +463,7 @@ int main() {
         auto laboratories = app.getClinicalAnalysisLaboratoryService();
         auto testTypes = app.getTestTypeService();
         Bootstrap::load(parameterRepository, *clients, *laboratories, *testTypes);
+        Bootstrap::loadEmployees(employeeRepository);
     } catch (const std::exception &exception) {
         std::cerr << "Application initialization failed: " << exception.what() << '\n';
         return 1;
@@ -434,6 +486,9 @@ int main() {
 
         std::wcout
             << L"3 - Client (US30)\n";
+
+        std::wcout
+            << L"4 - Medical Lab Technician (US40)\n";
 
         std::wcout << L"0 - Exit\n";
         std::wcout << L"Choose an option: ";
@@ -459,6 +514,10 @@ int main() {
         } else if (option == L"3") {
 
             showClientMenu();
+
+        } else if (option == L"4") {
+
+            showMedicalLabTechnicianMenu();
 
         } else if (option == L"0") {
 

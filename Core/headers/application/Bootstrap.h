@@ -2,6 +2,7 @@
 #define LETI_ESOFT_26_27_B6_BOOTSTRAP_H
 
 #include "domain/parameter/ParameterRepository.h"
+#include "domain/employee/EmployeeRepository.h"
 #include "domain/services/ClientService.h"
 #include "domain/services/ClinicalAnalysisLaboratoryService.h"
 #include "domain/services/TestTypeService.h"
@@ -13,6 +14,8 @@ public:
                      ClientService &clients,
                      ClinicalAnalysisLaboratoryService &laboratories,
                      TestTypeService &testTypes);
+
+    static void loadEmployees(EmployeeRepository &employees);
 };
 
 #endif // LETI_ESOFT_26_27_B6_BOOTSTRAP_H

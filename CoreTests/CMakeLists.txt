@@ -42,6 +42,12 @@ add_executable(CoreTests
         # US21 - Register Test
         domain/services/RegisteredTestServiceTests.cpp
         controllers/ui/RegisterTestControllerTests.cpp
+
+        # US40 - Record Samples
+        domain/model/RegisteredTestSamplesTests.cpp
+        infrastructure/barcode/SimulatedBarcodeGeneratorTests.cpp
+        domain/services/RecordSamplesServiceTests.cpp
+        controllers/ui/RecordSamplesControllerTests.cpp
 )
 
 target_link_libraries(CoreTests Core)

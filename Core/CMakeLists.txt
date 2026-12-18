@@ -106,6 +106,7 @@ add_library(Core
         sources/domain/model/RegisteredTest.cpp
         headers/domain/repositories/RegisteredTestRepository.h
         headers/infrastructure/memory/MemoryRegisteredTestRepository.h
+        sources/infrastructure/memory/MemoryRegisteredTestRepository.cpp
         headers/domain/dto/TestTypeDTO.h
         headers/domain/dto/TestTypeParameterDTO.h
         headers/domain/dto/RegisteredTestDTO.h
@@ -140,6 +141,12 @@ add_library(Core
         # =====================================================
         headers/domain/model/Sample.h
         sources/domain/model/Sample.cpp
+        headers/domain/services/BarcodeGenerator.h
+        headers/infrastructure/barcode/SimulatedBarcodeGenerator.h
+        sources/infrastructure/barcode/SimulatedBarcodeGenerator.cpp
+        headers/domain/dto/EligibleRegisteredTestDTO.h
+        headers/controllers/ui/RecordSamplesController.h
+        sources/controllers/ui/RecordSamplesController.cpp
 )
 
 # Make Core headers available to this library and its consumers
