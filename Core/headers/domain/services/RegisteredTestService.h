@@ -29,6 +29,14 @@ private:
 
     wstring generateTestId();
 
+    list<shared_ptr<RegisteredTest>> filterCompleted(
+        const list<shared_ptr<RegisteredTest>> &tests
+    ) const;
+
+    list<shared_ptr<RegisteredTest>> sortByCollectionDateDesc(
+        list<shared_ptr<RegisteredTest>> tests
+    ) const;
+
 public:
     RegisteredTestService(
         shared_ptr<ClientRepository> clientRepo,
@@ -41,6 +49,15 @@ public:
 
     virtual shared_ptr<RegisteredTest> create(const RegisteredTestDTO &dto);
     virtual Result save(shared_ptr<RegisteredTest> test);
+
+    virtual list<shared_ptr<RegisteredTest>> getCompletedTestsByClient(
+        const wstring &citizenCardNumber
+    );
+
+    virtual shared_ptr<RegisteredTest> getCompletedTestById(
+        const wstring &citizenCardNumber,
+        const wstring &testId
+    );
 };
 
 #endif // LETI_ESOFT_26_27_B6_REGISTEREDTESTSERVICE_H

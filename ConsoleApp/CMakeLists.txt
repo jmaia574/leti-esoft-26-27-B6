@@ -46,6 +46,12 @@ add_executable(ConsoleApp
         sources/views/UpdateClientDataView.cpp
 
         # =====================================================
+        # US31 - View Test History and Results
+        # =====================================================
+        headers/views/ViewTestHistoryView.h
+        sources/views/ViewTestHistoryView.cpp
+
+        # =====================================================
         # US60 - Make Diagnosis and Write Report
         # =====================================================
         headers/views/CreateDiagnosisReportView.h
