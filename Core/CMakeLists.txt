@@ -106,6 +106,7 @@ add_library(Core
         sources/domain/model/RegisteredTest.cpp
         headers/domain/repositories/RegisteredTestRepository.h
         headers/infrastructure/memory/MemoryRegisteredTestRepository.h
+        sources/infrastructure/memory/MemoryRegisteredTestRepository.cpp
         headers/domain/dto/TestTypeDTO.h
         headers/domain/dto/TestTypeParameterDTO.h
         headers/domain/dto/RegisteredTestDTO.h
@@ -113,8 +114,8 @@ add_library(Core
         sources/domain/mappers/TestTypeMapper.cpp
         headers/domain/mappers/TestTypeParameterMapper.h
         sources/domain/mappers/TestTypeParameterMapper.cpp
-        sources/domain/mappers/RegisteredTestMapper.cpp
         headers/domain/mappers/RegisteredTestMapper.h
+        sources/domain/mappers/RegisteredTestMapper.cpp
         headers/domain/services/TestTypeService.h
         sources/domain/services/TestTypeService.cpp
         headers/domain/services/RegisteredTestService.h
@@ -122,24 +123,38 @@ add_library(Core
         headers/controllers/ui/RegisterTestController.h
         sources/controllers/ui/RegisterTestController.cpp
 
-
         # =====================================================
         # US30 - Update Client Personal Data
         # =====================================================
         headers/controllers/ui/UpdateClientDataController.h
         sources/controllers/ui/UpdateClientDataController.cpp
-        headers/domain/model/Diagnosis.h
-        sources/domain/model/Diagnosis.cpp
-        headers/domain/model/Report.h
-        sources/domain/model/Report.cpp
-        headers/domain/model/ParameterResult.h
-        sources/domain/model/ParameterResult.cpp
 
         # =====================================================
         # US40 - Record Samples
         # =====================================================
         headers/domain/model/Sample.h
         sources/domain/model/Sample.cpp
+
+        # =====================================================
+        # US60 - Make Diagnosis and Write Report
+        # =====================================================
+        headers/domain/model/Diagnosis.h
+        sources/domain/model/Diagnosis.cpp
+        headers/domain/model/Report.h
+        sources/domain/model/Report.cpp
+        headers/domain/model/ParameterResult.h
+        sources/domain/model/ParameterResult.cpp
+        headers/domain/dto/TestForDiagnosisDTO.h
+        headers/domain/dto/ReportDTO.h
+        headers/domain/mappers/DiagnosisReportMapper.h
+        sources/domain/mappers/DiagnosisReportMapper.cpp
+        headers/domain/services/NotificationService.h
+        headers/infrastructure/notification/SimulatedNotificationService.h
+        sources/infrastructure/notification/SimulatedNotificationService.cpp
+        headers/domain/services/DiagnosisReportService.h
+        sources/domain/services/DiagnosisReportService.cpp
+        headers/controllers/ui/CreateDiagnosisReportController.h
+        sources/controllers/ui/CreateDiagnosisReportController.cpp
 )
 
 # Make Core headers available to this library and its consumers
