@@ -2,20 +2,18 @@
 title US20 - Register a Client\nClass Diagram (CD)
 
 hide circle
-skinparam classAttributeIconSize 0
 skinparam backgroundColor #FFFFFF
 skinparam shadowing false
+skinparam classAttributeIconSize 0
 
 class RegisterClientView {
-    + RegisterClientView(userToken : wstring)
+    + RegisterClientView()
     # renderBody() : int
 }
 
 class RegisterClientController {
-    + RegisterClientController(userToken : wstring)
-    + createClient(dto : ClientDTO) : void
-    + saveCreatedClient() : Result
-    # ensureUserHasRole(role : wstring) : bool
+    + RegisterClientController()
+    + registerClient(dto : ClientDTO) : Result
 }
 
 class ClientDTO {
@@ -27,84 +25,73 @@ class ClientDTO {
     + taxIdentificationNumber : wstring
     + phoneNumber : wstring
     + email : wstring
+    + ClientDTO(name : wstring, citizenCardNumber : wstring, nhsNumber : wstring, birthDate : wstring, sex : wstring, taxIdentificationNumber : wstring, phoneNumber : wstring, email : wstring)
 }
 
 class App {
     - App()
-    - createRepositoryFactory(persistenceMode : wstring) : RepositoryFactory
-    + {static} getInstance() : App
-    + getClientService() : ClientService
+    + {static} getInstance() : App&
+    + getClientService() : shared_ptr<ClientService>
 }
 
 interface RepositoryFactory <<interface>> {
-    + getClientRepository() : ClientRepository
+    + {abstract} getClientRepository() : shared_ptr<ClientRepository>
 }
 
 class ClientService {
-    + ClientService(repo : ClientRepository)
-    + create(dto : ClientDTO) : Client
-    + addOrUpdate(obj : Client) : Result
-    - validate(obj : Client) : Result
+    + ClientService(repo : shared_ptr<ClientRepository>)
+    + create(dto : ClientDTO) : shared_ptr<Client>
+    + addOrUpdate(obj : shared_ptr<Client>) : Result
+    - validate(obj : shared_ptr<Client>) : Result
 }
 
 class ClientMapper {
-    + {static} toModel(dto : ClientDTO) : Client
+    + {static} toModel(dto : ClientDTO) : shared_ptr<Client>
 }
 
 interface ClientRepository <<interface>> {
-    + save(obj : Client) : Result
-    + getById(citizenCardNumber : wstring) : optional<Client>
-    + getByNhsNumber(nhsNumber : wstring) : optional<Client>
-    + getByTaxIdentificationNumber(tif : wstring) : optional<Client>
+    + {abstract} getById(citizenCardNumber : wstring) : optional<shared_ptr<Client>>
+    + {abstract} getByNhsNumber(nhsNumber : wstring) : optional<shared_ptr<Client>>
+    + {abstract} getByTaxIdentificationNumber(tif : wstring) : optional<shared_ptr<Client>>
+    + {abstract} save(obj : shared_ptr<Client>) : Result
 }
 
 class Client {
     - name : wstring
+    - citizenCardNumber : wstring
     - nhsNumber : wstring
     - birthDate : wstring
     - sex : wstring
     - taxIdentificationNumber : wstring
     - phoneNumber : wstring
     - email : wstring
-    + Client(name, citizenCardNumber, nhsNumber, birthDate, sex, tif, phoneNumber, email)
-    - validate(name, nhsNumber, birthDate, sex, tif, phoneNumber, email) : void
+    + Client(name : wstring, citizenCardNumber : wstring, nhsNumber : wstring, birthDate : wstring, sex : wstring, taxIdentificationNumber : wstring, phoneNumber : wstring, email : wstring)
+    - validate(name : wstring, nhsNumber : wstring, birthDate : wstring, sex : wstring, taxIdentificationNumber : wstring, phoneNumber : wstring, email : wstring) : void
     + getCitizenCardNumber() : wstring
     + getNhsNumber() : wstring
     + getTaxIdentificationNumber() : wstring
-    + hasCitizenCardNumber(citizenCardNumber : wstring) : bool
-    + hasNhsNumber(nhsNumber : wstring) : bool
-    + hasTaxIdentificationNumber(tif : wstring) : bool
 }
 
-class ClientId {
-    - value : wstring
-    + ClientId(value : wstring)
-    + getValue() : wstring
-    + {static} isValidCitizenCardNumber(value : wstring) : bool
-}
-
-RegisterClientView "1" --> "1" RegisterClientController : uses
+RegisterClientView "1" *--> "1" RegisterClientController
 RegisterClientView ..> ClientDTO : creates
 
-RegisterClientController ..> App : uses
-RegisterClientController "1" --> "0..1" ClientService : uses
-RegisterClientController ..> ClientDTO : uses
-RegisterClientController "1" --> "0..1" Client : holds
+RegisterClientController ..> App
+RegisterClientController "0..*" --> "0..1" ClientService
+RegisterClientController ..> ClientDTO
+RegisterClientController ..> Client
 
-App "1" --> "1" App : instance
-App "1" --> "1" RepositoryFactory : uses
+App "1" --> "1" RepositoryFactory
 App ..> ClientService : creates
 
-RepositoryFactory ..> ClientRepository : uses
+RepositoryFactory ..> ClientRepository
 
-ClientService "1" --> "1" ClientRepository : uses
-ClientService ..> ClientMapper : uses
-ClientService ..> ClientDTO : uses
-ClientService ..> Client : uses
+ClientService "0..*" --> "1" ClientRepository
+ClientService ..> ClientDTO
+ClientService ..> ClientMapper
+ClientService ..> Client
 
-ClientMapper ..> ClientDTO : uses
+ClientMapper ..> ClientDTO
 ClientMapper ..> Client : creates
 
-ClientRepository "1" --> "0..*" Client : records
-Client "1" --> "1" ClientId : id
+ClientRepository "1" --> "0..*" Client : stores
 @enduml

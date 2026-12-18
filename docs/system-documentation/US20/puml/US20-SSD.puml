@@ -11,7 +11,6 @@ skinparam ActorBorderColor #334155
 skinparam ArrowColor #475569
 
 autoactivate on
-autonumber
 
 actor "Laboratory\nReceptionist" as Receptionist
 participant "UKLabsMS" as System
@@ -22,9 +21,6 @@ Receptionist -> System : asks to register a new client
 System --> Receptionist : requests data (name, citizenCardNumber, nhsNumber,\nbirthDate, sex, taxIdentificationNumber, phoneNumber, email)
 
 Receptionist -> System : types requested data
-System --> Receptionist : shows all data and requests confirmation
-
-Receptionist -> System : confirms the data
 System --> Receptionist : informs operation success
 deactivate Receptionist
 @enduml
