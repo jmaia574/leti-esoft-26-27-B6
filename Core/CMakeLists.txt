@@ -138,6 +138,12 @@ add_library(Core
         # =====================================================
         headers/domain/model/Sample.h
         sources/domain/model/Sample.cpp
+        headers/domain/services/BarcodeGenerator.h
+        headers/infrastructure/barcode/SimulatedBarcodeGenerator.h
+        sources/infrastructure/barcode/SimulatedBarcodeGenerator.cpp
+        headers/domain/dto/EligibleRegisteredTestDTO.h
+        headers/controllers/ui/RecordSamplesController.h
+        sources/controllers/ui/RecordSamplesController.cpp
 
         # =====================================================
         # US60 - Make Diagnosis and Write Report

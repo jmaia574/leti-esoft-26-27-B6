@@ -105,12 +105,16 @@ class TestTypeService {
 }
 
 class RegisteredTestService {
-    + RegisteredTestService(shared_ptr<ClientRepository> clientRepo, shared_ptr<ClinicalAnalysisLaboratoryRepository> labRepo, shared_ptr<TestTypeRepository> testTypeRepo, shared_ptr<RegisteredTestRepository> testRepo)
+    + RegisteredTestService(shared_ptr<ClientRepository> clientRepo, shared_ptr<ClinicalAnalysisLaboratoryRepository> labRepo, shared_ptr<TestTypeRepository> testTypeRepo, shared_ptr<RegisteredTestRepository> testRepo, shared_ptr<BarcodeGenerator> barcodeGenerator)
     + create(RegisteredTestDTO dto): shared_ptr<RegisteredTest>
     + save(shared_ptr<RegisteredTest> test): Result
     - resolveParameters(list<shared_ptr<TestTypeParameter>> testTypeParameters, list<wstring> parameterIDs): list<shared_ptr<TestTypeParameter>>
     - validateDates(wstring prescriptionDate, wstring sampleCollectionDate): bool
     - generateTestId(): wstring
+}
+
+interface BarcodeGenerator {
+    + generateBarcode(): wstring
 }
 
 ' Repository interfaces
@@ -142,7 +146,9 @@ interface RegisteredTestRepository {
 
 interface "Repository<TestType, TestTypeId>" as GenericTestTypeRepository
 
-interface "Repository<RegisteredTest, RegisteredTestId>" as GenericRegisteredTestRepository
+interface "Repository<RegisteredTest, RegisteredTestId>" as GenericRegisteredTestRepository {
+    + getById(shared_ptr<RegisteredTestId> id): optional<shared_ptr<RegisteredTest>>
+}
 
 TestTypeRepository --|> GenericTestTypeRepository
 RegisteredTestRepository --|> GenericRegisteredTestRepository
@@ -236,6 +242,7 @@ RegisterTestController ..> TestTypeParameterMapper
 ' Application and Factory
 
 App --> "1" RepositoryFactory : uses
+App --> "1" BarcodeGenerator : barcodeGenerator
 
 App ..> ClientService : creates
 App ..> ClinicalAnalysisLaboratoryService : creates
@@ -257,6 +264,7 @@ RegisteredTestService --> "1" ClientRepository
 RegisteredTestService --> "1" ClinicalAnalysisLaboratoryRepository
 RegisteredTestService --> "1" TestTypeRepository
 RegisteredTestService --> "1" RegisteredTestRepository
+RegisteredTestService --> "1" BarcodeGenerator : barcodeGenerator
 
 RegisteredTestService ..> RegisteredTestMapper
 RegisteredTestService ..> RegisteredTestDTO

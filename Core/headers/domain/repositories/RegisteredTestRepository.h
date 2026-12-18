@@ -25,6 +25,19 @@ public:
         return this->getById(make_shared<RegisteredTestId>(testId));
     }
 
+    virtual list<shared_ptr<RegisteredTest>> findEligibleTests(
+        const wstring &laboratoryCode
+    ) {
+        list<shared_ptr<RegisteredTest>> eligibleTests;
+        for (const auto &test : this->getAll()) {
+            if (test && test->belongsToLaboratory(laboratoryCode)
+                     && !test->hasSamples()) {
+                eligibleTests.push_back(test);
+            }
+        }
+        return eligibleTests;
+    }
+
     virtual list<shared_ptr<RegisteredTest>> getPendingDiagnosis() {
         list<shared_ptr<RegisteredTest>> pending;
         for (const auto &test : this->getAll()) {

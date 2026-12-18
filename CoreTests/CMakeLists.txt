@@ -42,6 +42,11 @@ add_executable(CoreTests
         domain/services/RegisteredTestServiceTests.cpp
         controllers/ui/RegisterTestControllerTests.cpp
 
+        # US40 - Record Samples
+        domain/model/RegisteredTestSamplesTests.cpp
+        infrastructure/barcode/SimulatedBarcodeGeneratorTests.cpp
+        domain/services/RecordSamplesServiceTests.cpp
+        controllers/ui/RecordSamplesControllerTests.cpp
         # US60 - Make Diagnosis and Write Report
         domain/repositories/RegisteredTestRepositoryMock.h
         domain/services/NotificationServiceMock.h

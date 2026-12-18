@@ -10,6 +10,19 @@ MemoryRegisteredTestRepository::getById(const wstring &testId) {
     return nullopt;
 }
 
+list<shared_ptr<RegisteredTest>> MemoryRegisteredTestRepository::findEligibleTests(
+    const wstring &laboratoryCode
+) {
+    list<shared_ptr<RegisteredTest>> eligibleTests;
+
+    for (const auto &test : this->container) {
+        if (test->belongsToLaboratory(laboratoryCode) && !test->hasSamples()) {
+            eligibleTests.push_back(test);
+        }
+    }
+
+    return eligibleTests;
+}
 list<shared_ptr<RegisteredTest>>
 MemoryRegisteredTestRepository::getPendingDiagnosis() {
     list<shared_ptr<RegisteredTest>> pending;

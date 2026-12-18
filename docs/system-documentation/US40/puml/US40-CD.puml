@@ -89,6 +89,7 @@ interface RegisteredTestRepository {
 interface "Repository<RegisteredTest, RegisteredTestId>" as GenericRegisteredTestRepository {
     + getById(shared_ptr<RegisteredTestId> id): optional<shared_ptr<RegisteredTest>>
     + save(shared_ptr<RegisteredTest> test): Result
+    + getAll(): list<shared_ptr<RegisteredTest>>
 }
 
 ' Domain
@@ -99,6 +100,7 @@ class RegisteredTest {
     + getTestType(): shared_ptr<TestType>
     + belongsToLaboratory(wstring laboratoryCode): bool
     + hasSamples(): bool
+    + getSamples(): const list<Sample>&
     + recordSamples(list<wstring> barcodes, wstring employeeId): Result
     + rollbackRecordedSamples(): void
 }
@@ -149,7 +151,7 @@ class Result {
 ' UI / controller
 BaseAuthView --|> BaseView
 RecordSamplesView --|> BaseAuthView
-RecordSamplesView "1" *-- "1" RecordSamplesController : ctrl
+RecordSamplesView ..> RecordSamplesController : creates
 RecordSamplesView ..> EligibleRegisteredTestDTO
 RecordSamplesController --|> AuthController
 RecordSamplesController --> "0..1" RegisteredTestService : testService
@@ -174,6 +176,7 @@ RegisteredTestService --> "1" TestTypeRepository : testTypeRepo
 RegisteredTestService --> "1" RegisteredTestRepository : testRepo
 RegisteredTestService --> "1" BarcodeGenerator : barcodeGenerator
 RegisteredTestService ..> RegisteredTest
+RegisteredTestService ..> Sample : checks barcode
 RegisteredTestService ..> Result
 RegisteredTestRepository --|> GenericRegisteredTestRepository
 RegisteredTestRepository --> "0..*" RegisteredTest : records

@@ -21,6 +21,7 @@ public:
 
     optional<shared_ptr<RegisteredTest>> getById(const wstring &testId) override;
 
+    list<shared_ptr<RegisteredTest>> findEligibleTests(const wstring &laboratoryCode) override;
     list<shared_ptr<RegisteredTest>> getPendingDiagnosis() override;
 
     list<shared_ptr<RegisteredTest>> getByClientCitizenCardNumber(

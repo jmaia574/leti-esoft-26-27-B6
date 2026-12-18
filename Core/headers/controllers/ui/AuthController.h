@@ -13,6 +13,9 @@ protected:
 
     bool ensureUserHasRole(const wstring &role) const;
 
+    wstring getAuthenticatedEmployeeId() const;
+    wstring getCurrentLaboratoryCode() const;
+
 public:
     explicit AuthController(const wstring &userToken);
     virtual ~AuthController() = default;

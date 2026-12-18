@@ -46,6 +46,10 @@ add_executable(ConsoleApp
         sources/views/UpdateClientDataView.cpp
 
         # =====================================================
+        # US40 - Record Samples
+        # =====================================================
+        headers/views/RecordSamplesView.h
+        sources/views/RecordSamplesView.cpp
         # US31 - View Test History and Results
         # =====================================================
         headers/views/ViewTestHistoryView.h

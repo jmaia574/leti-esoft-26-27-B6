@@ -20,6 +20,7 @@ using namespace std;
 class App {
 private:
     shared_ptr<RepositoryFactory> repoFactory;
+    shared_ptr<BarcodeGenerator> barcodeGenerator;
     shared_ptr<NotificationService> notificationService;
 
     App();

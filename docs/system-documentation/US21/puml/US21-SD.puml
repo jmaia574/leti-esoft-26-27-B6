@@ -180,7 +180,11 @@ Factory --> AppInstance : testTypeRepo
 AppInstance -> Factory : getRegisteredTestRepository()
 Factory --> AppInstance : testRepo
 
-AppInstance --> TestService** : create(clientRepo, labRepo,\ntestTypeRepo, testRepo)
+note right of AppInstance
+    Reuses its shared BarcodeGenerator instance.
+end note
+
+AppInstance --> TestService** : create(clientRepo, labRepo,\ntestTypeRepo, testRepo, barcodeGenerator)
 
 AppInstance --> Ctrl : testService
 
@@ -205,6 +209,10 @@ TestService -> TestService : validateDates(dto.prescriptionDate,\ndto.sampleColl
 TestService --> TestService : true
 
 TestService -> TestService : generateTestId()
+loop until an unused candidate is found
+    TestService -> TestRepo : getById(id)
+    TestRepo --> TestService : optional registered test
+end
 TestService --> TestService : testId
 
 TestService -> TestMapper : toModel(testId, dto, client, laboratory,\ntestType, selectedParameters)

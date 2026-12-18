@@ -4,10 +4,12 @@
 #include "gmock/gmock.h"
 #include "domain/services/RegisteredTestService.h"
 #include "infrastructure/memory/MemoryRepositoryFactory.h"
+#include "infrastructure/barcode/SimulatedBarcodeGenerator.h"
 
 class RegisteredTestServiceFixture : public ::testing::Test {
 protected:
     MemoryRepositoryFactory factory;
+    shared_ptr<BarcodeGenerator> barcodeGenerator = make_shared<SimulatedBarcodeGenerator>();
     shared_ptr<RegisteredTestRepository> repo;
     shared_ptr<RegisteredTestService> service;
     shared_ptr<Client> client;
@@ -36,7 +38,7 @@ protected:
         ASSERT_TRUE(factory.getTestTypeRepository()->save(testType).isOK());
         ASSERT_TRUE(factory.getTestTypeRepository()->save(swab).isOK());
         service = make_shared<RegisteredTestService>(factory.getClientRepository(),
-            factory.getClinicalAnalysisLaboratoryRepository(), factory.getTestTypeRepository(), repo);
+            factory.getClinicalAnalysisLaboratoryRepository(), factory.getTestTypeRepository(), repo, barcodeGenerator);
     }
 
     RegisteredTestDTO validDto() const {
@@ -129,7 +131,7 @@ TEST_F(RegisteredTestServiceFixture, GeneratesDifferentIdsForSavedTests) {
     auto first = service->create(validDto());
     ASSERT_TRUE(service->save(first).isOK());
     RegisteredTestService anotherService(factory.getClientRepository(),
-        factory.getClinicalAnalysisLaboratoryRepository(), factory.getTestTypeRepository(), repo);
+        factory.getClinicalAnalysisLaboratoryRepository(), factory.getTestTypeRepository(), repo, barcodeGenerator);
     auto second = anotherService.create(validDto());
     ASSERT_NE(second->getTestId(), first->getTestId());
     ASSERT_TRUE(anotherService.save(second).isOK());
@@ -143,6 +145,8 @@ public:
     MOCK_METHOD(Result, remove, (shared_ptr<RegisteredTest>), (override));
     MOCK_METHOD(list<shared_ptr<RegisteredTest>>, getAll, (), (override));
     MOCK_METHOD(optional<shared_ptr<RegisteredTest>>, getById, (shared_ptr<RegisteredTestId>), (override));
+    MOCK_METHOD(optional<shared_ptr<RegisteredTest>>, getById, (const wstring &), (override));
+    MOCK_METHOD(list<shared_ptr<RegisteredTest>>, findEligibleTests, (const wstring &), (override));
     MOCK_METHOD(bool, isEmpty, (), (override));
     MOCK_METHOD(long, count, (), (override));
 };
@@ -152,8 +156,8 @@ public:
 TEST_F(RegisteredTestServiceFixture, DelegatesSaveAndPropagatesRepositoryFailure) {
     auto mock = make_shared<::testing::StrictMock<RegisteredTestRepositoryMock>>();
     RegisteredTestService mockedService(factory.getClientRepository(),
-        factory.getClinicalAnalysisLaboratoryRepository(), factory.getTestTypeRepository(), mock);
-    EXPECT_CALL(*mock, getById(::testing::_)).WillOnce(::testing::Return(nullopt));
+        factory.getClinicalAnalysisLaboratoryRepository(), factory.getTestTypeRepository(), mock, barcodeGenerator);
+    EXPECT_CALL(*mock, getById(::testing::A<shared_ptr<RegisteredTestId>>())).WillOnce(::testing::Return(nullopt));
     EXPECT_CALL(*mock, save(::testing::_)).Times(0);
     auto test = mockedService.create(validDto());
     ASSERT_NE(test, nullptr);
