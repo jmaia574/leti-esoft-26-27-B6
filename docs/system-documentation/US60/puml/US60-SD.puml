@@ -1,0 +1,287 @@
+@startuml
+title US60 - Make Diagnosis and Write Report\nSequence Diagram (SD)
+
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+skinparam ParticipantBorderColor #2563EB
+skinparam ParticipantBackgroundColor #EFF6FF
+skinparam ActorBorderColor #334155
+skinparam ArrowColor #475569
+
+autonumber
+
+actor "Specialist Doctor" as Doctor
+participant ":CreateDiagnosisReportView" as View
+participant "App" as AppClass
+participant "app:App" as App
+participant ":RepositoryFactory" as Factory
+participant ":RegisteredTestRepository" as Repo
+participant "DiagnosisReportMapper" as Mapper
+participant "test:RegisteredTest" as Test
+participant "client:Client" as DomainClient
+participant "paramResult:ParameterResult" as ParamResult
+participant ":NotificationService" as NotifService
+
+activate Doctor
+
+' =====================================================
+' 1. LIST TESTS PENDING DIAGNOSIS
+' =====================================================
+
+Doctor -> View : asks to make a diagnosis and write a report
+activate View
+
+create participant ":CreateDiagnosisReportController" as Ctrl
+View -->> Ctrl : CreateDiagnosisReportController()
+
+View -> Ctrl : getTestsPendingDiagnosis()
+activate Ctrl
+
+Ctrl -> AppClass : getInstance()
+activate AppClass
+AppClass --> Ctrl : app
+deactivate AppClass
+
+Ctrl -> App : getDiagnosisReportService()
+activate App
+App -> Factory : getRegisteredTestRepository()
+activate Factory
+Factory --> App : testRepo
+deactivate Factory
+
+create participant ":DiagnosisReportService" as Service
+App -->> Service : DiagnosisReportService(testRepo, notificationService)
+
+App --> Ctrl : service
+deactivate App
+
+Ctrl -> Service : getTestsPendingDiagnosis()
+activate Service
+
+Service -> Repo : getPendingDiagnosis()
+activate Repo
+Repo --> Service : pendingTests
+deactivate Repo
+
+loop for each test in pendingTests
+    Service -> Mapper : toTestForDiagnosisDTO(test)
+    activate Mapper
+
+    Mapper -> Test : getTestId()
+    activate Test
+    Test --> Mapper : testId
+    deactivate Test
+
+    Mapper -> Test : getClient()
+    activate Test
+    Test --> Mapper : client
+    deactivate Test
+
+    Mapper -> DomainClient : getName()
+    activate DomainClient
+    DomainClient --> Mapper : clientName
+    deactivate DomainClient
+
+    Mapper -> DomainClient : getCitizenCardNumber()
+    activate DomainClient
+    DomainClient --> Mapper : citizenCardNumber
+    deactivate DomainClient
+
+    Mapper -> DomainClient : getTaxIdentificationNumber()
+    activate DomainClient
+    DomainClient --> Mapper : clientTif
+    deactivate DomainClient
+
+    Mapper -> Test : getLaboratoryCode()
+    activate Test
+    Test --> Mapper : laboratoryCode
+    deactivate Test
+
+    Mapper -> Test : getTestTypeCode()
+    activate Test
+    Test --> Mapper : testTypeCode
+    deactivate Test
+
+    Mapper -> Test : getDateOfPrescription()
+    activate Test
+    Test --> Mapper : dateOfPrescription
+    deactivate Test
+
+    Mapper -> Test : getSampleCollectionDate()
+    activate Test
+    Test --> Mapper : sampleCollectionDate
+    deactivate Test
+
+    Mapper -> Test : getParameterResults()
+    activate Test
+    Test --> Mapper : parameterResults
+    deactivate Test
+
+    loop for each paramResult in parameterResults
+        Mapper -> ParamResult : toFormattedString()
+        activate ParamResult
+        ParamResult --> Mapper : formattedResult
+        deactivate ParamResult
+    end
+
+    create participant "testDto:TestForDiagnosisDTO" as TestDTO
+    Mapper -->> TestDTO : TestForDiagnosisDTO(testId, clientName, citizenCardNumber,\nclientTif, laboratoryCode, testTypeCode,\ndateOfPrescription, sampleCollectionDate, formattedResults)
+
+    Mapper --> Service : testDto
+    deactivate Mapper
+end
+
+Service --> Ctrl : testDtos
+deactivate Service
+
+Ctrl --> View : testDtos
+deactivate Ctrl
+
+View --> Doctor : lists tests pending diagnosis and asks to select one
+deactivate View
+
+' =====================================================
+' 2. SELECT TEST AND INSPECT CHEMICAL ANALYSIS RESULTS
+' =====================================================
+
+Doctor -> View : selects a test (testId)
+activate View
+
+View -> Ctrl : getTestDetails(testId)
+activate Ctrl
+
+Ctrl -> Service : getTestForDiagnosis(testId)
+activate Service
+
+Service -> Repo : getById(testId)
+activate Repo
+Repo --> Service : test
+deactivate Repo
+
+Service -> Test : isPendingDiagnosis()
+activate Test
+Test --> Service : true
+deactivate Test
+
+Service -> Mapper : toTestForDiagnosisDTO(test)
+activate Mapper
+Mapper --> Service : testDto
+deactivate Mapper
+
+Service --> Ctrl : testDto
+deactivate Service
+
+Ctrl --> View : testDto
+deactivate Ctrl
+
+View --> Doctor : displays test details and chemical analysis results\nand requests diagnosis and report text
+deactivate View
+
+' =====================================================
+' 3. VALIDATE IN DOMAIN, PERSIST REPORT AND NOTIFY CLIENT
+' =====================================================
+
+Doctor -> View : provides diagnosis and report text
+activate View
+
+create participant "reportDto:ReportDTO" as ReportDTO
+View -->> ReportDTO : ReportDTO(testId, diagnosis, reportText)
+
+View -> Ctrl : createDiagnosisAndReport(reportDto)
+activate Ctrl
+
+Ctrl -> Service : createDiagnosisAndReport(reportDto)
+activate Service
+
+Service -> Repo : getById(reportDto.testId)
+activate Repo
+Repo --> Service : test
+deactivate Repo
+
+Service -> Mapper : toReportModel(reportDto)
+activate Mapper
+
+create participant "report:Report" as DomainReport
+Mapper -->> DomainReport : Report(reportDto.diagnosis, reportDto.reportText, reportDto.createdAt)
+activate DomainReport
+
+create participant "diagnosis:Diagnosis" as DomainDiagnosis
+DomainReport -->> DomainDiagnosis : Diagnosis(diagnosisDescription)
+activate DomainDiagnosis
+
+DomainDiagnosis -> DomainDiagnosis : validate(description)
+activate DomainDiagnosis
+DomainDiagnosis --> DomainDiagnosis
+deactivate DomainDiagnosis
+
+DomainDiagnosis --> DomainReport : diagnosis
+deactivate DomainDiagnosis
+
+DomainReport -> DomainReport : validate(text, createdAt)
+activate DomainReport
+DomainReport --> DomainReport
+deactivate DomainReport
+
+DomainReport --> Mapper : report
+deactivate DomainReport
+
+Mapper --> Service : report
+deactivate Mapper
+
+Service -> Test : assignReport(report)
+activate Test
+
+Test -> Test : validatePendingDiagnosis()
+activate Test
+Test --> Test : Result::OK()
+deactivate Test
+
+Test --> Service : Result::OK()
+deactivate Test
+
+Service -> Repo : save(test)
+activate Repo
+Repo --> Service : Result::OK()
+deactivate Repo
+
+Service -> Test : getClient()
+activate Test
+Test --> Service : client
+deactivate Test
+
+Service -> DomainClient : getName()
+activate DomainClient
+DomainClient --> Service : clientName
+deactivate DomainClient
+
+Service -> DomainClient : getPhoneNumber()
+activate DomainClient
+DomainClient --> Service : phoneNumber
+deactivate DomainClient
+
+Service -> DomainClient : getEmail()
+activate DomainClient
+DomainClient --> Service : email
+deactivate DomainClient
+
+Service -> Test : getTestId()
+activate Test
+Test --> Service : testId
+deactivate Test
+
+Service -> NotifService : notifyClientResultsAvailable(clientName, phoneNumber, email, testId)
+activate NotifService
+NotifService --> Service : Result::OK()
+deactivate NotifService
+
+Service --> Ctrl : Result::OK()
+deactivate Service
+
+Ctrl --> View : Result::OK()
+deactivate Ctrl
+
+View --> Doctor : informs operation success and client notification
+deactivate View
+deactivate Doctor
+@enduml

@@ -1,0 +1,163 @@
+@startuml
+title US60 - Make Diagnosis and Write Report\nClass Diagram (CD)
+
+hide circle
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+
+class CreateDiagnosisReportView {
+    + CreateDiagnosisReportView()
+    # renderBody() : int
+}
+
+class CreateDiagnosisReportController {
+    + CreateDiagnosisReportController()
+    + getTestsPendingDiagnosis() : list<TestForDiagnosisDTO>
+    + getTestDetails(testId : wstring) : optional<TestForDiagnosisDTO>
+    + createDiagnosisAndReport(dto : ReportDTO) : Result
+}
+
+class TestForDiagnosisDTO {
+    + testId : wstring
+    + clientName : wstring
+    + clientCitizenCardNumber : wstring
+    + clientTaxIdentificationNumber : wstring
+    + laboratoryCode : wstring
+    + testTypeCode : wstring
+    + dateOfPrescription : wstring
+    + sampleCollectionDate : wstring
+    + parameterResults : vector<wstring>
+    + TestForDiagnosisDTO(testId : wstring, clientName : wstring, clientCitizenCardNumber : wstring, clientTaxIdentificationNumber : wstring, laboratoryCode : wstring, testTypeCode : wstring, dateOfPrescription : wstring, sampleCollectionDate : wstring, parameterResults : vector<wstring>)
+}
+
+class ReportDTO {
+    + testId : wstring
+    + diagnosis : wstring
+    + reportText : wstring
+    + createdAt : wstring
+    + ReportDTO(testId : wstring, diagnosis : wstring, reportText : wstring, createdAt : wstring)
+}
+
+class App {
+    - App()
+    + {static} getInstance() : App&
+    + getDiagnosisReportService() : shared_ptr<DiagnosisReportService>
+}
+
+interface RepositoryFactory <<interface>> {
+    + {abstract} getRegisteredTestRepository() : shared_ptr<RegisteredTestRepository>
+}
+
+class DiagnosisReportService {
+    + DiagnosisReportService(testRepo : shared_ptr<RegisteredTestRepository>, notificationService : shared_ptr<NotificationService>)
+    + getTestsPendingDiagnosis() : list<TestForDiagnosisDTO>
+    + getTestForDiagnosis(testId : wstring) : optional<TestForDiagnosisDTO>
+    + createDiagnosisAndReport(dto : ReportDTO) : Result
+}
+
+class DiagnosisReportMapper {
+    + {static} toTestForDiagnosisDTO(test : shared_ptr<RegisteredTest>) : TestForDiagnosisDTO
+    + {static} toReportModel(dto : ReportDTO) : shared_ptr<Report>
+}
+
+interface RegisteredTestRepository <<interface>> {
+    + getPendingDiagnosis() : list<shared_ptr<RegisteredTest>>
+    + getById(testId : wstring) : optional<shared_ptr<RegisteredTest>>
+    + {abstract} save(obj : shared_ptr<RegisteredTest>) : Result
+}
+
+interface NotificationService <<interface>> {
+    + {abstract} notifyClientResultsAvailable(clientName : wstring, phoneNumber : wstring, email : wstring, testId : wstring) : Result
+}
+
+class RegisteredTest {
+    - dateOfPrescription : wstring
+    - sampleCollectionDate : wstring
+    + getTestId() : wstring
+    + getClient() : shared_ptr<Client>
+    + getLaboratoryCode() : wstring
+    + getTestTypeCode() : wstring
+    + getDateOfPrescription() : wstring
+    + getSampleCollectionDate() : wstring
+    + getParameterResults() : list<ParameterResult>
+    + isPendingDiagnosis() : bool
+    + assignReport(report : shared_ptr<Report>) : Result
+    - validatePendingDiagnosis() : Result
+}
+
+class Client {
+    - name : wstring
+    - citizenCardNumber : wstring
+    - taxIdentificationNumber : wstring
+    - phoneNumber : wstring
+    - email : wstring
+    + getName() : wstring
+    + getCitizenCardNumber() : wstring
+    + getTaxIdentificationNumber() : wstring
+    + getPhoneNumber() : wstring
+    + getEmail() : wstring
+}
+
+class ParameterResult {
+    - parameterCode : wstring
+    - parameterName : wstring
+    - value : wstring
+    - metric : wstring
+    - referenceRange : wstring
+    - recordedAt : wstring
+    + toFormattedString() : wstring
+}
+
+class Report {
+    - text : wstring
+    - createdAt : wstring
+    + Report(diagnosisDescription : wstring, text : wstring, createdAt : wstring)
+    - validate(text : wstring, createdAt : wstring) : void
+}
+
+class Diagnosis {
+    - description : wstring
+    + Diagnosis(description : wstring)
+    - validate(description : wstring) : void
+}
+
+CreateDiagnosisReportView "1" *--> "1" CreateDiagnosisReportController
+CreateDiagnosisReportView ..> TestForDiagnosisDTO
+CreateDiagnosisReportView ..> ReportDTO : creates
+
+CreateDiagnosisReportController ..> App
+CreateDiagnosisReportController "0..*" --> "0..1" DiagnosisReportService
+CreateDiagnosisReportController ..> TestForDiagnosisDTO
+CreateDiagnosisReportController ..> ReportDTO
+
+App "1" --> "1" RepositoryFactory
+App "1" --> "1" NotificationService
+App ..> DiagnosisReportService : creates
+
+RepositoryFactory ..> RegisteredTestRepository
+
+DiagnosisReportService "0..*" --> "1" RegisteredTestRepository
+DiagnosisReportService "0..*" --> "1" NotificationService
+DiagnosisReportService ..> DiagnosisReportMapper
+DiagnosisReportService ..> TestForDiagnosisDTO
+DiagnosisReportService ..> ReportDTO
+DiagnosisReportService ..> RegisteredTest
+DiagnosisReportService ..> Client
+DiagnosisReportService ..> Report
+
+DiagnosisReportMapper ..> RegisteredTest
+DiagnosisReportMapper ..> Client
+DiagnosisReportMapper ..> ParameterResult
+DiagnosisReportMapper ..> TestForDiagnosisDTO : creates
+DiagnosisReportMapper ..> ReportDTO
+DiagnosisReportMapper ..> Report : creates
+
+RegisteredTestRepository "1" --> "0..*" RegisteredTest : stores
+
+RegisteredTest "0..*" --> "1" Client
+RegisteredTest "1" *--> "0..*" ParameterResult
+RegisteredTest "1" *--> "0..1" Report
+
+Report "1" *--> "1" Diagnosis
+@enduml
