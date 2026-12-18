@@ -191,3 +191,61 @@ Result RegisteredTestService::recordSamples(const wstring &testId,
         return Result::NOK(L"Sample persistence failed.");
     }
 }
+list<shared_ptr<RegisteredTest>> RegisteredTestService::filterCompleted(
+    const list<shared_ptr<RegisteredTest>> &tests
+) const {
+    list<shared_ptr<RegisteredTest>> completed;
+    for (const shared_ptr<RegisteredTest> &test : tests) {
+        if (test && test->hasReport()) {
+            completed.push_back(test);
+        }
+    }
+    return completed;
+}
+
+list<shared_ptr<RegisteredTest>> RegisteredTestService::sortByCollectionDateDesc(
+    list<shared_ptr<RegisteredTest>> tests
+) const {
+    tests.sort([](const shared_ptr<RegisteredTest> &a,
+                  const shared_ptr<RegisteredTest> &b) {
+        return a->getSampleCollectionDate() > b->getSampleCollectionDate();
+    });
+    return tests;
+}
+
+list<shared_ptr<RegisteredTest>> RegisteredTestService::getCompletedTestsByClient(
+    const wstring &citizenCardNumber
+) {
+    const wstring trimmedCC = StringUtils::trim(citizenCardNumber);
+    if (trimmedCC.empty()) {
+        return {};
+    }
+
+    const list<shared_ptr<RegisteredTest>> tests =
+        testRepo->getByClientCitizenCardNumber(trimmedCC);
+    const list<shared_ptr<RegisteredTest>> completed = filterCompleted(tests);
+    return sortByCollectionDateDesc(completed);
+}
+
+shared_ptr<RegisteredTest> RegisteredTestService::getCompletedTestById(
+    const wstring &citizenCardNumber,
+    const wstring &testId
+) {
+    const wstring trimmedCC = StringUtils::trim(citizenCardNumber);
+    const wstring trimmedId = StringUtils::trim(testId);
+    if (trimmedCC.empty() || trimmedId.empty()) {
+        return nullptr;
+    }
+
+    const optional<shared_ptr<RegisteredTest>> testOpt = testRepo->getById(trimmedId);
+    if (!testOpt.has_value() || !testOpt.value()) {
+        return nullptr;
+    }
+
+    const shared_ptr<RegisteredTest> test = testOpt.value();
+    if (!test->belongsToClient(trimmedCC) || !test->hasReport()) {
+        return nullptr;
+    }
+
+    return test;
+}

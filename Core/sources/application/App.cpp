@@ -6,11 +6,13 @@
 #include "domain/shared/StringUtils.h"
 #include "infrastructure/memory/MemoryRepositoryFactory.h"
 #include "infrastructure/barcode/SimulatedBarcodeGenerator.h"
+#include "infrastructure/notification/SimulatedNotificationService.h"
 
 App::App() : barcodeGenerator(make_shared<SimulatedBarcodeGenerator>()) {
     ConfigFileReader reader;
     ConfigObject cfg = reader.read_config("config.ini");
     this->repoFactory = this->createRepositoryFactory(cfg.persistenceMode);
+    this->notificationService = make_shared<SimulatedNotificationService>();
 }
 
 App &App::getInstance() {
@@ -52,5 +54,12 @@ shared_ptr<RegisteredTestService> App::getRegisteredTestService() {
         this->repoFactory->getTestTypeRepository(),
         this->repoFactory->getRegisteredTestRepository(),
         this->barcodeGenerator
+    );
+}
+
+shared_ptr<DiagnosisReportService> App::getDiagnosisReportService() {
+    return make_shared<DiagnosisReportService>(
+        this->repoFactory->getRegisteredTestRepository(),
+        this->notificationService
     );
 }

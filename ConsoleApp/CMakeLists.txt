@@ -50,6 +50,16 @@ add_executable(ConsoleApp
         # =====================================================
         headers/views/RecordSamplesView.h
         sources/views/RecordSamplesView.cpp
+        # US31 - View Test History and Results
+        # =====================================================
+        headers/views/ViewTestHistoryView.h
+        sources/views/ViewTestHistoryView.cpp
+
+        # =====================================================
+        # US60 - Make Diagnosis and Write Report
+        # =====================================================
+        headers/views/CreateDiagnosisReportView.h
+        sources/views/CreateDiagnosisReportView.cpp
 )
 
 # Make ConsoleApp headers available

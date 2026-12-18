@@ -1,0 +1,45 @@
+@startuml
+title US60 - Make Diagnosis and Write Report\nRelevant Domain Model Excerpt
+
+hide methods
+hide circle
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+
+class SpecialistDoctor {
+    doctorIndexNumber
+}
+
+class Client {
+    name
+    citizenCardNumber
+    taxIdentificationNumber
+    phoneNumber
+    email
+}
+
+class RegisteredTest {
+    dateOfPrescription
+    sampleCollectionDate
+}
+
+class ParameterResult {
+    value
+    recordedAt
+}
+
+class Report
+
+class Diagnosis
+
+class Notification
+
+Client "1" -- "0..*" RegisteredTest : is associated with >
+RegisteredTest "1" -- "0..1" Report : results in >
+Report "1" -- "1" Diagnosis : contains >
+Report "0..1" -- "1..*" ParameterResult : presents >
+SpecialistDoctor "1" -- "0..*" Report : prepares >
+Client "1" -- "0..*" Notification : receives >
+Notification "0..*" -- "1" Report : concerns >
+@enduml

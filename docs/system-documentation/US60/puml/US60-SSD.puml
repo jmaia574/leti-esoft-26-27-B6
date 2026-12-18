@@ -1,0 +1,40 @@
+@startuml
+title US60 - Make Diagnosis and Write Report\nSystem Sequence Diagram (SSD)
+
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+skinparam ParticipantBorderColor #2563EB
+skinparam ParticipantBackgroundColor #EFF6FF
+skinparam ActorBorderColor #334155
+skinparam ArrowColor #475569
+
+autonumber
+
+actor "Specialist Doctor" as Doctor
+participant ":UKLabsMS" as System
+participant "Client Notification\nService" as NotifService <<actor>>
+
+activate Doctor
+
+Doctor -> System : asks to make a diagnosis and write a report
+activate System
+System --> Doctor : lists tests pending diagnosis and asks to select one
+deactivate System
+
+Doctor -> System : selects a test
+activate System
+System --> Doctor : displays test details and chemical analysis results\nand requests diagnosis and report text
+deactivate System
+
+Doctor -> System : provides diagnosis and report text
+activate System
+System -> NotifService : notifies client (SMS / e-mail) that\ntest results and report are available
+activate NotifService
+NotifService --> System : notification dispatched
+deactivate NotifService
+System --> Doctor : informs operation success and client notification
+deactivate System
+
+deactivate Doctor
+@enduml

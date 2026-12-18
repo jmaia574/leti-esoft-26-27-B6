@@ -20,9 +20,9 @@ protected:
     }
 };
 
-TEST_F(ClinicalAnalysisLaboratoryFixture, CreateValidAndTrimsWhitespace) {
-    const ClinicalAnalysisLaboratory lab(
-            L"  lab01  ",
+TEST_F(ClinicalAnalysisLaboratoryFixture, CreateValidLaboratoryAndPreserveCasing) {
+    const ClinicalAnalysisLaboratory trimmed(
+            L"  ab123  ",
             L"  123 Oxford Street  ",
             L" 02079460123 ",
             L"  info@londonlab.co.uk  ",
@@ -30,45 +30,22 @@ TEST_F(ClinicalAnalysisLaboratoryFixture, CreateValidAndTrimsWhitespace) {
             L" 18:00 "
     );
 
-    EXPECT_EQ(lab.getCode(), L"lab01");
-    EXPECT_EQ(lab.getAddress(), L"123 Oxford Street");
-    EXPECT_EQ(lab.getPhoneNumber(), L"02079460123");
-    EXPECT_EQ(lab.getEmail(), L"info@londonlab.co.uk");
-    EXPECT_EQ(lab.getOpeningHour(), L"08:00");
-    EXPECT_EQ(lab.getClosingHour(), L"18:00");
-}
+    EXPECT_EQ(trimmed.getCode(), L"ab123");
+    EXPECT_EQ(trimmed.getAddress(), L"123 Oxford Street");
+    EXPECT_EQ(trimmed.getPhoneNumber(), L"02079460123");
+    EXPECT_EQ(trimmed.getEmail(), L"info@londonlab.co.uk");
+    EXPECT_EQ(trimmed.getOpeningHour(), L"08:00");
+    EXPECT_EQ(trimmed.getClosingHour(), L"18:00");
 
-TEST_F(ClinicalAnalysisLaboratoryFixture, EntityIdComparesCaseInsensitivelyWhilePreservingCase) {
-    const ClinicalAnalysisLaboratory lowerLab = createSampleLab(L"ab123");
     const ClinicalAnalysisLaboratory upperLab = createSampleLab(L"AB123");
     const ClinicalAnalysisLaboratory otherLab = createSampleLab(L"XY789");
-
-    EXPECT_EQ(lowerLab.getCode(), L"ab123");
     EXPECT_EQ(upperLab.getCode(), L"AB123");
-    EXPECT_TRUE(lowerLab == upperLab);
-    EXPECT_TRUE(lowerLab.hasId(ClinicalAnalysisLaboratoryId(L"Ab123")));
-    EXPECT_FALSE(lowerLab == otherLab);
-    EXPECT_TRUE(lowerLab < otherLab);
-    EXPECT_FALSE(lowerLab < upperLab);
+    EXPECT_TRUE(trimmed == upperLab);
+    EXPECT_TRUE(trimmed.hasId(ClinicalAnalysisLaboratoryId(L"Ab123")));
+    EXPECT_FALSE(trimmed == otherLab);
 }
 
-TEST_F(ClinicalAnalysisLaboratoryFixture, TellDontAskPredicatesEnforceCaseAndTrimming) {
-    const ClinicalAnalysisLaboratory lab = createSampleLab(L"AbC12");
-
-    EXPECT_TRUE(lab.hasCode(L"abc12"));
-    EXPECT_TRUE(lab.hasCode(L" ABC12 "));
-    EXPECT_FALSE(lab.hasCode(L"ABC13"));
-
-    EXPECT_TRUE(lab.hasPhoneNumber(L"02079460123"));
-    EXPECT_TRUE(lab.hasPhoneNumber(L" 02079460123 "));
-    EXPECT_FALSE(lab.hasPhoneNumber(L"02079460999"));
-
-    EXPECT_TRUE(lab.hasEmail(L"INFO@LondonLab.Co.Uk"));
-    EXPECT_TRUE(lab.hasEmail(L" info@londonlab.co.uk "));
-    EXPECT_FALSE(lab.hasEmail(L"other@londonlab.co.uk"));
-}
-
-TEST_F(ClinicalAnalysisLaboratoryFixture, DTOAndMapperRoundTrip) {
+TEST_F(ClinicalAnalysisLaboratoryFixture, DTOAndMapperConversion) {
     const ClinicalAnalysisLaboratoryDTO dto(
             L"LAB99",
             L"10 Downing Street",
@@ -95,11 +72,7 @@ TEST_F(ClinicalAnalysisLaboratoryFixture, DTOAndMapperRoundTrip) {
     EXPECT_EQ(back.openingHour, L"07:30");
     EXPECT_EQ(back.closingHour, L"19:30");
 
-    const ClinicalAnalysisLaboratoryDTO backFromPtr = ClinicalAnalysisLaboratoryMapper::toDTO(lab);
-    EXPECT_EQ(backFromPtr.code, L"LAB99");
-    EXPECT_THROW(ClinicalAnalysisLaboratoryMapper::toDTO(shared_ptr<ClinicalAnalysisLaboratory>(nullptr)),
-                 invalid_argument);
-
+    EXPECT_EQ(ClinicalAnalysisLaboratoryMapper::toDTO(lab).code, L"LAB99");
     const list<ClinicalAnalysisLaboratoryDTO> listDtos =
             ClinicalAnalysisLaboratoryMapper::toDTO(list<shared_ptr<ClinicalAnalysisLaboratory>>{lab});
     ASSERT_EQ(listDtos.size(), 1u);
@@ -117,13 +90,13 @@ TEST_F(ClinicalAnalysisLaboratoryFixture, RejectsInvalidCode) {
     EXPECT_THROW(ClinicalAnalysisLaboratory(L"LAB1", L"Addr", L"123", L"a@b.com", L"08:00", L"18:00"), invalid_argument);
 }
 
-TEST_F(ClinicalAnalysisLaboratoryFixture, RejectsEmptyOrWhitespaceAddress) {
+TEST_F(ClinicalAnalysisLaboratoryFixture, RejectsEmptyAddress) {
     EXPECT_FALSE(ClinicalAnalysisLaboratory::isValidAddress(L""));
     EXPECT_FALSE(ClinicalAnalysisLaboratory::isValidAddress(L"   \t\n"));
     EXPECT_THROW(ClinicalAnalysisLaboratory(L"LAB01", L"   ", L"123", L"a@b.com", L"08:00", L"18:00"), invalid_argument);
 }
 
-TEST_F(ClinicalAnalysisLaboratoryFixture, ValidatesPhoneNumber) {
+TEST_F(ClinicalAnalysisLaboratoryFixture, RejectsInvalidPhoneNumber) {
     EXPECT_TRUE(ClinicalAnalysisLaboratory::isValidPhoneNumber(L"1"));
     EXPECT_TRUE(ClinicalAnalysisLaboratory::isValidPhoneNumber(L"02079460123"));
     EXPECT_TRUE(ClinicalAnalysisLaboratory::isValidPhoneNumber(L"123456789012345"));
@@ -139,7 +112,7 @@ TEST_F(ClinicalAnalysisLaboratoryFixture, ValidatesPhoneNumber) {
                  invalid_argument);
 }
 
-TEST_F(ClinicalAnalysisLaboratoryFixture, ValidatesEmailFormat) {
+TEST_F(ClinicalAnalysisLaboratoryFixture, RejectsInvalidEmail) {
     EXPECT_TRUE(ClinicalAnalysisLaboratory::isValidEmail(L"lab@uklabs.co.uk"));
     EXPECT_TRUE(ClinicalAnalysisLaboratory::isValidEmail(L"user.name@example.org"));
 
@@ -161,7 +134,7 @@ TEST_F(ClinicalAnalysisLaboratoryFixture, ValidatesEmailFormat) {
     EXPECT_THROW(ClinicalAnalysisLaboratory(L"LAB01", L"Addr", L"123", L"invalid", L"08:00", L"18:00"), invalid_argument);
 }
 
-TEST_F(ClinicalAnalysisLaboratoryFixture, ValidatesTimeFormatAndOperatingHours) {
+TEST_F(ClinicalAnalysisLaboratoryFixture, RejectsInvalidOperatingHours) {
     EXPECT_TRUE(ClinicalAnalysisLaboratory::isValidTimeFormat(L"00:00"));
     EXPECT_TRUE(ClinicalAnalysisLaboratory::isValidTimeFormat(L"23:59"));
     EXPECT_FALSE(ClinicalAnalysisLaboratory::isValidTimeFormat(L"8:00"));

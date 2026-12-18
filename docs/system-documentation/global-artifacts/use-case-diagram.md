@@ -2,11 +2,11 @@
 
 ## 1. Introduction
 
-This document presents the Use Case Diagram of the UK Labs Management System (UKLabsMS), originally developed during Sprint 1 of the LETI-ESOFT 2026/2027 project and updated across Sprints 2 and 3.
+This document presents the Use Case Diagram of the UK Labs Management System (UKLabsMS), originally developed during Sprint 1 of the LETI-ESOFT 2026/2027 project and updated across Sprints 2, 3, and 4.
 
 The diagram identifies the main system actors, functional requirements, and interactions derived from the UK Labs Project Assignment.
 
-The use cases represent the system's functional scope. Sprint 2 (`US10`-`US13`) and Sprint 3 (`US14`, `US20`, `US21`, `US30`) refine selected capabilities, as mapped in Section 4. `UC` identifiers in this document and `US` identifiers in the sprint folders are separate numbering schemes.
+The use cases represent the system's functional scope. Sprint 2 (`US10`-`US13`), Sprint 3 (`US14`, `US20`, `US21`, `US30`), and Sprint 4 (`US31`, `US40`, `US60`) refine selected capabilities, as mapped in Section 4. `UC` identifiers in this document and `US` identifiers in the sprint folders are separate numbering schemes.
 
 ## 2. Use Case Diagram
 
@@ -63,6 +63,14 @@ The `UC` identifiers are the team's business-scope organization, not aliases for
 | [US21 - Register a Prescribed Test](../US21/US21.md) | UC07 - Register Prescribed Test | Depends on registered Clients (US20), Clinical Analysis Laboratories (US14), Test Types (US10), and Parameters (US11). |
 | [US30 - Update Client Personal Data](../US30/US30.md) | UC13 - Update Personal Data | Reuses the `Client` entity, `ClientDTO`, `ClientMapper`, `ClientService`, and `ClientRepository` introduced in US20 to update editable personal data while keeping official identifiers read-only. |
 
+### Sprint 4 Refinements
+
+| Sprint 4 User Story | Business Use Case | Integration |
+|:---|:---|:---|
+| [US31 - View Test History and Results](../US31/US31.md) | UC12 - View Test Results and Report | Allows an authenticated Client to view an ordered list of completed tests (descending by sample collection date) and select a test to inspect its sample collection date, parameter results framed within reference values (when defined), and diagnosis report via `App`, `RepositoryFactory`, `RegisteredTestService`, `RegisteredTestRepository`, `RegisteredTestMapper`, `TestSummaryDTO`, and `TestResultDTO`. |
+| [US40 - Record Samples](../US40/US40.md) | UC08 - Register Sample; UC09 - Obtain Sample Barcode | Records biological samples with automatically generated barcodes on registered tests (`US21`) at the technician's laboratory (`US14`). |
+| [US60 - Make Diagnosis and Write Report](../US60/US60.md) | UC11 - Prepare Diagnostic Report | Reviews recorded chemical analysis parameter results, persists `Diagnosis` and `Report` on `RegisteredTest`, notifies the `Client`, and makes results visible in `US31`. |
+
 In particular, `UC10` is not `US10`, `UC11` is not `US11`, `UC12` is not `US12`, and `UC13` is not `US13`. The diagram notes show this refinement mapping; they do not assert additional UML include or extend relationships between the stories. [The integration overview](../README.md) records the current implementation status.
 
 ## 5. Use Case Relationships
@@ -103,14 +111,14 @@ The authentication mechanism may be simulated during the prototype development s
 - The Barcode Generation API is modeled as an external system because the Project Assignment explicitly requires this integration.
 - Authentication is represented as a general system function rather than included in every individual use case.
 - Client notification is modeled as an automatic system behavior following the completion of the diagnostic report (UC11), rather than as a separate use case.
-- UC12 represents the client's ability to view test results and the diagnostic report once they become available.
+- UC12 represents the client's ability to view test results and the diagnostic report once they become available (refined in Sprint 4 by US31).
 - UC13 represents the client's ability to update their own editable personal information (refined in Sprint 3 by US30) without altering official identifiers.
 - UC01 to UC13 are identifiers proposed by the team for requirements organization and traceability, distinct from the sprint user-story identifiers.
 
 ## 8. References
 
 - LETI-ESOFT 2026/2027 - Project Assignment.
-- LETI-ESOFT 2026/2027 - Project Sprint 1, Sprint 2, and Sprint 3.
+- LETI-ESOFT 2026/2027 - Project Sprint 1, Sprint 2, Sprint 3, and Sprint 4.
 - [UKLabsMS Project Glossary](glossary.md).
 - [Shared Domain Model](analysis.md).
 - [System Documentation and Integration Overview](../README.md).

@@ -37,7 +37,7 @@ add_library(Core
         sources/domain/parameter/RegisterParameter.cpp
 
         # =====================================================
-        # US10 - Register Test Type
+        # Shared TestType Domain & Persistence (Bootstrap / US21 / US31 / US60)
         # =====================================================
         headers/domain/model/TestTypeId.h
         headers/domain/model/TestTypeParameter.h
@@ -49,10 +49,6 @@ add_library(Core
         sources/infrastructure/memory/MemoryTestTypeRepository.cpp
         headers/application/App.h
         sources/application/App.cpp
-        headers/application/testType/RegisterTestTypeController.h
-        sources/application/testType/RegisterTestTypeController.cpp
-        headers/presentation/RegisterTestTypeView.h
-        sources/presentation/RegisterTestTypeView.cpp
 
         # =====================================================
         # US13 - List Employees by Role
@@ -114,8 +110,8 @@ add_library(Core
         sources/domain/mappers/TestTypeMapper.cpp
         headers/domain/mappers/TestTypeParameterMapper.h
         sources/domain/mappers/TestTypeParameterMapper.cpp
-        sources/domain/mappers/RegisteredTestMapper.cpp
         headers/domain/mappers/RegisteredTestMapper.h
+        sources/domain/mappers/RegisteredTestMapper.cpp
         headers/domain/services/TestTypeService.h
         sources/domain/services/TestTypeService.cpp
         headers/domain/services/RegisteredTestService.h
@@ -123,18 +119,19 @@ add_library(Core
         headers/controllers/ui/RegisterTestController.h
         sources/controllers/ui/RegisterTestController.cpp
 
-
         # =====================================================
         # US30 - Update Client Personal Data
         # =====================================================
         headers/controllers/ui/UpdateClientDataController.h
         sources/controllers/ui/UpdateClientDataController.cpp
-        headers/domain/model/Diagnosis.h
-        sources/domain/model/Diagnosis.cpp
-        headers/domain/model/Report.h
-        sources/domain/model/Report.cpp
-        headers/domain/model/ParameterResult.h
-        sources/domain/model/ParameterResult.cpp
+
+        # =====================================================
+        # US31 - View Test History and Results
+        # =====================================================
+        headers/domain/dto/TestSummaryDTO.h
+        headers/domain/dto/TestResultDTO.h
+        headers/controllers/ui/ViewTestHistoryController.h
+        sources/controllers/ui/ViewTestHistoryController.cpp
 
         # =====================================================
         # US40 - Record Samples
@@ -147,6 +144,27 @@ add_library(Core
         headers/domain/dto/EligibleRegisteredTestDTO.h
         headers/controllers/ui/RecordSamplesController.h
         sources/controllers/ui/RecordSamplesController.cpp
+
+        # =====================================================
+        # US60 - Make Diagnosis and Write Report
+        # =====================================================
+        headers/domain/model/Diagnosis.h
+        sources/domain/model/Diagnosis.cpp
+        headers/domain/model/Report.h
+        sources/domain/model/Report.cpp
+        headers/domain/model/ParameterResult.h
+        sources/domain/model/ParameterResult.cpp
+        headers/domain/dto/TestForDiagnosisDTO.h
+        headers/domain/dto/ReportDTO.h
+        headers/domain/mappers/DiagnosisReportMapper.h
+        sources/domain/mappers/DiagnosisReportMapper.cpp
+        headers/domain/services/NotificationService.h
+        headers/infrastructure/notification/SimulatedNotificationService.h
+        sources/infrastructure/notification/SimulatedNotificationService.cpp
+        headers/domain/services/DiagnosisReportService.h
+        sources/domain/services/DiagnosisReportService.cpp
+        headers/controllers/ui/CreateDiagnosisReportController.h
+        sources/controllers/ui/CreateDiagnosisReportController.cpp
 )
 
 # Make Core headers available to this library and its consumers
