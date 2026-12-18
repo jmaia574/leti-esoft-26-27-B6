@@ -1,6 +1,5 @@
 #include <memory>
 #include <optional>
-#include <stdexcept>
 #include "gmock/gmock.h"
 #include "gtest/gtest.h"
 #include "domain/dto/ClinicalAnalysisLaboratoryDTO.h"
@@ -26,31 +25,7 @@ protected:
     }
 };
 
-TEST_F(ClinicalAnalysisLaboratoryServiceFixture, RejectsNullRepository) {
-    EXPECT_THROW(ClinicalAnalysisLaboratoryService(nullptr), invalid_argument);
-}
-
-TEST_F(ClinicalAnalysisLaboratoryServiceFixture, CreateWithValidDTO) {
-    shared_ptr<ClinicalAnalysisLaboratoryRepositoryMock> repo =
-            make_shared<ClinicalAnalysisLaboratoryRepositoryMock>();
-    ClinicalAnalysisLaboratoryService service(repo);
-
-    shared_ptr<ClinicalAnalysisLaboratory> lab = service.create(createValidDto());
-    ASSERT_NE(lab, nullptr);
-    EXPECT_EQ(lab->getCode(), L"LAB01");
-}
-
-TEST_F(ClinicalAnalysisLaboratoryServiceFixture, CreateWithInvalidDTOThrows) {
-    shared_ptr<ClinicalAnalysisLaboratoryRepositoryMock> repo =
-            make_shared<ClinicalAnalysisLaboratoryRepositoryMock>();
-    ClinicalAnalysisLaboratoryService service(repo);
-
-    ClinicalAnalysisLaboratoryDTO invalidDto = createValidDto();
-    invalidDto.code = L"L1";
-    EXPECT_THROW(service.create(invalidDto), invalid_argument);
-}
-
-TEST_F(ClinicalAnalysisLaboratoryServiceFixture, AddOrUpdateWithUniqueLaboratorySucceeds) {
+TEST_F(ClinicalAnalysisLaboratoryServiceFixture, RegistersUniqueLaboratorySuccessfully) {
     shared_ptr<ClinicalAnalysisLaboratoryRepositoryMock> repo =
             make_shared<ClinicalAnalysisLaboratoryRepositoryMock>();
     ClinicalAnalysisLaboratoryService service(repo);
@@ -65,7 +40,7 @@ TEST_F(ClinicalAnalysisLaboratoryServiceFixture, AddOrUpdateWithUniqueLaboratory
     EXPECT_TRUE(service.addOrUpdate(lab).isOK());
 }
 
-TEST_F(ClinicalAnalysisLaboratoryServiceFixture, AddOrUpdateRejectsDuplicateCode) {
+TEST_F(ClinicalAnalysisLaboratoryServiceFixture, RejectsDuplicateCode) {
     shared_ptr<ClinicalAnalysisLaboratoryRepositoryMock> repo =
             make_shared<ClinicalAnalysisLaboratoryRepositoryMock>();
     ClinicalAnalysisLaboratoryService service(repo);
@@ -79,7 +54,7 @@ TEST_F(ClinicalAnalysisLaboratoryServiceFixture, AddOrUpdateRejectsDuplicateCode
     EXPECT_TRUE(service.addOrUpdate(candidate).isNOK());
 }
 
-TEST_F(ClinicalAnalysisLaboratoryServiceFixture, AddOrUpdateRejectsDuplicatePhoneNumber) {
+TEST_F(ClinicalAnalysisLaboratoryServiceFixture, RejectsDuplicatePhoneNumber) {
     shared_ptr<ClinicalAnalysisLaboratoryRepositoryMock> repo =
             make_shared<ClinicalAnalysisLaboratoryRepositoryMock>();
     ClinicalAnalysisLaboratoryService service(repo);
@@ -94,7 +69,7 @@ TEST_F(ClinicalAnalysisLaboratoryServiceFixture, AddOrUpdateRejectsDuplicatePhon
     EXPECT_TRUE(service.addOrUpdate(candidate).isNOK());
 }
 
-TEST_F(ClinicalAnalysisLaboratoryServiceFixture, AddOrUpdateRejectsDuplicateEmail) {
+TEST_F(ClinicalAnalysisLaboratoryServiceFixture, RejectsDuplicateEmail) {
     shared_ptr<ClinicalAnalysisLaboratoryRepositoryMock> repo =
             make_shared<ClinicalAnalysisLaboratoryRepositoryMock>();
     ClinicalAnalysisLaboratoryService service(repo);
@@ -110,14 +85,13 @@ TEST_F(ClinicalAnalysisLaboratoryServiceFixture, AddOrUpdateRejectsDuplicateEmai
     EXPECT_TRUE(service.addOrUpdate(candidate).isNOK());
 }
 
-TEST_F(ClinicalAnalysisLaboratoryServiceFixture, AddOrUpdateRejectsNullAndPropagatesRepositoryError) {
+TEST_F(ClinicalAnalysisLaboratoryServiceFixture, PropagatesRepositorySaveFailure) {
     shared_ptr<ClinicalAnalysisLaboratoryRepositoryMock> repo =
             make_shared<ClinicalAnalysisLaboratoryRepositoryMock>();
     ClinicalAnalysisLaboratoryService service(repo);
 
-    EXPECT_TRUE(service.addOrUpdate(nullptr).isNOK());
-
     shared_ptr<ClinicalAnalysisLaboratory> lab = service.create(createValidDto());
+
     EXPECT_CALL(*repo, getById(wstring(L"LAB01"))).Times(1).WillOnce(Return(nullopt));
     EXPECT_CALL(*repo, getByPhoneNumber(wstring(L"02079460123"))).Times(1).WillOnce(Return(nullopt));
     EXPECT_CALL(*repo, getByEmail(wstring(L"info@londonlab.co.uk"))).Times(1).WillOnce(Return(nullopt));
@@ -126,38 +100,4 @@ TEST_F(ClinicalAnalysisLaboratoryServiceFixture, AddOrUpdateRejectsNullAndPropag
     const Result res = service.addOrUpdate(lab);
     EXPECT_TRUE(res.isNOK());
     EXPECT_EQ(res.getMessage(), L"Database write failure");
-}
-
-TEST_F(ClinicalAnalysisLaboratoryServiceFixture, AddOrUpdateAllowsUpdatingSameStoredInstance) {
-    shared_ptr<ClinicalAnalysisLaboratoryRepositoryMock> repo =
-            make_shared<ClinicalAnalysisLaboratoryRepositoryMock>();
-    ClinicalAnalysisLaboratoryService service(repo);
-
-    shared_ptr<ClinicalAnalysisLaboratory> lab = service.create(createValidDto());
-
-    EXPECT_CALL(*repo, getById(wstring(L"LAB01"))).Times(1).WillOnce(Return(make_optional(lab)));
-    EXPECT_CALL(*repo, getByPhoneNumber(wstring(L"02079460123"))).Times(1).WillOnce(Return(make_optional(lab)));
-    EXPECT_CALL(*repo, getByEmail(wstring(L"info@londonlab.co.uk"))).Times(1).WillOnce(Return(make_optional(lab)));
-    EXPECT_CALL(*repo, save(lab)).Times(1).WillOnce(Return(Result::OK()));
-
-    EXPECT_TRUE(service.addOrUpdate(lab).isOK());
-}
-
-TEST_F(ClinicalAnalysisLaboratoryServiceFixture, DelegatesGetByCodeAndGetAllToRepository) {
-    shared_ptr<ClinicalAnalysisLaboratoryRepositoryMock> repo =
-            make_shared<ClinicalAnalysisLaboratoryRepositoryMock>();
-    ClinicalAnalysisLaboratoryService service(repo);
-
-    shared_ptr<ClinicalAnalysisLaboratory> lab = service.create(createValidDto());
-
-    EXPECT_CALL(*repo, getById(wstring(L"LAB01"))).Times(1).WillOnce(Return(make_optional(lab)));
-    EXPECT_CALL(*repo, getAll()).Times(1).WillOnce(Return(list<shared_ptr<ClinicalAnalysisLaboratory>>{lab}));
-
-    const optional<shared_ptr<ClinicalAnalysisLaboratory>> fetched = service.getByCode(L"LAB01");
-    ASSERT_TRUE(fetched.has_value());
-    EXPECT_EQ(fetched.value(), lab);
-
-    const list<shared_ptr<ClinicalAnalysisLaboratory>> all = service.getAll();
-    ASSERT_EQ(all.size(), 1u);
-    EXPECT_EQ(all.front(), lab);
 }

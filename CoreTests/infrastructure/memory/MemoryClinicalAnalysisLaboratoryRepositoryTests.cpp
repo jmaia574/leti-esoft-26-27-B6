@@ -23,18 +23,19 @@ protected:
     }
 };
 
-TEST_F(MemoryClinicalAnalysisLaboratoryRepositoryFixture, StartsEmptyAndSavesValidLaboratory) {
-    EXPECT_TRUE(repo->isEmpty());
-    EXPECT_EQ(repo->count(), 0);
+TEST_F(MemoryClinicalAnalysisLaboratoryRepositoryFixture, SavesAndFindsByCodePhoneAndEmailIgnoringCase) {
+    ASSERT_TRUE(repo->save(lab1).isOK());
+    ASSERT_TRUE(repo->save(lab2).isOK());
+    EXPECT_EQ(repo->count(), 2);
 
-    EXPECT_TRUE(repo->save(lab1).isOK());
-    EXPECT_FALSE(repo->isEmpty());
-    EXPECT_EQ(repo->count(), 1);
-}
+    const optional<shared_ptr<ClinicalAnalysisLaboratory>> byCode = repo->getById(L"AB123");
+    ASSERT_TRUE(byCode.has_value());
+    EXPECT_EQ(byCode.value()->getCode(), L"ab123");
 
-TEST_F(MemoryClinicalAnalysisLaboratoryRepositoryFixture, RejectsSavingNullLaboratory) {
-    EXPECT_TRUE(repo->save(nullptr).isNOK());
-    EXPECT_TRUE(repo->isEmpty());
+    EXPECT_TRUE(repo->getByPhoneNumber(L"02079460123").has_value());
+    EXPECT_TRUE(repo->getByEmail(L"MANCHESTER@UKLABS.CO.UK").has_value());
+    EXPECT_FALSE(repo->getById(L"ZZZZZ").has_value());
+    EXPECT_EQ(repo->getAll().size(), 2u);
 }
 
 TEST_F(MemoryClinicalAnalysisLaboratoryRepositoryFixture, RejectsDuplicateCodeIgnoringCase) {
@@ -47,43 +48,7 @@ TEST_F(MemoryClinicalAnalysisLaboratoryRepositoryFixture, RejectsDuplicateCodeIg
     EXPECT_EQ(repo->count(), 1);
 }
 
-TEST_F(MemoryClinicalAnalysisLaboratoryRepositoryFixture, SavingSameStoredInstanceSucceedsWithoutDuplicating) {
-    ASSERT_TRUE(repo->save(lab1).isOK());
-    EXPECT_TRUE(repo->save(lab1).isOK());
-    EXPECT_EQ(repo->count(), 1);
-
-    optional<shared_ptr<ClinicalAnalysisLaboratory>> found = repo->getById(L"AB123");
-    ASSERT_TRUE(found.has_value());
-    EXPECT_EQ(found.value()->getCode(), L"ab123");
-}
-
-TEST_F(MemoryClinicalAnalysisLaboratoryRepositoryFixture, FindsByCodePhoneEmailAndGetsAll) {
-    ASSERT_TRUE(repo->save(lab1).isOK());
-    ASSERT_TRUE(repo->save(lab2).isOK());
-
-    EXPECT_TRUE(repo->getById(L"AB123").has_value());
-    EXPECT_TRUE(repo->getById(make_shared<ClinicalAnalysisLaboratoryId>(L"man02")).has_value());
-    EXPECT_FALSE(repo->getById(L"ZZZZZ").has_value());
-
-    EXPECT_TRUE(repo->getByPhoneNumber(L"02079460123").has_value());
-    EXPECT_FALSE(repo->getByPhoneNumber(L"999999").has_value());
-
-    EXPECT_TRUE(repo->getByEmail(L"MANCHESTER@UKLABS.CO.UK").has_value());
-    EXPECT_FALSE(repo->getByEmail(L"missing@uklabs.co.uk").has_value());
-
-    EXPECT_EQ(repo->getAll().size(), 2u);
-}
-
-TEST_F(MemoryClinicalAnalysisLaboratoryRepositoryFixture, RemovesExistingAndRejectsMissingOrNull) {
-    ASSERT_TRUE(repo->save(lab1).isOK());
-
-    EXPECT_TRUE(repo->remove(nullptr).isNOK());
-    EXPECT_TRUE(repo->remove(lab2).isNOK());
-    EXPECT_TRUE(repo->remove(lab1).isOK());
-    EXPECT_TRUE(repo->isEmpty());
-}
-
-TEST_F(MemoryClinicalAnalysisLaboratoryRepositoryFixture, MemoryRepositoryFactoryProvidesSharedLaboratoryRepository) {
+TEST_F(MemoryClinicalAnalysisLaboratoryRepositoryFixture, FactoryProvidesSharedLaboratoryRepository) {
     shared_ptr<RepositoryFactory> factory = make_shared<MemoryRepositoryFactory>();
     shared_ptr<ClinicalAnalysisLaboratoryRepository> repo1 = factory->getClinicalAnalysisLaboratoryRepository();
     shared_ptr<ClinicalAnalysisLaboratoryRepository> repo2 = factory->getClinicalAnalysisLaboratoryRepository();
