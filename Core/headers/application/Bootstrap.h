@@ -5,6 +5,7 @@
 #include "domain/employee/EmployeeRepository.h"
 #include "domain/services/ClientService.h"
 #include "domain/services/ClinicalAnalysisLaboratoryService.h"
+#include "domain/services/RegisteredTestService.h"
 #include "domain/services/TestTypeService.h"
 
 class Bootstrap {
@@ -16,6 +17,8 @@ public:
                      TestTypeService &testTypes);
 
     static void loadEmployees(EmployeeRepository &employees);
+
+    static void loadAnalyzedTestsForUS60(RegisteredTestService &registeredTests);
 };
 
 #endif // LETI_ESOFT_26_27_B6_BOOTSTRAP_H

@@ -13,9 +13,6 @@ add_executable(CoreTests
         # Existing tests
         domain/shared/StringUtilsTests.cpp
 
-        # US11 - Register Parameter
-        domain/parameter/ParameterTests.cpp
-
         # US14 - Register Clinical Analysis Laboratory
         domain/repositories/ClinicalAnalysisLaboratoryRepositoryMock.h
         domain/model/ClinicalAnalysisLaboratoryTests.cpp
@@ -47,6 +44,7 @@ add_executable(CoreTests
         infrastructure/barcode/SimulatedBarcodeGeneratorTests.cpp
         domain/services/RecordSamplesServiceTests.cpp
         controllers/ui/RecordSamplesControllerTests.cpp
+
         # US60 - Make Diagnosis and Write Report
         domain/repositories/RegisteredTestRepositoryMock.h
         domain/services/NotificationServiceMock.h

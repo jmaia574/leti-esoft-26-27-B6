@@ -1,4 +1,6 @@
 #include "application/Bootstrap.h"
+#include "domain/dto/RegisteredTestDTO.h"
+#include "domain/model/ParameterResult.h"
 #include <stdexcept>
 
 namespace {
@@ -69,4 +71,33 @@ void Bootstrap::loadEmployees(EmployeeRepository &employees) {
                                 L"MEDICAL_LAB_TECHNICIAN"))) {
         throw std::runtime_error("Failed to bootstrap medical lab technician.");
     }
+}
+
+void Bootstrap::loadAnalyzedTestsForUS60(RegisteredTestService &registeredTests) {
+    // US21 / US40 / US50 -> US60: analyzed blood test pending specialist diagnosis.
+    auto analyzedTest = registeredTests.create(RegisteredTestDTO(
+        L"12345678",
+        L"LAB01",
+        L"0001",
+        {L"RBC01", L"WBC01", L"PLT01"},
+        L"2026-12-16",
+        L"2026-12-17"
+    ));
+
+    if (analyzedTest->recordSamples({L"SEED-US60-001"}, L"MLT01").isNOK()) {
+        throw std::runtime_error("Failed to record demo sample for US60 test.");
+    }
+
+    analyzedTest->addParameterResult(ParameterResult(
+        L"RBC01", L"Red Blood Cells", L"4.8", L"10^12/L", L"4.2 - 5.9", L"2026-12-17 14:30"
+    ));
+    analyzedTest->addParameterResult(ParameterResult(
+        L"WBC01", L"White Blood Cells", L"12.4", L"10^9/L", L"4.0 - 11.0", L"2026-12-17 14:32"
+    ));
+    analyzedTest->addParameterResult(ParameterResult(
+        L"PLT01", L"Platelets", L"240", L"10^9/L", L"150.0 - 450.0", L"2026-12-17 14:35"
+    ));
+
+    ensureSaved(registeredTests.save(analyzedTest),
+        "Failed to bootstrap demo analyzed test for US60.");
 }

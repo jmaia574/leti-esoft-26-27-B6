@@ -1,24 +1,20 @@
 //
 // ConsoleApp.cpp
 // UK Labs Management System
-// US11 - Register Parameter
 // US13 - List Employees by Role
 // US14 - Register Clinical Analysis Laboratory
 // US20 - Register Client
 // US21 - Register Test
 // US30 - Update Client Personal Data
-// US40 - Record Samples
 // US31 - View Test History and Results
+// US40 - Record Samples
 // US60 - Make Diagnosis and Write Report
 // LETI-ESOFT 2026/2027 - Team B6
 //
 
 #include <iostream>
 #include <string>
-#include <optional>
 #include <stdexcept>
-#include <sstream>
-#include <cmath>
 #include <vector>
 
 #include "application/App.h"
@@ -26,7 +22,7 @@
 #include "domain/dto/RegisteredTestDTO.h"
 #include "domain/model/ParameterResult.h"
 #include "domain/model/Report.h"
-#include "domain/parameter/RegisterParameter.h"
+#include "domain/parameter/ParameterRepository.h"
 #include "domain/employee/EmployeeRepository.h"
 #include "domain/employee/ListEmployeesByRole.h"
 #include "domain/shared/StringUtils.h"
@@ -37,67 +33,6 @@
 #include "views/RecordSamplesView.h"
 #include "views/ViewTestHistoryView.h"
 #include "views/CreateDiagnosisReportView.h"
-
-// =====================================================
-// Shared Console Utilities
-// =====================================================
-
-bool readDouble(const std::wstring& prompt, double& value) {
-    std::wcout << prompt;
-
-    std::wstring input;
-
-    if (!std::getline(std::wcin, input)) {
-        return false;
-    }
-
-    std::wistringstream stream(input);
-    stream >> value;
-
-    if (stream.fail()) {
-        return false;
-    }
-
-    stream >> std::ws;
-
-    if (!stream.eof()) {
-        return false;
-    }
-
-    return std::isfinite(value);
-}
-
-// =====================================================
-// US60 - Demo Seed for Analyzed Test Pending Diagnosis
-// =====================================================
-
-void seedDemoAnalyzedTestForUS60() {
-    auto &app = App::getInstance();
-    auto testService = app.getRegisteredTestService();
-
-    auto demoTest = testService->create(RegisteredTestDTO(
-        L"12345678",
-        L"LAB01",
-        L"0001",
-        {L"RBC01", L"WBC01", L"PLT01"},
-        L"2026-12-16",
-        L"2026-12-17"
-    ));
-
-    demoTest->addParameterResult(ParameterResult(
-        L"RBC01", L"Red Blood Cells", L"4.8", L"10^12/L", L"4.2 - 5.9", L"2026-12-17 14:30"
-    ));
-    demoTest->addParameterResult(ParameterResult(
-        L"WBC01", L"White Blood Cells", L"12.4", L"10^9/L", L"4.0 - 11.0", L"2026-12-17 14:32"
-    ));
-    demoTest->addParameterResult(ParameterResult(
-        L"PLT01", L"Platelets", L"240", L"10^9/L", L"150.0 - 450.0", L"2026-12-17 14:35"
-    ));
-
-    if (testService->save(demoTest).isNOK()) {
-        throw std::runtime_error("Failed to seed demo analyzed test for US60.");
-    }
-}
 
 // =====================================================
 // US31 - Demo Seed for Completed Tests with Reports
@@ -161,128 +96,6 @@ void seedDemoCompletedTestsForUS31() {
 }
 
 // =====================================================
-// US11 - Register Parameter
-// =====================================================
-
-void registerParameter(RegisterParameter& service) {
-    std::wstring ID;
-    std::wstring name;
-    std::wstring description;
-    std::wstring metric;
-    std::wstring option;
-
-    std::wcout << L"\n===== US11 - REGISTER PARAMETER =====\n";
-
-    std::wcout << L"ID: ";
-    if (!std::getline(std::wcin, ID)) {
-        return;
-    }
-
-    std::wcout << L"Name: ";
-    if (!std::getline(std::wcin, name)) {
-        return;
-    }
-
-    std::wcout << L"Description: ";
-    if (!std::getline(std::wcin, description)) {
-        return;
-    }
-
-    std::wcout << L"Metric: ";
-    if (!std::getline(std::wcin, metric)) {
-        return;
-    }
-
-    std::wcout << L"\nMetric type:\n";
-    std::wcout << L"1 - Numeric\n";
-    std::wcout << L"2 - Qualitative\n";
-    std::wcout << L"Choose an option: ";
-
-    if (!std::getline(std::wcin, option)) {
-        return;
-    }
-
-    MetricType metricType;
-
-    if (option == L"1") {
-        metricType = MetricType::Numeric;
-    } else if (option == L"2") {
-        metricType = MetricType::Qualitative;
-    } else {
-        std::wcout << L"Invalid metric type.\n";
-        return;
-    }
-
-    std::optional<double> minimum;
-    std::optional<double> maximum;
-
-    if (metricType == MetricType::Numeric) {
-        std::wcout
-            << L"\nNumeric parameters require both "
-            << L"minimum and maximum reference values.\n";
-
-        double minValue;
-        double maxValue;
-
-        if (!readDouble(L"Minimum reference value: ", minValue)) {
-            std::wcout
-                << L"\nRegistration failed: Invalid minimum reference value.\n";
-            return;
-        }
-
-        if (!readDouble(L"Maximum reference value: ", maxValue)) {
-            std::wcout
-                << L"\nRegistration failed: Invalid maximum reference value.\n";
-            return;
-        }
-
-        if (minValue > maxValue) {
-            std::wcout
-                << L"\nRegistration failed: Minimum reference value "
-                << L"cannot exceed maximum reference value.\n";
-            return;
-        }
-
-        minimum = minValue;
-        maximum = maxValue;
-
-    } else {
-        std::wcout
-            << L"\nQualitative metric selected. "
-            << L"No numeric reference values required.\n";
-    }
-
-    try {
-        bool success = service.execute(
-            ID,
-            name,
-            description,
-            metric,
-            metricType,
-            minimum,
-            maximum
-        );
-
-        if (success) {
-            std::wcout << L"\nParameter registered successfully!\n";
-        } else {
-            std::wcout << L"\nError: Parameter ID already exists.\n";
-        }
-
-    } catch (const std::invalid_argument& exception) {
-        std::wcout << L"\nRegistration failed: ";
-
-        const std::string message = exception.what();
-
-        for (char character : message) {
-            std::wcout << static_cast<wchar_t>(character);
-        }
-
-        std::wcout << L'\n';
-    }
-}
-
-// =====================================================
 // US13 - List Employees by Role
 // =====================================================
 
@@ -329,7 +142,6 @@ void listEmployeesByRole(const ListEmployeesByRole& service) {
 // =====================================================
 
 void showAdministratorMenu(
-    RegisterParameter& registerParameterService,
     const ListEmployeesByRole& listEmployeesService
 ) {
     std::wstring option;
@@ -337,8 +149,7 @@ void showAdministratorMenu(
     do {
         std::wcout << L"\n===== ADMINISTRATOR MENU =====\n";
         std::wcout << L"1 - Register Clinical Analysis Laboratory (US14)\n";
-        std::wcout << L"2 - Register Parameter (US11)\n";
-        std::wcout << L"3 - List Employees by Role (US13)\n";
+        std::wcout << L"2 - List Employees by Role (US13)\n";
         std::wcout << L"0 - Return\n";
         std::wcout << L"Choose an option: ";
 
@@ -353,9 +164,6 @@ void showAdministratorMenu(
             view.show();
 
         } else if (option == L"2") {
-            registerParameter(registerParameterService);
-
-        } else if (option == L"3") {
             listEmployeesByRole(listEmployeesService);
 
         } else if (option != L"0") {
@@ -516,7 +324,6 @@ void showMedicalLabTechnicianMenu() {
 }
 
 // =====================================================
-// Main Application
 // US60 - Specialist Doctor Menu
 // =====================================================
 
@@ -552,13 +359,9 @@ void showSpecialistDoctorMenu() {
 
 int main() {
 
-    // US11 - Parameter Registration
+    // Parameter repository populated by Bootstrap
 
     ParameterRepository parameterRepository;
-
-    RegisterParameter registerParameterService(
-        parameterRepository
-    );
 
     // US13 - Employee Consultation
 
@@ -574,9 +377,10 @@ int main() {
         auto clients = app.getClientService();
         auto laboratories = app.getClinicalAnalysisLaboratoryService();
         auto testTypes = app.getTestTypeService();
+        auto registeredTests = app.getRegisteredTestService();
         Bootstrap::load(parameterRepository, *clients, *laboratories, *testTypes);
         Bootstrap::loadEmployees(employeeRepository);
-        seedDemoAnalyzedTestForUS60();
+        Bootstrap::loadAnalyzedTestsForUS60(*registeredTests);
         seedDemoCompletedTestsForUS31();
     } catch (const std::exception &exception) {
         std::cerr << "Application initialization failed: " << exception.what() << '\n';
@@ -593,17 +397,17 @@ int main() {
             << L"Simulated authentication - select your role:\n";
 
         std::wcout
-            << L"1 - Administrator (US11, US13, US14)\n";
+            << L"1 - Administrator (US13, US14)\n";
 
         std::wcout
             << L"2 - Laboratory Receptionist (US20, US21)\n";
 
         std::wcout
             << L"3 - Client (US30, US31)\n";
-            
+
         std::wcout
             << L"4 - Medical Lab Technician (US40)\n";
-            
+
         std::wcout
             << L"5 - Specialist Doctor (US60)\n";
 
@@ -619,7 +423,6 @@ int main() {
         if (option == L"1") {
 
             showAdministratorMenu(
-                registerParameterService,
                 listEmployeesService
             );
 
@@ -639,8 +442,7 @@ int main() {
 
             showSpecialistDoctorMenu();
 
-        } 
-        else if (option == L"0") {
+        } else if (option == L"0") {
 
             std::wcout << L"Exiting application...\n";
 

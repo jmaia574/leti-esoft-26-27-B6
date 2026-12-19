@@ -33,8 +33,6 @@ add_library(Core
         sources/domain/parameter/Parameter.cpp
         headers/domain/parameter/ParameterRepository.h
         sources/domain/parameter/ParameterRepository.cpp
-        headers/domain/parameter/RegisterParameter.h
-        sources/domain/parameter/RegisterParameter.cpp
 
         # =====================================================
         # Shared TestType Domain & Persistence (Bootstrap / US21 / US31 / US60)

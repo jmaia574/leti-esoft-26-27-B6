@@ -42,4 +42,4 @@ Finally, keep in mind that each User Story is not isolated — it must be integr
 | [US21](system-documentation/US21/US21.md) (SDP Activities)                      |          |          | 1211902  |          |
 | [US30](system-documentation/US30/US30.md) (SDP Activities)                      |          |          | 1200858  |          |
 | [US31](system-documentation/US31/US31.md) (SDP Activities)                      |          |          |          | 1240708  |
-
+| [US60](system-documentation/US60/US60.md) (SDP Activities)                      |          |          |          | 1200858  |
