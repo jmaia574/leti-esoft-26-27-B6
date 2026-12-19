@@ -40,12 +40,13 @@ protected:
         );
         testTypeService = make_shared<TestTypeService>(factory.getTestTypeRepository());
         testService = make_shared<RegisteredTestService>(
-    factory.getClientRepository(),
-    factory.getClinicalAnalysisLaboratoryRepository(),
-    factory.getTestTypeRepository(),
-    factory.getRegisteredTestRepository(),
-    make_shared<SimulatedBarcodeGenerator>()
-);
+            factory.getClientRepository(),
+            factory.getClinicalAnalysisLaboratoryRepository(),
+            factory.getTestTypeRepository(),
+            factory.getRegisteredTestRepository(),
+            make_shared<SimulatedBarcodeGenerator>()
+        );
+
         // Reuse Bootstrap to populate parameters, test types, labs, and clients (12345678 & 87654321).
         Bootstrap::load(parameterRepository, *clientService, *labService, *testTypeService);
 

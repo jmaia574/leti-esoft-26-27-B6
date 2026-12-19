@@ -69,10 +69,12 @@ deactivate Service
 
 Service -> Service : sortByCollectionDateDesc(completedTests)
 activate Service
-Service -> Test : getSampleCollectionDate()
-activate Test
-Test --> Service : sampleCollectionDate
-deactivate Test
+loop for each test in completedTests
+    Service -> Test : getSampleCollectionDate()
+    activate Test
+    Test --> Service : sampleCollectionDate
+    deactivate Test
+end
 Service --> Service : completedTests
 deactivate Service
 

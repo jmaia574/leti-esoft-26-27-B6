@@ -116,6 +116,9 @@ void seedDemoCompletedTestsForUS31() {
         L"2026-12-09",
         L"2026-12-10"
     ));
+    if (olderBloodTest->recordSamples({L"SEED-US31-001"}, L"MLT01").isNOK()) {
+        throw std::runtime_error("Failed to record demo sample for older US31 test.");
+    }
     olderBloodTest->addParameterResult(ParameterResult(
         L"RBC01", L"Red Blood Cells", L"4.9", L"10^12/L", L"4.2 - 5.9", L"2026-12-10 11:00"
     ));
@@ -142,6 +145,9 @@ void seedDemoCompletedTestsForUS31() {
         L"2026-12-14",
         L"2026-12-15"
     ));
+    if (recentCovidTest->recordSamples({L"SEED-US31-002"}, L"MLT01").isNOK()) {
+        throw std::runtime_error("Failed to record demo sample for recent US31 test.");
+    }
     recentCovidTest->addParameterResult(ParameterResult(
         L"COV01", L"SARS-CoV-2", L"Negative", L"Positive/Negative", L"", L"2026-12-15 15:20"
     ));

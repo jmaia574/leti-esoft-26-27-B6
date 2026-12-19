@@ -23,17 +23,17 @@ public:
         const list<shared_ptr<TestTypeParameter>> &selectedParameters
     );
 
-   static EligibleRegisteredTestDTO toDTO(
-    const shared_ptr<RegisteredTest> &test
-);
+    static EligibleRegisteredTestDTO toDTO(
+        const shared_ptr<RegisteredTest> &test
+    );
 
-static list<TestSummaryDTO> toSummaryDTO(
-    const list<shared_ptr<RegisteredTest>> &tests
-);
+    static list<TestSummaryDTO> toSummaryDTO(
+        const list<shared_ptr<RegisteredTest>> &tests
+    );
 
-static TestResultDTO toResultDTO(
-    const shared_ptr<RegisteredTest> &test
-);
+    static TestResultDTO toResultDTO(
+        const shared_ptr<RegisteredTest> &test
+    );
 };
 
 #endif // LETI_ESOFT_26_27_B6_REGISTEREDTESTMAPPER_H

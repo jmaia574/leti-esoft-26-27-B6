@@ -32,12 +32,12 @@ protected:
     void SetUp() override {
         mockTestRepo = make_shared<StrictMock<RegisteredTestRepositoryMock>>();
         service = make_shared<RegisteredTestService>(
-    factory.getClientRepository(),
-    factory.getClinicalAnalysisLaboratoryRepository(),
-    factory.getTestTypeRepository(),
-    mockTestRepo,
-    make_shared<SimulatedBarcodeGenerator>()
-);
+            factory.getClientRepository(),
+            factory.getClinicalAnalysisLaboratoryRepository(),
+            factory.getTestTypeRepository(),
+            mockTestRepo,
+            make_shared<SimulatedBarcodeGenerator>()
+        );
 
         clientA = make_shared<Client>(
             L"John Doe", L"12345678", L"1234567890", L"1992-04-10",

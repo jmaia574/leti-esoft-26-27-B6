@@ -61,7 +61,7 @@ US13 displays ID, name, and role as a proposed output subset. The shared entity 
 
 ## 5. Implementation Status
 
-The full project (`Core`, `ConsoleApp`, and `CoreTests`) builds cleanly with CMake, Ninja, and MinGW g++ 13.1 (C++17), with **149 / 149 automated GoogleTest/GoogleMock tests passing** across 27 test suites. The earlier Sprint 2 `Employee::getCode()` / `getID()` mismatch and Windows locale fallback issues have been resolved.
+The full project (`Core`, `ConsoleApp`, and `CoreTests`) builds cleanly with CMake, Ninja, and MinGW g++ 13.1 (C++17), with **161 / 161 automated GoogleTest/GoogleMock tests passing** across 31 test suites. The earlier Sprint 2 `Employee::getCode()` / `getID()` mismatch and Windows locale fallback issues have been resolved.
 
 | Area | Present in the repository | Remaining integration or verification |
 |:---|:---|:---|
@@ -74,7 +74,7 @@ The full project (`Core`, `ConsoleApp`, and `CoreTests`) builds cleanly with CMa
 | US21 | `RegisteredTest`, `RegisteredTestId`, `TestTypeParameter`, DTO/Mapper, `TestTypeService`, `RegisteredTestService`, `RegisteredTestRepository` / `MemoryRegisteredTestRepository`, `RegisterTestController`, `RegisterTestView`, `Bootstrap`, console integration, and passing GoogleTest/GoogleMock tests | Shared across Sprint 4 stories (`US31`, `US40`, `US60`). |
 | US30 | `Client::updatePersonalData`, `ClientMapper::toDTO`/`updateModel`, `ClientService::updatePersonalData`, `UpdateClientDataController`, `UpdateClientDataView`, console integration, and passing GoogleTest/GoogleMock tests | Integrated in `showClientMenu` alongside US31. |
 | US31 | `TestSummaryDTO`, `TestResultDTO`, `RegisteredTestMapper::toSummaryDTO`/`toResultDTO`, `RegisteredTestService::getCompletedTestsByClient`/`getCompletedTestById`, `ViewTestHistoryController`, `ViewTestHistoryView`, `Bootstrap`-backed demo data in `ConsoleApp`, and 13 passing GoogleTest/GoogleMock unit and integration tests | Ready for relational database repository plugging via `RepositoryFactory`. |
-| US40 | Requirements specification, OO analysis, design diagrams (`US40.md` + SSD, DM, SD, CD SVGs), `Sample` model, and `RegisteredTest::recordSamples` | Barcode generator abstraction, controller, view, console option, and US40 tests remain in progress. |
+| US40 | `Sample`, `RegisteredTest::recordSamples`, `BarcodeGenerator` / `SimulatedBarcodeGenerator`, `EligibleRegisteredTestDTO`, `RegisteredTestMapper::toDTO`, `RegisteredTestRepository::findEligibleTests`, `RegisteredTestService::getEligibleTests`/`recordSamples`, `RecordSamplesController`, `RecordSamplesView`, `Bootstrap::loadEmployees`, console integration, and passing GoogleTest/GoogleMock tests | Ready for external barcode API adapter substitution via `BarcodeGenerator` and relational database repository plugging via `RepositoryFactory`. |
 | US60 | `Diagnosis`, `Report`, `ParameterResult`, `TestForDiagnosisDTO`, `ReportDTO`, `DiagnosisReportMapper`, `DiagnosisReportService`, `NotificationService`/`SimulatedNotificationService`, `CreateDiagnosisReportController`, `CreateDiagnosisReportView`, console integration, and passing tests | Supplies completed reports immediately visible in US31. |
 | Cross-cutting | `App` Singleton, `config.ini` (`PERSISTENCE_MODE memory`), `RepositoryFactory` / `MemoryRepositoryFactory`, simulated role authentication in `ConsoleApp`, and 6 passing `StringUtils` tests | Relational database factory/repositories and production authentication remain future-sprint work. |
 
@@ -84,7 +84,7 @@ The revised diagrams express the aligned design. Differences that remain in code
 
 The following checks are required after implementation and API alignment:
 
-1. Build the current Core and ConsoleApp, then run the existing US10, US11, and employee tests. Run US12 tests once implemented. Historical pass counts must not substitute for this verification.
+1. Build the current Core, ConsoleApp, and CoreTests targets, then run the full automated test suite (`CoreTests`). Historical pass counts must not substitute for this verification.
 2. Register Test Types and Parameters independently, preserving each story's format, uniqueness, and metric rules. When the association operation is implemented, link existing entries through TestTypeParameter and verify their identities are preserved.
 3. With an initially empty employee repository, consult a role through US13 and confirm a valid empty result.
 4. Register employees through US12 with distinct contacts, including two sharing a role and another with a different role. Verify numeric IDs and then list the first role through US13, checking the same IDs, names, roles, and matching count.

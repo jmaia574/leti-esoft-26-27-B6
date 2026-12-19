@@ -1,8 +1,6 @@
 #include "domain/mappers/RegisteredTestMapper.h"
 #include <stdexcept>
 
-#include <stdexcept>
-
 shared_ptr<RegisteredTest> RegisteredTestMapper::toModel(
     const wstring &testId,
     const RegisteredTestDTO &dto,
@@ -43,6 +41,7 @@ EligibleRegisteredTestDTO RegisteredTestMapper::toDTO(
         testId, clientName, citizenCardNumber, testTypeDescription
     );
 }
+
 list<TestSummaryDTO> RegisteredTestMapper::toSummaryDTO(
     const list<shared_ptr<RegisteredTest>> &tests
 ) {

@@ -6,7 +6,7 @@ This document presents the Use Case Diagram of the UK Labs Management System (UK
 
 The diagram identifies the main system actors, functional requirements, and interactions derived from the UK Labs Project Assignment.
 
-The use cases represent the system's functional scope. Sprint 2 (`US10`-`US13`), Sprint 3 (`US14`, `US20`, `US21`, `US30`), and Sprint 4 (`US31`, `US40`, `US60`) refine selected capabilities, as mapped in Section 4. `UC` identifiers in this document and `US` identifiers in the sprint folders are separate numbering schemes.
+The use cases represent the system's functional scope. Sprint 2 (`US10`-`US13`), Sprint 3 (`US14`, `US20`, `US21`, `US30`), and Sprint 4 (`US31`, `US40`, `US50`, `US60`) refine selected capabilities, as mapped in Section 4. `UC` identifiers in this document and `US` identifiers in the sprint folders are separate numbering schemes.
 
 ## 2. Use Case Diagram
 
@@ -69,6 +69,7 @@ The `UC` identifiers are the team's business-scope organization, not aliases for
 |:---|:---|:---|
 | [US31 - View Test History and Results](../US31/US31.md) | UC12 - View Test Results and Report | Allows an authenticated Client to view an ordered list of completed tests (descending by sample collection date) and select a test to inspect its sample collection date, parameter results framed within reference values (when defined), and diagnosis report via `App`, `RepositoryFactory`, `RegisteredTestService`, `RegisteredTestRepository`, `RegisteredTestMapper`, `TestSummaryDTO`, and `TestResultDTO`. |
 | [US40 - Record Samples](../US40/US40.md) | UC08 - Register Sample; UC09 - Obtain Sample Barcode | Records biological samples with automatically generated barcodes on registered tests (`US21`) at the technician's laboratory (`US14`). |
+| US50 - Record Chemical Analysis Results | UC10 - Record Chemical Analysis Results | Identifies a registered test by sample barcode (`US40`) and records chemical analysis `ParameterResult` values for its prescribed parameters. |
 | [US60 - Make Diagnosis and Write Report](../US60/US60.md) | UC11 - Prepare Diagnostic Report | Reviews recorded chemical analysis parameter results, persists `Diagnosis` and `Report` on `RegisteredTest`, notifies the `Client`, and makes results visible in `US31`. |
 
 In particular, `UC10` is not `US10`, `UC11` is not `US11`, `UC12` is not `US12`, and `UC13` is not `US13`. The diagram notes show this refinement mapping; they do not assert additional UML include or extend relationships between the stories. [The integration overview](../README.md) records the current implementation status.

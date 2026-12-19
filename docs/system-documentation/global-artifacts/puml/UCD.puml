@@ -1,5 +1,5 @@
 @startuml
-title UKLabsMS - Business Use Cases (UC identifiers)\nSprint 2 & Sprint 3 story mapping
+title UKLabsMS - Business Use Cases (UC identifiers)\nSprint 2, Sprint 3 & Sprint 4 story mapping
 
 left to right direction
 skinparam backgroundColor #FFFFFF
@@ -25,11 +25,11 @@ rectangle "UKLabsMS" {
     usecase "UC05\nManage Parameters\n(US11)" as UC_Parameters
     usecase "UC06\nRegister Client\n(US20)" as UC_RegisterClient
     usecase "UC07\nRegister Prescribed Test\n(US21)" as UC_RegisterTest
-    usecase "UC08\nRegister Sample" as UC_RegisterSample
-    usecase "UC09\nObtain Sample Barcode" as UC_Barcode
-    usecase "UC10\nRecord Chemical Analysis Results" as UC_RecordTestResults
-    usecase "UC11\nPrepare Diagnostic Report" as UC_WriteDiagnosis
-    usecase "UC12\nView Test Results and Report" as UC_ViewResults
+    usecase "UC08\nRegister Sample\n(US40)" as UC_RegisterSample
+    usecase "UC09\nObtain Sample Barcode\n(US40)" as UC_Barcode
+    usecase "UC10\nRecord Chemical Analysis Results\n(US50)" as UC_RecordTestResults
+    usecase "UC11\nPrepare Diagnostic Report\n(US60)" as UC_WriteDiagnosis
+    usecase "UC12\nView Test Results and Report\n(US31)" as UC_ViewResults
     usecase "UC13\nUpdate Personal Data\n(US30)" as UC_UpdateClientData
 }
 
@@ -65,6 +65,10 @@ legend bottom
   | Sprint 3 | US20 - Register a Client | UC06 - Register Client |
   | Sprint 3 | US21 - Register a Prescribed Test | UC07 - Register Prescribed Test |
   | Sprint 3 | US30 - Update Client Personal Data | UC13 - Update Personal Data |
+  | Sprint 4 | US31 - View Test History and Results | UC12 - View Test Results and Report |
+  | Sprint 4 | US40 - Record Samples | UC08 - Register Sample; UC09 - Obtain Sample Barcode |
+  | Sprint 4 | US50 - Record Chemical Analysis Results | UC10 - Record Chemical Analysis Results |
+  | Sprint 4 | US60 - Make Diagnosis and Write Report | UC11 - Prepare Diagnostic Report |
 
   **Business Rules:**
   - UC11: After completing the diagnostic report, the system notifies the client via SMS and/or e-mail.

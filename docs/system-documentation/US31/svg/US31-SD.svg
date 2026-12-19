@@ -1,59 +1,60 @@
-<svg xmlns="http://www.w3.org/2000/svg" version="1.1" style="width:3506px;height:2141px;background:#FFFFFF;" width="3506px" height="2141px" viewBox="0 0 3506 2141">
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" style="width:3506px;height:2181px;background:#FFFFFF;" width="3506px" height="2181px" viewBox="0 0 3506 2181">
 <g class="title"><text x="1625.50" y="28" fill="#000" font-size="14" font-weight="700">US31 - View Test History and Results</text><text x="1670.50" y="45" fill="#000" font-size="14" font-weight="700">Sequence Diagram (SD)</text></g>
-<g><title>Client</title><line x1="65.00" y1="152.00" x2="65.00" y2="2046.00" style="stroke:#181818;stroke-width:0.5;stroke-dasharray:5,5;"/></g>
-<g><title>:ViewTestHistoryView</title><line x1="576.28" y1="152.00" x2="576.28" y2="2046.00" style="stroke:#181818;stroke-width:0.5;stroke-dasharray:5,5;"/></g>
-<g><title>:ViewTestHistoryController</title><line x1="886.68" y1="239.50" x2="886.68" y2="2046.00" style="stroke:#181818;stroke-width:0.5;stroke-dasharray:5,5;"/></g>
-<g><title>App</title><line x1="1041.64" y1="152.00" x2="1041.64" y2="2046.00" style="stroke:#181818;stroke-width:0.5;stroke-dasharray:5,5;"/></g>
-<g><title>app:App</title><line x1="1133.32" y1="152.00" x2="1133.32" y2="2046.00" style="stroke:#181818;stroke-width:0.5;stroke-dasharray:5,5;"/></g>
-<g><title>:RepositoryFactory</title><line x1="1365.32" y1="152.00" x2="1365.32" y2="2046.00" style="stroke:#181818;stroke-width:0.5;stroke-dasharray:5,5;"/></g>
-<g><title>:RegisteredTestService</title><line x1="1563.40" y1="451.50" x2="1563.40" y2="2046.00" style="stroke:#181818;stroke-width:0.5;stroke-dasharray:5,5;"/></g>
-<g><title>:RegisteredTestRepository</title><line x1="1995.28" y1="152.00" x2="1995.28" y2="2046.00" style="stroke:#181818;stroke-width:0.5;stroke-dasharray:5,5;"/></g>
-<g><title>:RegisteredTest</title><line x1="2194.48" y1="152.00" x2="2194.48" y2="2046.00" style="stroke:#181818;stroke-width:0.5;stroke-dasharray:5,5;"/></g>
-<g><title>:ParameterResult</title><line x1="2360.64" y1="152.00" x2="2360.64" y2="2046.00" style="stroke:#181818;stroke-width:0.5;stroke-dasharray:5,5;"/></g>
-<g><title>:Report</title><line x1="2496.56" y1="152.00" x2="2496.56" y2="2046.00" style="stroke:#181818;stroke-width:0.5;stroke-dasharray:5,5;"/></g>
-<g><title>RegisteredTestMapper</title><line x1="2702.32" y1="152.00" x2="2702.32" y2="2046.00" style="stroke:#181818;stroke-width:0.5;stroke-dasharray:5,5;"/></g>
-<g><title>:TestSummaryDTO</title><line x1="3225.36" y1="1133.50" x2="3225.36" y2="2046.00" style="stroke:#181818;stroke-width:0.5;stroke-dasharray:5,5;"/></g>
-<g><title>:TestResultDTO</title><line x1="3398.24" y1="1931.50" x2="3398.24" y2="2046.00" style="stroke:#181818;stroke-width:0.5;stroke-dasharray:5,5;"/></g>
+<g><title>Client</title><line x1="65.00" y1="152.00" x2="65.00" y2="2086.00" style="stroke:#181818;stroke-width:0.5;stroke-dasharray:5,5;"/></g>
+<g><title>:ViewTestHistoryView</title><line x1="576.28" y1="152.00" x2="576.28" y2="2086.00" style="stroke:#181818;stroke-width:0.5;stroke-dasharray:5,5;"/></g>
+<g><title>:ViewTestHistoryController</title><line x1="886.68" y1="239.50" x2="886.68" y2="2086.00" style="stroke:#181818;stroke-width:0.5;stroke-dasharray:5,5;"/></g>
+<g><title>App</title><line x1="1041.64" y1="152.00" x2="1041.64" y2="2086.00" style="stroke:#181818;stroke-width:0.5;stroke-dasharray:5,5;"/></g>
+<g><title>app:App</title><line x1="1133.32" y1="152.00" x2="1133.32" y2="2086.00" style="stroke:#181818;stroke-width:0.5;stroke-dasharray:5,5;"/></g>
+<g><title>:RepositoryFactory</title><line x1="1365.32" y1="152.00" x2="1365.32" y2="2086.00" style="stroke:#181818;stroke-width:0.5;stroke-dasharray:5,5;"/></g>
+<g><title>:RegisteredTestService</title><line x1="1563.40" y1="451.50" x2="1563.40" y2="2086.00" style="stroke:#181818;stroke-width:0.5;stroke-dasharray:5,5;"/></g>
+<g><title>:RegisteredTestRepository</title><line x1="1995.28" y1="152.00" x2="1995.28" y2="2086.00" style="stroke:#181818;stroke-width:0.5;stroke-dasharray:5,5;"/></g>
+<g><title>:RegisteredTest</title><line x1="2194.48" y1="152.00" x2="2194.48" y2="2086.00" style="stroke:#181818;stroke-width:0.5;stroke-dasharray:5,5;"/></g>
+<g><title>:ParameterResult</title><line x1="2360.64" y1="152.00" x2="2360.64" y2="2086.00" style="stroke:#181818;stroke-width:0.5;stroke-dasharray:5,5;"/></g>
+<g><title>:Report</title><line x1="2496.56" y1="152.00" x2="2496.56" y2="2086.00" style="stroke:#181818;stroke-width:0.5;stroke-dasharray:5,5;"/></g>
+<g><title>RegisteredTestMapper</title><line x1="2702.32" y1="152.00" x2="2702.32" y2="2086.00" style="stroke:#181818;stroke-width:0.5;stroke-dasharray:5,5;"/></g>
+<g><title>:TestSummaryDTO</title><line x1="3225.36" y1="1173.50" x2="3225.36" y2="2086.00" style="stroke:#181818;stroke-width:0.5;stroke-dasharray:5,5;"/></g>
+<g><title>:TestResultDTO</title><line x1="3398.24" y1="1971.50" x2="3398.24" y2="2086.00" style="stroke:#181818;stroke-width:0.5;stroke-dasharray:5,5;"/></g>
 <g class="fragment"><rect x="1539.40" y="612.00" width="683.08" height="82.00" fill="none" style="stroke:#475569;stroke-width:1.2;"/><polygon points="1539.40,612.00 1587.40,612.00 1587.40,625.00 1581.40,631.00 1539.40,631.00" fill="#EFF6FF" style="stroke:#475569;stroke-width:1;"/><text x="1549.40" y="626.00" fill="#000" font-size="13" font-weight="700">loop</text><text x="1597.40" y="626.00" fill="#000" font-size="12" font-weight="700">[for each test in tests]</text></g>
-<g class="fragment"><rect x="2166.48" y="922.00" width="1152.64" height="228.00" fill="none" style="stroke:#475569;stroke-width:1.2;"/><polygon points="2166.48,922.00 2214.48,922.00 2214.48,935.00 2208.48,941.00 2166.48,941.00" fill="#EFF6FF" style="stroke:#475569;stroke-width:1;"/><text x="2176.48" y="936.00" fill="#000" font-size="13" font-weight="700">loop</text><text x="2224.48" y="936.00" fill="#000" font-size="12" font-weight="700">[for each test in completedTests]</text></g>
-<g class="fragment"><rect x="2332.64" y="1646.00" width="397.68" height="80.00" fill="none" style="stroke:#475569;stroke-width:1.2;"/><polygon points="2332.64,1646.00 2380.64,1646.00 2380.64,1659.00 2374.64,1665.00 2332.64,1665.00" fill="#EFF6FF" style="stroke:#475569;stroke-width:1;"/><text x="2342.64" y="1660.00" fill="#000" font-size="13" font-weight="700">loop</text><text x="2390.64" y="1660.00" fill="#000" font-size="12" font-weight="700">[for each paramResult in parameterResults]</text></g>
-<rect class="act-bar" x="60.00" y="184.00" width="10" height="1838.00" fill="#FFF" style="stroke:#181818;stroke-width:1;"/>
-<rect class="act-bar" x="571.28" y="184.00" width="10" height="1048.00" fill="#FFF" style="stroke:#181818;stroke-width:1;"/>
-<rect class="act-bar" x="571.28" y="1274.00" width="10" height="748.00" fill="#FFF" style="stroke:#181818;stroke-width:1;"/>
-<rect class="act-bar" x="881.68" y="268.00" width="10" height="936.00" fill="#FFF" style="stroke:#181818;stroke-width:1;"/>
+<g class="fragment"><rect x="1539.40" y="774.00" width="683.08" height="82.00" fill="none" style="stroke:#475569;stroke-width:1.2;"/><polygon points="1539.40,774.00 1587.40,774.00 1587.40,787.00 1581.40,793.00 1539.40,793.00" fill="#EFF6FF" style="stroke:#475569;stroke-width:1;"/><text x="1549.40" y="788.00" fill="#000" font-size="13" font-weight="700">loop</text><text x="1597.40" y="788.00" fill="#000" font-size="12" font-weight="700">[for each test in completedTests]</text></g>
+<g class="fragment"><rect x="2166.48" y="962.00" width="1152.64" height="228.00" fill="none" style="stroke:#475569;stroke-width:1.2;"/><polygon points="2166.48,962.00 2214.48,962.00 2214.48,975.00 2208.48,981.00 2166.48,981.00" fill="#EFF6FF" style="stroke:#475569;stroke-width:1;"/><text x="2176.48" y="976.00" fill="#000" font-size="13" font-weight="700">loop</text><text x="2224.48" y="976.00" fill="#000" font-size="12" font-weight="700">[for each test in completedTests]</text></g>
+<g class="fragment"><rect x="2332.64" y="1686.00" width="397.68" height="80.00" fill="none" style="stroke:#475569;stroke-width:1.2;"/><polygon points="2332.64,1686.00 2380.64,1686.00 2380.64,1699.00 2374.64,1705.00 2332.64,1705.00" fill="#EFF6FF" style="stroke:#475569;stroke-width:1;"/><text x="2342.64" y="1700.00" fill="#000" font-size="13" font-weight="700">loop</text><text x="2390.64" y="1700.00" fill="#000" font-size="12" font-weight="700">[for each paramResult in parameterResults]</text></g>
+<rect class="act-bar" x="60.00" y="184.00" width="10" height="1878.00" fill="#FFF" style="stroke:#181818;stroke-width:1;"/>
+<rect class="act-bar" x="571.28" y="184.00" width="10" height="1088.00" fill="#FFF" style="stroke:#181818;stroke-width:1;"/>
+<rect class="act-bar" x="571.28" y="1314.00" width="10" height="748.00" fill="#FFF" style="stroke:#181818;stroke-width:1;"/>
+<rect class="act-bar" x="881.68" y="268.00" width="10" height="976.00" fill="#FFF" style="stroke:#181818;stroke-width:1;"/>
 <rect class="act-bar" x="1036.64" y="296.00" width="10" height="26.00" fill="#FFF" style="stroke:#181818;stroke-width:1;"/>
 <rect class="act-bar" x="1128.32" y="350.00" width="10" height="130.00" fill="#FFF" style="stroke:#181818;stroke-width:1;"/>
 <rect class="act-bar" x="1360.32" y="376.00" width="10" height="26.00" fill="#FFF" style="stroke:#181818;stroke-width:1;"/>
-<rect class="act-bar" x="1558.40" y="510.00" width="10" height="366.00" fill="#FFF" style="stroke:#181818;stroke-width:1;"/>
+<rect class="act-bar" x="1558.40" y="510.00" width="10" height="406.00" fill="#FFF" style="stroke:#181818;stroke-width:1;"/>
 <rect class="act-bar" x="1990.28" y="536.00" width="10" height="26.00" fill="#FFF" style="stroke:#181818;stroke-width:1;"/>
 <rect class="act-bar" x="2189.48" y="652.00" width="10" height="26.00" fill="#FFF" style="stroke:#181818;stroke-width:1;"/>
-<rect class="act-bar" x="2189.48" y="784.00" width="10" height="26.00" fill="#FFF" style="stroke:#181818;stroke-width:1;"/>
-<rect class="act-bar" x="2697.32" y="906.00" width="10" height="270.00" fill="#FFF" style="stroke:#181818;stroke-width:1;"/>
-<rect class="act-bar" x="2189.48" y="962.00" width="10" height="24.00" fill="#FFF" style="stroke:#181818;stroke-width:1;"/>
-<rect class="act-bar" x="2189.48" y="1010.00" width="10" height="24.00" fill="#FFF" style="stroke:#181818;stroke-width:1;"/>
-<rect class="act-bar" x="2189.48" y="1058.00" width="10" height="24.00" fill="#FFF" style="stroke:#181818;stroke-width:1;"/>
-<rect class="act-bar" x="881.68" y="1302.00" width="10" height="678.00" fill="#FFF" style="stroke:#181818;stroke-width:1;"/>
-<rect class="act-bar" x="1558.40" y="1330.00" width="10" height="174.00" fill="#FFF" style="stroke:#181818;stroke-width:1;"/>
-<rect class="act-bar" x="1990.28" y="1356.00" width="10" height="26.00" fill="#FFF" style="stroke:#181818;stroke-width:1;"/>
-<rect class="act-bar" x="2189.48" y="1406.00" width="10" height="24.00" fill="#FFF" style="stroke:#181818;stroke-width:1;"/>
-<rect class="act-bar" x="2189.48" y="1454.00" width="10" height="24.00" fill="#FFF" style="stroke:#181818;stroke-width:1;"/>
-<rect class="act-bar" x="2697.32" y="1532.00" width="10" height="420.00" fill="#FFF" style="stroke:#181818;stroke-width:1;"/>
-<rect class="act-bar" x="2189.48" y="1558.00" width="10" height="24.00" fill="#FFF" style="stroke:#181818;stroke-width:1;"/>
-<rect class="act-bar" x="2189.48" y="1606.00" width="10" height="24.00" fill="#FFF" style="stroke:#181818;stroke-width:1;"/>
-<rect class="act-bar" x="2355.64" y="1686.00" width="10" height="24.00" fill="#FFF" style="stroke:#181818;stroke-width:1;"/>
-<rect class="act-bar" x="2189.48" y="1752.00" width="10" height="24.00" fill="#FFF" style="stroke:#181818;stroke-width:1;"/>
-<rect class="act-bar" x="2491.56" y="1800.00" width="10" height="24.00" fill="#FFF" style="stroke:#181818;stroke-width:1;"/>
-<rect class="act-bar" x="2491.56" y="1848.00" width="10" height="24.00" fill="#FFF" style="stroke:#181818;stroke-width:1;"/>
+<rect class="act-bar" x="2189.48" y="814.00" width="10" height="26.00" fill="#FFF" style="stroke:#181818;stroke-width:1;"/>
+<rect class="act-bar" x="2697.32" y="946.00" width="10" height="270.00" fill="#FFF" style="stroke:#181818;stroke-width:1;"/>
+<rect class="act-bar" x="2189.48" y="1002.00" width="10" height="24.00" fill="#FFF" style="stroke:#181818;stroke-width:1;"/>
+<rect class="act-bar" x="2189.48" y="1050.00" width="10" height="24.00" fill="#FFF" style="stroke:#181818;stroke-width:1;"/>
+<rect class="act-bar" x="2189.48" y="1098.00" width="10" height="24.00" fill="#FFF" style="stroke:#181818;stroke-width:1;"/>
+<rect class="act-bar" x="881.68" y="1342.00" width="10" height="678.00" fill="#FFF" style="stroke:#181818;stroke-width:1;"/>
+<rect class="act-bar" x="1558.40" y="1370.00" width="10" height="174.00" fill="#FFF" style="stroke:#181818;stroke-width:1;"/>
+<rect class="act-bar" x="1990.28" y="1396.00" width="10" height="26.00" fill="#FFF" style="stroke:#181818;stroke-width:1;"/>
+<rect class="act-bar" x="2189.48" y="1446.00" width="10" height="24.00" fill="#FFF" style="stroke:#181818;stroke-width:1;"/>
+<rect class="act-bar" x="2189.48" y="1494.00" width="10" height="24.00" fill="#FFF" style="stroke:#181818;stroke-width:1;"/>
+<rect class="act-bar" x="2697.32" y="1572.00" width="10" height="420.00" fill="#FFF" style="stroke:#181818;stroke-width:1;"/>
+<rect class="act-bar" x="2189.48" y="1598.00" width="10" height="24.00" fill="#FFF" style="stroke:#181818;stroke-width:1;"/>
+<rect class="act-bar" x="2189.48" y="1646.00" width="10" height="24.00" fill="#FFF" style="stroke:#181818;stroke-width:1;"/>
+<rect class="act-bar" x="2355.64" y="1726.00" width="10" height="24.00" fill="#FFF" style="stroke:#181818;stroke-width:1;"/>
+<rect class="act-bar" x="2189.48" y="1792.00" width="10" height="24.00" fill="#FFF" style="stroke:#181818;stroke-width:1;"/>
+<rect class="act-bar" x="2491.56" y="1840.00" width="10" height="24.00" fill="#FFF" style="stroke:#181818;stroke-width:1;"/>
+<rect class="act-bar" x="2491.56" y="1888.00" width="10" height="24.00" fill="#FFF" style="stroke:#181818;stroke-width:1;"/>
 <rect class="act-bar" x="1563.40" y="596.00" width="10" height="118.00" fill="#FFF" style="stroke:#181818;stroke-width:1;"/>
 <line x1="1568.40" y1="584.00" x2="1615.40" y2="584.00" style="stroke:#475569;stroke-width:1;"/><line x1="1615.40" y1="584.00" x2="1615.40" y2="596.00" style="stroke:#475569;stroke-width:1;"/><line x1="1578.40" y1="596.00" x2="1615.40" y2="596.00" style="stroke:#475569;stroke-width:1;"/><polygon points="1573.40,596.00 1583.40,592.00 1578.40,596.00 1583.40,600.00" fill="#475569" style="stroke:#475569;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
 <text x="1580.40" y="579.00" fill="#000" font-size="13">filterCompleted(tests)</text>
 <line x1="1573.40" y1="714.00" x2="1615.40" y2="714.00" style="stroke:#475569;stroke-width:1;stroke-dasharray:2,2;"/><line x1="1615.40" y1="714.00" x2="1615.40" y2="722.00" style="stroke:#475569;stroke-width:1;stroke-dasharray:2,2;"/><line x1="1569.40" y1="722.00" x2="1615.40" y2="722.00" style="stroke:#475569;stroke-width:1;stroke-dasharray:2,2;"/><line x1="1568.40" y1="722.00" x2="1578.40" y2="718.00" style="stroke:#475569;stroke-width:1;"/><line x1="1568.40" y1="722.00" x2="1578.40" y2="726.00" style="stroke:#475569;stroke-width:1;"/>
 <text x="1580.40" y="710.00" fill="#000" font-size="13">completedTests</text>
-<rect class="act-bar" x="1563.40" y="758.00" width="10" height="78.00" fill="#FFF" style="stroke:#181818;stroke-width:1;"/>
+<rect class="act-bar" x="1563.40" y="758.00" width="10" height="118.00" fill="#FFF" style="stroke:#181818;stroke-width:1;"/>
 <line x1="1568.40" y1="746.00" x2="1615.40" y2="746.00" style="stroke:#475569;stroke-width:1;"/><line x1="1615.40" y1="746.00" x2="1615.40" y2="758.00" style="stroke:#475569;stroke-width:1;"/><line x1="1578.40" y1="758.00" x2="1615.40" y2="758.00" style="stroke:#475569;stroke-width:1;"/><polygon points="1573.40,758.00 1583.40,754.00 1578.40,758.00 1583.40,762.00" fill="#475569" style="stroke:#475569;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
 <text x="1580.40" y="741.00" fill="#000" font-size="13">sortByCollectionDateDesc(completedTests)</text>
-<line x1="1573.40" y1="836.00" x2="1615.40" y2="836.00" style="stroke:#475569;stroke-width:1;stroke-dasharray:2,2;"/><line x1="1615.40" y1="836.00" x2="1615.40" y2="844.00" style="stroke:#475569;stroke-width:1;stroke-dasharray:2,2;"/><line x1="1569.40" y1="844.00" x2="1615.40" y2="844.00" style="stroke:#475569;stroke-width:1;stroke-dasharray:2,2;"/><line x1="1568.40" y1="844.00" x2="1578.40" y2="840.00" style="stroke:#475569;stroke-width:1;"/><line x1="1568.40" y1="844.00" x2="1578.40" y2="848.00" style="stroke:#475569;stroke-width:1;"/>
-<text x="1580.40" y="832.00" fill="#000" font-size="13">completedTests</text>
+<line x1="1573.40" y1="876.00" x2="1615.40" y2="876.00" style="stroke:#475569;stroke-width:1;stroke-dasharray:2,2;"/><line x1="1615.40" y1="876.00" x2="1615.40" y2="884.00" style="stroke:#475569;stroke-width:1;stroke-dasharray:2,2;"/><line x1="1569.40" y1="884.00" x2="1615.40" y2="884.00" style="stroke:#475569;stroke-width:1;stroke-dasharray:2,2;"/><line x1="1568.40" y1="884.00" x2="1578.40" y2="880.00" style="stroke:#475569;stroke-width:1;"/><line x1="1568.40" y1="884.00" x2="1578.40" y2="888.00" style="stroke:#475569;stroke-width:1;"/>
+<text x="1580.40" y="872.00" fill="#000" font-size="13">completedTests</text>
 <text x="47.00" y="136.00" fill="#000" font-size="14">Client</text>
 <ellipse cx="65.00" cy="72.00" rx="8" ry="8" fill="#E2E2F0" style="stroke:#334155;stroke-width:0.5;"/>
 <path d="M65.00,80.00 L65.00,107.00 M52.00,88.00 L78.00,88.00 M65.00,107.00 L52.00,122.00 M65.00,107.00 L78.00,122.00" style="stroke:#334155;stroke-width:0.5;" fill="none"/>
@@ -68,24 +69,24 @@
 <rect class="participant-box" x="2612.12" y="112.00" width="180.40" height="30.50" fill="#EFF6FF" style="stroke:#2563EB;stroke-width:0.5;" rx="2.5" ry="2.5"/><text x="2629.82" y="131.50" fill="#000" font-size="14">RegisteredTestMapper</text>
 <rect class="participant-box" x="784.72" y="209.00" width="203.92" height="30.50" fill="#EFF6FF" style="stroke:#2563EB;stroke-width:0.5;" rx="2.5" ry="2.5"/><text x="803.68" y="228.50" fill="#000" font-size="14">:ViewTestHistoryController</text>
 <rect class="participant-box" x="1471.52" y="421.00" width="183.76" height="30.50" fill="#EFF6FF" style="stroke:#2563EB;stroke-width:0.5;" rx="2.5" ry="2.5"/><text x="1489.40" y="440.50" fill="#000" font-size="14">:RegisteredTestService</text>
-<rect class="participant-box" x="3148.60" y="1103.00" width="153.52" height="30.50" fill="#EFF6FF" style="stroke:#2563EB;stroke-width:0.5;" rx="2.5" ry="2.5"/><text x="3164.86" y="1122.50" fill="#000" font-size="14">:TestSummaryDTO</text>
-<rect class="participant-box" x="3332.12" y="1901.00" width="132.24" height="30.50" fill="#EFF6FF" style="stroke:#2563EB;stroke-width:0.5;" rx="2.5" ry="2.5"/><text x="3347.24" y="1920.50" fill="#000" font-size="14">:TestResultDTO</text>
-<text x="47.00" y="2059.00" fill="#000" font-size="14">Client</text>
-<ellipse cx="65.00" cy="2070.00" rx="8" ry="8" fill="#E2E2F0" style="stroke:#334155;stroke-width:0.5;"/>
-<path d="M65.00,2078.00 L65.00,2105.00 M52.00,2086.00 L78.00,2086.00 M65.00,2105.00 L52.00,2120.00 M65.00,2105.00 L78.00,2120.00" style="stroke:#334155;stroke-width:0.5;" fill="none"/>
-<rect class="participant-box" x="492.80" y="2046.00" width="166.96" height="30.50" fill="#EFF6FF" style="stroke:#2563EB;stroke-width:0.5;" rx="2.5" ry="2.5"/><text x="509.78" y="2065.50" fill="#000" font-size="14">:ViewTestHistoryView</text>
-<rect class="participant-box" x="784.72" y="2046.00" width="203.92" height="30.50" fill="#EFF6FF" style="stroke:#2563EB;stroke-width:0.5;" rx="2.5" ry="2.5"/><text x="803.68" y="2065.50" fill="#000" font-size="14">:ViewTestHistoryController</text>
-<rect class="participant-box" x="1018.64" y="2046.00" width="46.00" height="30.50" fill="#EFF6FF" style="stroke:#2563EB;stroke-width:0.5;" rx="2.5" ry="2.5"/><text x="1029.14" y="2065.50" fill="#000" font-size="14">App</text>
-<rect class="participant-box" x="1094.64" y="2046.00" width="77.36" height="30.50" fill="#EFF6FF" style="stroke:#2563EB;stroke-width:0.5;" rx="2.5" ry="2.5"/><text x="1106.82" y="2065.50" fill="#000" font-size="14">app:App</text>
-<rect class="participant-box" x="1289.12" y="2046.00" width="152.40" height="30.50" fill="#EFF6FF" style="stroke:#2563EB;stroke-width:0.5;" rx="2.5" ry="2.5"/><text x="1305.32" y="2065.50" fill="#000" font-size="14">:RepositoryFactory</text>
-<rect class="participant-box" x="1471.52" y="2046.00" width="183.76" height="30.50" fill="#EFF6FF" style="stroke:#2563EB;stroke-width:0.5;" rx="2.5" ry="2.5"/><text x="1489.40" y="2065.50" fill="#000" font-size="14">:RegisteredTestService</text>
-<rect class="participant-box" x="1891.64" y="2046.00" width="207.28" height="30.50" fill="#EFF6FF" style="stroke:#2563EB;stroke-width:0.5;" rx="2.5" ry="2.5"/><text x="1910.78" y="2065.50" fill="#000" font-size="14">:RegisteredTestRepository</text>
-<rect class="participant-box" x="2128.92" y="2046.00" width="131.12" height="30.50" fill="#EFF6FF" style="stroke:#2563EB;stroke-width:0.5;" rx="2.5" ry="2.5"/><text x="2143.98" y="2065.50" fill="#000" font-size="14">:RegisteredTest</text>
-<rect class="participant-box" x="2290.04" y="2046.00" width="141.20" height="30.50" fill="#EFF6FF" style="stroke:#2563EB;stroke-width:0.5;" rx="2.5" ry="2.5"/><text x="2305.64" y="2065.50" fill="#000" font-size="14">:ParameterResult</text>
-<rect class="participant-box" x="2461.24" y="2046.00" width="70.64" height="30.50" fill="#EFF6FF" style="stroke:#2563EB;stroke-width:0.5;" rx="2.5" ry="2.5"/><text x="2473.06" y="2065.50" fill="#000" font-size="14">:Report</text>
-<rect class="participant-box" x="2612.12" y="2046.00" width="180.40" height="30.50" fill="#EFF6FF" style="stroke:#2563EB;stroke-width:0.5;" rx="2.5" ry="2.5"/><text x="2629.82" y="2065.50" fill="#000" font-size="14">RegisteredTestMapper</text>
-<rect class="participant-box" x="3148.60" y="2046.00" width="153.52" height="30.50" fill="#EFF6FF" style="stroke:#2563EB;stroke-width:0.5;" rx="2.5" ry="2.5"/><text x="3164.86" y="2065.50" fill="#000" font-size="14">:TestSummaryDTO</text>
-<rect class="participant-box" x="3332.12" y="2046.00" width="132.24" height="30.50" fill="#EFF6FF" style="stroke:#2563EB;stroke-width:0.5;" rx="2.5" ry="2.5"/><text x="3347.24" y="2065.50" fill="#000" font-size="14">:TestResultDTO</text>
+<rect class="participant-box" x="3148.60" y="1143.00" width="153.52" height="30.50" fill="#EFF6FF" style="stroke:#2563EB;stroke-width:0.5;" rx="2.5" ry="2.5"/><text x="3164.86" y="1162.50" fill="#000" font-size="14">:TestSummaryDTO</text>
+<rect class="participant-box" x="3332.12" y="1941.00" width="132.24" height="30.50" fill="#EFF6FF" style="stroke:#2563EB;stroke-width:0.5;" rx="2.5" ry="2.5"/><text x="3347.24" y="1960.50" fill="#000" font-size="14">:TestResultDTO</text>
+<text x="47.00" y="2099.00" fill="#000" font-size="14">Client</text>
+<ellipse cx="65.00" cy="2110.00" rx="8" ry="8" fill="#E2E2F0" style="stroke:#334155;stroke-width:0.5;"/>
+<path d="M65.00,2118.00 L65.00,2145.00 M52.00,2126.00 L78.00,2126.00 M65.00,2145.00 L52.00,2160.00 M65.00,2145.00 L78.00,2160.00" style="stroke:#334155;stroke-width:0.5;" fill="none"/>
+<rect class="participant-box" x="492.80" y="2086.00" width="166.96" height="30.50" fill="#EFF6FF" style="stroke:#2563EB;stroke-width:0.5;" rx="2.5" ry="2.5"/><text x="509.78" y="2105.50" fill="#000" font-size="14">:ViewTestHistoryView</text>
+<rect class="participant-box" x="784.72" y="2086.00" width="203.92" height="30.50" fill="#EFF6FF" style="stroke:#2563EB;stroke-width:0.5;" rx="2.5" ry="2.5"/><text x="803.68" y="2105.50" fill="#000" font-size="14">:ViewTestHistoryController</text>
+<rect class="participant-box" x="1018.64" y="2086.00" width="46.00" height="30.50" fill="#EFF6FF" style="stroke:#2563EB;stroke-width:0.5;" rx="2.5" ry="2.5"/><text x="1029.14" y="2105.50" fill="#000" font-size="14">App</text>
+<rect class="participant-box" x="1094.64" y="2086.00" width="77.36" height="30.50" fill="#EFF6FF" style="stroke:#2563EB;stroke-width:0.5;" rx="2.5" ry="2.5"/><text x="1106.82" y="2105.50" fill="#000" font-size="14">app:App</text>
+<rect class="participant-box" x="1289.12" y="2086.00" width="152.40" height="30.50" fill="#EFF6FF" style="stroke:#2563EB;stroke-width:0.5;" rx="2.5" ry="2.5"/><text x="1305.32" y="2105.50" fill="#000" font-size="14">:RepositoryFactory</text>
+<rect class="participant-box" x="1471.52" y="2086.00" width="183.76" height="30.50" fill="#EFF6FF" style="stroke:#2563EB;stroke-width:0.5;" rx="2.5" ry="2.5"/><text x="1489.40" y="2105.50" fill="#000" font-size="14">:RegisteredTestService</text>
+<rect class="participant-box" x="1891.64" y="2086.00" width="207.28" height="30.50" fill="#EFF6FF" style="stroke:#2563EB;stroke-width:0.5;" rx="2.5" ry="2.5"/><text x="1910.78" y="2105.50" fill="#000" font-size="14">:RegisteredTestRepository</text>
+<rect class="participant-box" x="2128.92" y="2086.00" width="131.12" height="30.50" fill="#EFF6FF" style="stroke:#2563EB;stroke-width:0.5;" rx="2.5" ry="2.5"/><text x="2143.98" y="2105.50" fill="#000" font-size="14">:RegisteredTest</text>
+<rect class="participant-box" x="2290.04" y="2086.00" width="141.20" height="30.50" fill="#EFF6FF" style="stroke:#2563EB;stroke-width:0.5;" rx="2.5" ry="2.5"/><text x="2305.64" y="2105.50" fill="#000" font-size="14">:ParameterResult</text>
+<rect class="participant-box" x="2461.24" y="2086.00" width="70.64" height="30.50" fill="#EFF6FF" style="stroke:#2563EB;stroke-width:0.5;" rx="2.5" ry="2.5"/><text x="2473.06" y="2105.50" fill="#000" font-size="14">:Report</text>
+<rect class="participant-box" x="2612.12" y="2086.00" width="180.40" height="30.50" fill="#EFF6FF" style="stroke:#2563EB;stroke-width:0.5;" rx="2.5" ry="2.5"/><text x="2629.82" y="2105.50" fill="#000" font-size="14">RegisteredTestMapper</text>
+<rect class="participant-box" x="3148.60" y="2086.00" width="153.52" height="30.50" fill="#EFF6FF" style="stroke:#2563EB;stroke-width:0.5;" rx="2.5" ry="2.5"/><text x="3164.86" y="2105.50" fill="#000" font-size="14">:TestSummaryDTO</text>
+<rect class="participant-box" x="3332.12" y="2086.00" width="132.24" height="30.50" fill="#EFF6FF" style="stroke:#2563EB;stroke-width:0.5;" rx="2.5" ry="2.5"/><text x="3347.24" y="2105.50" fill="#000" font-size="14">:TestResultDTO</text>
 <line x1="70.00" y1="184.00" x2="566.28" y2="184.00" style="stroke:#475569;stroke-width:1;"/>
 <polygon points="571.28,184.00 561.28,188.00 566.28,184.00 561.28,180.00" fill="#475569" style="stroke:#475569;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
 <text x="216.64" y="179.00" fill="#000" font-size="13">asks to view test history and results</text>
@@ -131,129 +132,129 @@
 <line x1="2189.48" y1="678.00" x2="1574.40" y2="678.00" style="stroke:#475569;stroke-width:1;stroke-dasharray:2,2;"/>
 <line x1="1573.40" y1="678.00" x2="1583.40" y2="674.00" style="stroke:#475569;stroke-width:1;"/><line x1="1573.40" y1="678.00" x2="1583.40" y2="682.00" style="stroke:#475569;stroke-width:1;"/>
 <text x="1870.44" y="673.00" fill="#000" font-size="13">true</text>
-<line x1="1573.40" y1="784.00" x2="2184.48" y2="784.00" style="stroke:#475569;stroke-width:1;"/>
-<polygon points="2189.48,784.00 2179.48,788.00 2184.48,784.00 2179.48,780.00" fill="#475569" style="stroke:#475569;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
-<text x="1804.44" y="779.00" fill="#000" font-size="13">getSampleCollectionDate()</text>
-<line x1="2189.48" y1="810.00" x2="1574.40" y2="810.00" style="stroke:#475569;stroke-width:1;stroke-dasharray:2,2;"/>
-<line x1="1573.40" y1="810.00" x2="1583.40" y2="806.00" style="stroke:#475569;stroke-width:1;"/><line x1="1573.40" y1="810.00" x2="1583.40" y2="814.00" style="stroke:#475569;stroke-width:1;"/>
-<text x="1818.44" y="805.00" fill="#000" font-size="13">sampleCollectionDate</text>
-<line x1="1558.40" y1="876.00" x2="892.68" y2="876.00" style="stroke:#475569;stroke-width:1;stroke-dasharray:2,2;"/>
-<line x1="891.68" y1="876.00" x2="901.68" y2="872.00" style="stroke:#475569;stroke-width:1;"/><line x1="891.68" y1="876.00" x2="901.68" y2="880.00" style="stroke:#475569;stroke-width:1;"/>
-<text x="1179.04" y="871.00" fill="#000" font-size="13">completedTests</text>
-<line x1="891.68" y1="906.00" x2="2692.32" y2="906.00" style="stroke:#475569;stroke-width:1;"/>
-<polygon points="2697.32,906.00 2687.32,910.00 2692.32,906.00 2687.32,902.00" fill="#475569" style="stroke:#475569;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
-<text x="1698.00" y="901.00" fill="#000" font-size="13">toSummaryDTO(completedTests)</text>
-<line x1="2697.32" y1="962.00" x2="2204.48" y2="962.00" style="stroke:#475569;stroke-width:1;"/>
-<polygon points="2199.48,962.00 2209.48,958.00 2204.48,962.00 2209.48,966.00" fill="#475569" style="stroke:#475569;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
-<text x="2417.90" y="957.00" fill="#000" font-size="13">getTestId()</text>
-<line x1="2199.48" y1="986.00" x2="2696.32" y2="986.00" style="stroke:#475569;stroke-width:1;stroke-dasharray:2,2;"/>
-<line x1="2697.32" y1="986.00" x2="2687.32" y2="990.00" style="stroke:#475569;stroke-width:1;"/><line x1="2697.32" y1="986.00" x2="2687.32" y2="982.00" style="stroke:#475569;stroke-width:1;"/>
-<text x="2432.40" y="981.00" fill="#000" font-size="13">testId</text>
-<line x1="2697.32" y1="1010.00" x2="2204.48" y2="1010.00" style="stroke:#475569;stroke-width:1;"/>
-<polygon points="2199.48,1010.00 2209.48,1006.00 2204.48,1010.00 2209.48,1014.00" fill="#475569" style="stroke:#475569;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
-<text x="2393.90" y="1005.00" fill="#000" font-size="13">getTestTypeCode()</text>
-<line x1="2199.48" y1="1034.00" x2="2696.32" y2="1034.00" style="stroke:#475569;stroke-width:1;stroke-dasharray:2,2;"/>
-<line x1="2697.32" y1="1034.00" x2="2687.32" y2="1038.00" style="stroke:#475569;stroke-width:1;"/><line x1="2697.32" y1="1034.00" x2="2687.32" y2="1030.00" style="stroke:#475569;stroke-width:1;"/>
-<text x="2408.40" y="1029.00" fill="#000" font-size="13">testTypeCode</text>
-<line x1="2697.32" y1="1058.00" x2="2204.48" y2="1058.00" style="stroke:#475569;stroke-width:1;"/>
-<polygon points="2199.48,1058.00 2209.48,1054.00 2204.48,1058.00 2209.48,1062.00" fill="#475569" style="stroke:#475569;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
-<text x="2371.40" y="1053.00" fill="#000" font-size="13">getSampleCollectionDate()</text>
-<line x1="2199.48" y1="1082.00" x2="2696.32" y2="1082.00" style="stroke:#475569;stroke-width:1;stroke-dasharray:2,2;"/>
-<line x1="2697.32" y1="1082.00" x2="2687.32" y2="1086.00" style="stroke:#475569;stroke-width:1;"/><line x1="2697.32" y1="1082.00" x2="2687.32" y2="1078.00" style="stroke:#475569;stroke-width:1;"/>
-<text x="2385.40" y="1077.00" fill="#000" font-size="13">sampleCollectionDate</text>
-<line x1="2707.32" y1="1118.00" x2="3146.60" y2="1118.00" style="stroke:#475569;stroke-width:1;stroke-dasharray:2,2;"/>
-<line x1="3147.60" y1="1118.00" x2="3137.60" y2="1122.00" style="stroke:#475569;stroke-width:1;"/><line x1="3147.60" y1="1118.00" x2="3137.60" y2="1114.00" style="stroke:#475569;stroke-width:1;"/>
-<text x="2742.96" y="1113.00" fill="#000" font-size="13">TestSummaryDTO(testId, testTypeCode, sampleCollectionDate)</text>
-<line x1="2697.32" y1="1176.00" x2="892.68" y2="1176.00" style="stroke:#475569;stroke-width:1;stroke-dasharray:2,2;"/>
-<line x1="891.68" y1="1176.00" x2="901.68" y2="1172.00" style="stroke:#475569;stroke-width:1;"/><line x1="891.68" y1="1176.00" x2="901.68" y2="1180.00" style="stroke:#475569;stroke-width:1;"/>
-<text x="1739.00" y="1171.00" fill="#000" font-size="13">testSummaryDTOs</text>
-<line x1="881.68" y1="1204.00" x2="582.28" y2="1204.00" style="stroke:#475569;stroke-width:1;stroke-dasharray:2,2;"/>
-<line x1="581.28" y1="1204.00" x2="591.28" y2="1200.00" style="stroke:#475569;stroke-width:1;"/><line x1="581.28" y1="1204.00" x2="591.28" y2="1208.00" style="stroke:#475569;stroke-width:1;"/>
-<text x="675.98" y="1199.00" fill="#000" font-size="13">testSummaryDTOs</text>
-<line x1="571.28" y1="1232.00" x2="71.00" y2="1232.00" style="stroke:#475569;stroke-width:1;stroke-dasharray:2,2;"/>
-<line x1="70.00" y1="1232.00" x2="80.00" y2="1228.00" style="stroke:#475569;stroke-width:1;"/><line x1="70.00" y1="1232.00" x2="80.00" y2="1236.00" style="stroke:#475569;stroke-width:1;"/>
-<text x="115.64" y="1227.00" fill="#000" font-size="13">displays list of completed tests (descending by sample collection date)</text>
-<line x1="70.00" y1="1274.00" x2="566.28" y2="1274.00" style="stroke:#475569;stroke-width:1;"/>
-<polygon points="571.28,1274.00 561.28,1278.00 566.28,1274.00 561.28,1270.00" fill="#475569" style="stroke:#475569;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
-<text x="249.14" y="1269.00" fill="#000" font-size="13">selects a completed test</text>
-<line x1="581.28" y1="1302.00" x2="876.68" y2="1302.00" style="stroke:#475569;stroke-width:1;"/>
-<polygon points="881.68,1302.00 871.68,1306.00 876.68,1302.00 871.68,1298.00" fill="#475569" style="stroke:#475569;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
-<text x="608.98" y="1297.00" fill="#000" font-size="13">getTestResults(citizenCardNumber, testId)</text>
-<line x1="891.68" y1="1330.00" x2="1553.40" y2="1330.00" style="stroke:#475569;stroke-width:1;"/>
-<polygon points="1558.40,1330.00 1548.40,1334.00 1553.40,1330.00 1548.40,1326.00" fill="#475569" style="stroke:#475569;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
-<text x="1080.54" y="1325.00" fill="#000" font-size="13">getCompletedTestById(citizenCardNumber, testId)</text>
-<line x1="1568.40" y1="1356.00" x2="1985.28" y2="1356.00" style="stroke:#475569;stroke-width:1;"/>
-<polygon points="1990.28,1356.00 1980.28,1360.00 1985.28,1356.00 1980.28,1352.00" fill="#475569" style="stroke:#475569;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
-<text x="1737.34" y="1351.00" fill="#000" font-size="13">getById(testId)</text>
-<line x1="1990.28" y1="1382.00" x2="1569.40" y2="1382.00" style="stroke:#475569;stroke-width:1;stroke-dasharray:2,2;"/>
-<line x1="1568.40" y1="1382.00" x2="1578.40" y2="1378.00" style="stroke:#475569;stroke-width:1;"/><line x1="1568.40" y1="1382.00" x2="1578.40" y2="1386.00" style="stroke:#475569;stroke-width:1;"/>
-<text x="1768.34" y="1377.00" fill="#000" font-size="13">test</text>
-<line x1="1568.40" y1="1406.00" x2="2184.48" y2="1406.00" style="stroke:#475569;stroke-width:1;"/>
-<polygon points="2189.48,1406.00 2179.48,1410.00 2184.48,1406.00 2179.48,1402.00" fill="#475569" style="stroke:#475569;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
-<text x="1773.94" y="1401.00" fill="#000" font-size="13">belongsToClient(citizenCardNumber)</text>
-<line x1="2189.48" y1="1430.00" x2="1569.40" y2="1430.00" style="stroke:#475569;stroke-width:1;stroke-dasharray:2,2;"/>
-<line x1="1568.40" y1="1430.00" x2="1578.40" y2="1426.00" style="stroke:#475569;stroke-width:1;"/><line x1="1568.40" y1="1430.00" x2="1578.40" y2="1434.00" style="stroke:#475569;stroke-width:1;"/>
-<text x="1867.94" y="1425.00" fill="#000" font-size="13">true</text>
-<line x1="1568.40" y1="1454.00" x2="2184.48" y2="1454.00" style="stroke:#475569;stroke-width:1;"/>
-<polygon points="2189.48,1454.00 2179.48,1458.00 2184.48,1454.00 2179.48,1450.00" fill="#475569" style="stroke:#475569;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
-<text x="1845.44" y="1449.00" fill="#000" font-size="13">hasReport()</text>
-<line x1="2189.48" y1="1478.00" x2="1569.40" y2="1478.00" style="stroke:#475569;stroke-width:1;stroke-dasharray:2,2;"/>
-<line x1="1568.40" y1="1478.00" x2="1578.40" y2="1474.00" style="stroke:#475569;stroke-width:1;"/><line x1="1568.40" y1="1478.00" x2="1578.40" y2="1482.00" style="stroke:#475569;stroke-width:1;"/>
-<text x="1867.94" y="1473.00" fill="#000" font-size="13">true</text>
-<line x1="1558.40" y1="1504.00" x2="892.68" y2="1504.00" style="stroke:#475569;stroke-width:1;stroke-dasharray:2,2;"/>
-<line x1="891.68" y1="1504.00" x2="901.68" y2="1500.00" style="stroke:#475569;stroke-width:1;"/><line x1="891.68" y1="1504.00" x2="901.68" y2="1508.00" style="stroke:#475569;stroke-width:1;"/>
-<text x="1214.04" y="1499.00" fill="#000" font-size="13">test</text>
-<line x1="891.68" y1="1532.00" x2="2692.32" y2="1532.00" style="stroke:#475569;stroke-width:1;"/>
-<polygon points="2697.32,1532.00 2687.32,1536.00 2692.32,1532.00 2687.32,1528.00" fill="#475569" style="stroke:#475569;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
-<text x="1742.50" y="1527.00" fill="#000" font-size="13">toResultDTO(test)</text>
-<line x1="2697.32" y1="1558.00" x2="2204.48" y2="1558.00" style="stroke:#475569;stroke-width:1;"/>
-<polygon points="2199.48,1558.00 2209.48,1554.00 2204.48,1558.00 2209.48,1562.00" fill="#475569" style="stroke:#475569;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
-<text x="2371.40" y="1553.00" fill="#000" font-size="13">getSampleCollectionDate()</text>
-<line x1="2199.48" y1="1582.00" x2="2696.32" y2="1582.00" style="stroke:#475569;stroke-width:1;stroke-dasharray:2,2;"/>
-<line x1="2697.32" y1="1582.00" x2="2687.32" y2="1586.00" style="stroke:#475569;stroke-width:1;"/><line x1="2697.32" y1="1582.00" x2="2687.32" y2="1578.00" style="stroke:#475569;stroke-width:1;"/>
-<text x="2385.40" y="1577.00" fill="#000" font-size="13">sampleCollectionDate</text>
-<line x1="2697.32" y1="1606.00" x2="2204.48" y2="1606.00" style="stroke:#475569;stroke-width:1;"/>
-<polygon points="2199.48,1606.00 2209.48,1602.00 2204.48,1606.00 2209.48,1610.00" fill="#475569" style="stroke:#475569;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
-<text x="2383.40" y="1601.00" fill="#000" font-size="13">getParameterResults()</text>
-<line x1="2199.48" y1="1630.00" x2="2696.32" y2="1630.00" style="stroke:#475569;stroke-width:1;stroke-dasharray:2,2;"/>
-<line x1="2697.32" y1="1630.00" x2="2687.32" y2="1634.00" style="stroke:#475569;stroke-width:1;"/><line x1="2697.32" y1="1630.00" x2="2687.32" y2="1626.00" style="stroke:#475569;stroke-width:1;"/>
-<text x="2397.40" y="1625.00" fill="#000" font-size="13">parameterResults</text>
-<line x1="2697.32" y1="1686.00" x2="2370.64" y2="1686.00" style="stroke:#475569;stroke-width:1;"/>
-<polygon points="2365.64,1686.00 2375.64,1682.00 2370.64,1686.00 2375.64,1690.00" fill="#475569" style="stroke:#475569;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
-<text x="2475.48" y="1681.00" fill="#000" font-size="13">toFormattedString()</text>
-<line x1="2365.64" y1="1710.00" x2="2696.32" y2="1710.00" style="stroke:#475569;stroke-width:1;stroke-dasharray:2,2;"/>
-<line x1="2697.32" y1="1710.00" x2="2687.32" y2="1714.00" style="stroke:#475569;stroke-width:1;"/><line x1="2697.32" y1="1710.00" x2="2687.32" y2="1706.00" style="stroke:#475569;stroke-width:1;"/>
-<text x="2485.98" y="1705.00" fill="#000" font-size="13">formattedResult</text>
-<line x1="2697.32" y1="1752.00" x2="2204.48" y2="1752.00" style="stroke:#475569;stroke-width:1;"/>
-<polygon points="2199.48,1752.00 2209.48,1748.00 2204.48,1752.00 2209.48,1756.00" fill="#475569" style="stroke:#475569;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
-<text x="2416.40" y="1747.00" fill="#000" font-size="13">getReport()</text>
-<line x1="2199.48" y1="1776.00" x2="2696.32" y2="1776.00" style="stroke:#475569;stroke-width:1;stroke-dasharray:2,2;"/>
-<line x1="2697.32" y1="1776.00" x2="2687.32" y2="1780.00" style="stroke:#475569;stroke-width:1;"/><line x1="2697.32" y1="1776.00" x2="2687.32" y2="1772.00" style="stroke:#475569;stroke-width:1;"/>
-<text x="2431.90" y="1771.00" fill="#000" font-size="13">report</text>
-<line x1="2697.32" y1="1800.00" x2="2506.56" y2="1800.00" style="stroke:#475569;stroke-width:1;"/>
-<polygon points="2501.56,1800.00 2511.56,1796.00 2506.56,1800.00 2511.56,1804.00" fill="#475569" style="stroke:#475569;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
-<text x="2525.44" y="1795.00" fill="#000" font-size="13">getDiagnosisDescription()</text>
-<line x1="2501.56" y1="1824.00" x2="2696.32" y2="1824.00" style="stroke:#475569;stroke-width:1;stroke-dasharray:2,2;"/>
-<line x1="2697.32" y1="1824.00" x2="2687.32" y2="1828.00" style="stroke:#475569;stroke-width:1;"/><line x1="2697.32" y1="1824.00" x2="2687.32" y2="1820.00" style="stroke:#475569;stroke-width:1;"/>
-<text x="2571.94" y="1819.00" fill="#000" font-size="13">diagnosis</text>
-<line x1="2697.32" y1="1848.00" x2="2506.56" y2="1848.00" style="stroke:#475569;stroke-width:1;"/>
-<polygon points="2501.56,1848.00 2511.56,1844.00 2506.56,1848.00 2511.56,1852.00" fill="#475569" style="stroke:#475569;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
-<text x="2573.94" y="1843.00" fill="#000" font-size="13">getText()</text>
-<line x1="2501.56" y1="1872.00" x2="2696.32" y2="1872.00" style="stroke:#475569;stroke-width:1;stroke-dasharray:2,2;"/>
-<line x1="2697.32" y1="1872.00" x2="2687.32" y2="1876.00" style="stroke:#475569;stroke-width:1;"/><line x1="2697.32" y1="1872.00" x2="2687.32" y2="1868.00" style="stroke:#475569;stroke-width:1;"/>
-<text x="2570.44" y="1867.00" fill="#000" font-size="13">reportText</text>
-<line x1="2707.32" y1="1916.00" x2="3330.12" y2="1916.00" style="stroke:#475569;stroke-width:1;stroke-dasharray:2,2;"/>
-<line x1="3331.12" y1="1916.00" x2="3321.12" y2="1920.00" style="stroke:#475569;stroke-width:1;"/><line x1="3331.12" y1="1916.00" x2="3321.12" y2="1912.00" style="stroke:#475569;stroke-width:1;"/>
-<text x="2956.72" y="1911.00" fill="#000" font-size="13">diagnosis, reportText)</text>
-<text x="2855.22" y="1896.00" fill="#000" font-size="13">TestResultDTO(sampleCollectionDate, formattedResults,</text>
-<line x1="2697.32" y1="1952.00" x2="892.68" y2="1952.00" style="stroke:#475569;stroke-width:1;stroke-dasharray:2,2;"/>
-<line x1="891.68" y1="1952.00" x2="901.68" y2="1948.00" style="stroke:#475569;stroke-width:1;"/><line x1="891.68" y1="1952.00" x2="901.68" y2="1956.00" style="stroke:#475569;stroke-width:1;"/>
-<text x="1752.00" y="1947.00" fill="#000" font-size="13">testResultDTO</text>
-<line x1="881.68" y1="1980.00" x2="582.28" y2="1980.00" style="stroke:#475569;stroke-width:1;stroke-dasharray:2,2;"/>
-<line x1="581.28" y1="1980.00" x2="591.28" y2="1976.00" style="stroke:#475569;stroke-width:1;"/><line x1="581.28" y1="1980.00" x2="591.28" y2="1984.00" style="stroke:#475569;stroke-width:1;"/>
-<text x="688.98" y="1975.00" fill="#000" font-size="13">testResultDTO</text>
-<line x1="571.28" y1="2022.00" x2="71.00" y2="2022.00" style="stroke:#475569;stroke-width:1;stroke-dasharray:2,2;"/>
-<line x1="70.00" y1="2022.00" x2="80.00" y2="2018.00" style="stroke:#475569;stroke-width:1;"/><line x1="70.00" y1="2022.00" x2="80.00" y2="2026.00" style="stroke:#475569;stroke-width:1;"/>
-<text x="262.14" y="2017.00" fill="#000" font-size="13">and diagnosis report</text>
-<text x="111.14" y="2002.00" fill="#000" font-size="13">displays sample collection date, parameter results with reference values,</text>
+<line x1="1573.40" y1="814.00" x2="2184.48" y2="814.00" style="stroke:#475569;stroke-width:1;"/>
+<polygon points="2189.48,814.00 2179.48,818.00 2184.48,814.00 2179.48,810.00" fill="#475569" style="stroke:#475569;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+<text x="1804.44" y="809.00" fill="#000" font-size="13">getSampleCollectionDate()</text>
+<line x1="2189.48" y1="840.00" x2="1574.40" y2="840.00" style="stroke:#475569;stroke-width:1;stroke-dasharray:2,2;"/>
+<line x1="1573.40" y1="840.00" x2="1583.40" y2="836.00" style="stroke:#475569;stroke-width:1;"/><line x1="1573.40" y1="840.00" x2="1583.40" y2="844.00" style="stroke:#475569;stroke-width:1;"/>
+<text x="1818.44" y="835.00" fill="#000" font-size="13">sampleCollectionDate</text>
+<line x1="1558.40" y1="916.00" x2="892.68" y2="916.00" style="stroke:#475569;stroke-width:1;stroke-dasharray:2,2;"/>
+<line x1="891.68" y1="916.00" x2="901.68" y2="912.00" style="stroke:#475569;stroke-width:1;"/><line x1="891.68" y1="916.00" x2="901.68" y2="920.00" style="stroke:#475569;stroke-width:1;"/>
+<text x="1179.04" y="911.00" fill="#000" font-size="13">completedTests</text>
+<line x1="891.68" y1="946.00" x2="2692.32" y2="946.00" style="stroke:#475569;stroke-width:1;"/>
+<polygon points="2697.32,946.00 2687.32,950.00 2692.32,946.00 2687.32,942.00" fill="#475569" style="stroke:#475569;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+<text x="1698.00" y="941.00" fill="#000" font-size="13">toSummaryDTO(completedTests)</text>
+<line x1="2697.32" y1="1002.00" x2="2204.48" y2="1002.00" style="stroke:#475569;stroke-width:1;"/>
+<polygon points="2199.48,1002.00 2209.48,998.00 2204.48,1002.00 2209.48,1006.00" fill="#475569" style="stroke:#475569;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+<text x="2417.90" y="997.00" fill="#000" font-size="13">getTestId()</text>
+<line x1="2199.48" y1="1026.00" x2="2696.32" y2="1026.00" style="stroke:#475569;stroke-width:1;stroke-dasharray:2,2;"/>
+<line x1="2697.32" y1="1026.00" x2="2687.32" y2="1030.00" style="stroke:#475569;stroke-width:1;"/><line x1="2697.32" y1="1026.00" x2="2687.32" y2="1022.00" style="stroke:#475569;stroke-width:1;"/>
+<text x="2432.40" y="1021.00" fill="#000" font-size="13">testId</text>
+<line x1="2697.32" y1="1050.00" x2="2204.48" y2="1050.00" style="stroke:#475569;stroke-width:1;"/>
+<polygon points="2199.48,1050.00 2209.48,1046.00 2204.48,1050.00 2209.48,1054.00" fill="#475569" style="stroke:#475569;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+<text x="2393.90" y="1045.00" fill="#000" font-size="13">getTestTypeCode()</text>
+<line x1="2199.48" y1="1074.00" x2="2696.32" y2="1074.00" style="stroke:#475569;stroke-width:1;stroke-dasharray:2,2;"/>
+<line x1="2697.32" y1="1074.00" x2="2687.32" y2="1078.00" style="stroke:#475569;stroke-width:1;"/><line x1="2697.32" y1="1074.00" x2="2687.32" y2="1070.00" style="stroke:#475569;stroke-width:1;"/>
+<text x="2408.40" y="1069.00" fill="#000" font-size="13">testTypeCode</text>
+<line x1="2697.32" y1="1098.00" x2="2204.48" y2="1098.00" style="stroke:#475569;stroke-width:1;"/>
+<polygon points="2199.48,1098.00 2209.48,1094.00 2204.48,1098.00 2209.48,1102.00" fill="#475569" style="stroke:#475569;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+<text x="2371.40" y="1093.00" fill="#000" font-size="13">getSampleCollectionDate()</text>
+<line x1="2199.48" y1="1122.00" x2="2696.32" y2="1122.00" style="stroke:#475569;stroke-width:1;stroke-dasharray:2,2;"/>
+<line x1="2697.32" y1="1122.00" x2="2687.32" y2="1126.00" style="stroke:#475569;stroke-width:1;"/><line x1="2697.32" y1="1122.00" x2="2687.32" y2="1118.00" style="stroke:#475569;stroke-width:1;"/>
+<text x="2385.40" y="1117.00" fill="#000" font-size="13">sampleCollectionDate</text>
+<line x1="2707.32" y1="1158.00" x2="3146.60" y2="1158.00" style="stroke:#475569;stroke-width:1;stroke-dasharray:2,2;"/>
+<line x1="3147.60" y1="1158.00" x2="3137.60" y2="1162.00" style="stroke:#475569;stroke-width:1;"/><line x1="3147.60" y1="1158.00" x2="3137.60" y2="1154.00" style="stroke:#475569;stroke-width:1;"/>
+<text x="2742.96" y="1153.00" fill="#000" font-size="13">TestSummaryDTO(testId, testTypeCode, sampleCollectionDate)</text>
+<line x1="2697.32" y1="1216.00" x2="892.68" y2="1216.00" style="stroke:#475569;stroke-width:1;stroke-dasharray:2,2;"/>
+<line x1="891.68" y1="1216.00" x2="901.68" y2="1212.00" style="stroke:#475569;stroke-width:1;"/><line x1="891.68" y1="1216.00" x2="901.68" y2="1220.00" style="stroke:#475569;stroke-width:1;"/>
+<text x="1739.00" y="1211.00" fill="#000" font-size="13">testSummaryDTOs</text>
+<line x1="881.68" y1="1244.00" x2="582.28" y2="1244.00" style="stroke:#475569;stroke-width:1;stroke-dasharray:2,2;"/>
+<line x1="581.28" y1="1244.00" x2="591.28" y2="1240.00" style="stroke:#475569;stroke-width:1;"/><line x1="581.28" y1="1244.00" x2="591.28" y2="1248.00" style="stroke:#475569;stroke-width:1;"/>
+<text x="675.98" y="1239.00" fill="#000" font-size="13">testSummaryDTOs</text>
+<line x1="571.28" y1="1272.00" x2="71.00" y2="1272.00" style="stroke:#475569;stroke-width:1;stroke-dasharray:2,2;"/>
+<line x1="70.00" y1="1272.00" x2="80.00" y2="1268.00" style="stroke:#475569;stroke-width:1;"/><line x1="70.00" y1="1272.00" x2="80.00" y2="1276.00" style="stroke:#475569;stroke-width:1;"/>
+<text x="115.64" y="1267.00" fill="#000" font-size="13">displays list of completed tests (descending by sample collection date)</text>
+<line x1="70.00" y1="1314.00" x2="566.28" y2="1314.00" style="stroke:#475569;stroke-width:1;"/>
+<polygon points="571.28,1314.00 561.28,1318.00 566.28,1314.00 561.28,1310.00" fill="#475569" style="stroke:#475569;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+<text x="249.14" y="1309.00" fill="#000" font-size="13">selects a completed test</text>
+<line x1="581.28" y1="1342.00" x2="876.68" y2="1342.00" style="stroke:#475569;stroke-width:1;"/>
+<polygon points="881.68,1342.00 871.68,1346.00 876.68,1342.00 871.68,1338.00" fill="#475569" style="stroke:#475569;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+<text x="608.98" y="1337.00" fill="#000" font-size="13">getTestResults(citizenCardNumber, testId)</text>
+<line x1="891.68" y1="1370.00" x2="1553.40" y2="1370.00" style="stroke:#475569;stroke-width:1;"/>
+<polygon points="1558.40,1370.00 1548.40,1374.00 1553.40,1370.00 1548.40,1366.00" fill="#475569" style="stroke:#475569;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+<text x="1080.54" y="1365.00" fill="#000" font-size="13">getCompletedTestById(citizenCardNumber, testId)</text>
+<line x1="1568.40" y1="1396.00" x2="1985.28" y2="1396.00" style="stroke:#475569;stroke-width:1;"/>
+<polygon points="1990.28,1396.00 1980.28,1400.00 1985.28,1396.00 1980.28,1392.00" fill="#475569" style="stroke:#475569;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+<text x="1737.34" y="1391.00" fill="#000" font-size="13">getById(testId)</text>
+<line x1="1990.28" y1="1422.00" x2="1569.40" y2="1422.00" style="stroke:#475569;stroke-width:1;stroke-dasharray:2,2;"/>
+<line x1="1568.40" y1="1422.00" x2="1578.40" y2="1418.00" style="stroke:#475569;stroke-width:1;"/><line x1="1568.40" y1="1422.00" x2="1578.40" y2="1426.00" style="stroke:#475569;stroke-width:1;"/>
+<text x="1768.34" y="1417.00" fill="#000" font-size="13">test</text>
+<line x1="1568.40" y1="1446.00" x2="2184.48" y2="1446.00" style="stroke:#475569;stroke-width:1;"/>
+<polygon points="2189.48,1446.00 2179.48,1450.00 2184.48,1446.00 2179.48,1442.00" fill="#475569" style="stroke:#475569;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+<text x="1773.94" y="1441.00" fill="#000" font-size="13">belongsToClient(citizenCardNumber)</text>
+<line x1="2189.48" y1="1470.00" x2="1569.40" y2="1470.00" style="stroke:#475569;stroke-width:1;stroke-dasharray:2,2;"/>
+<line x1="1568.40" y1="1470.00" x2="1578.40" y2="1466.00" style="stroke:#475569;stroke-width:1;"/><line x1="1568.40" y1="1470.00" x2="1578.40" y2="1474.00" style="stroke:#475569;stroke-width:1;"/>
+<text x="1867.94" y="1465.00" fill="#000" font-size="13">true</text>
+<line x1="1568.40" y1="1494.00" x2="2184.48" y2="1494.00" style="stroke:#475569;stroke-width:1;"/>
+<polygon points="2189.48,1494.00 2179.48,1498.00 2184.48,1494.00 2179.48,1490.00" fill="#475569" style="stroke:#475569;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+<text x="1845.44" y="1489.00" fill="#000" font-size="13">hasReport()</text>
+<line x1="2189.48" y1="1518.00" x2="1569.40" y2="1518.00" style="stroke:#475569;stroke-width:1;stroke-dasharray:2,2;"/>
+<line x1="1568.40" y1="1518.00" x2="1578.40" y2="1514.00" style="stroke:#475569;stroke-width:1;"/><line x1="1568.40" y1="1518.00" x2="1578.40" y2="1522.00" style="stroke:#475569;stroke-width:1;"/>
+<text x="1867.94" y="1513.00" fill="#000" font-size="13">true</text>
+<line x1="1558.40" y1="1544.00" x2="892.68" y2="1544.00" style="stroke:#475569;stroke-width:1;stroke-dasharray:2,2;"/>
+<line x1="891.68" y1="1544.00" x2="901.68" y2="1540.00" style="stroke:#475569;stroke-width:1;"/><line x1="891.68" y1="1544.00" x2="901.68" y2="1548.00" style="stroke:#475569;stroke-width:1;"/>
+<text x="1214.04" y="1539.00" fill="#000" font-size="13">test</text>
+<line x1="891.68" y1="1572.00" x2="2692.32" y2="1572.00" style="stroke:#475569;stroke-width:1;"/>
+<polygon points="2697.32,1572.00 2687.32,1576.00 2692.32,1572.00 2687.32,1568.00" fill="#475569" style="stroke:#475569;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+<text x="1742.50" y="1567.00" fill="#000" font-size="13">toResultDTO(test)</text>
+<line x1="2697.32" y1="1598.00" x2="2204.48" y2="1598.00" style="stroke:#475569;stroke-width:1;"/>
+<polygon points="2199.48,1598.00 2209.48,1594.00 2204.48,1598.00 2209.48,1602.00" fill="#475569" style="stroke:#475569;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+<text x="2371.40" y="1593.00" fill="#000" font-size="13">getSampleCollectionDate()</text>
+<line x1="2199.48" y1="1622.00" x2="2696.32" y2="1622.00" style="stroke:#475569;stroke-width:1;stroke-dasharray:2,2;"/>
+<line x1="2697.32" y1="1622.00" x2="2687.32" y2="1626.00" style="stroke:#475569;stroke-width:1;"/><line x1="2697.32" y1="1622.00" x2="2687.32" y2="1618.00" style="stroke:#475569;stroke-width:1;"/>
+<text x="2385.40" y="1617.00" fill="#000" font-size="13">sampleCollectionDate</text>
+<line x1="2697.32" y1="1646.00" x2="2204.48" y2="1646.00" style="stroke:#475569;stroke-width:1;"/>
+<polygon points="2199.48,1646.00 2209.48,1642.00 2204.48,1646.00 2209.48,1650.00" fill="#475569" style="stroke:#475569;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+<text x="2383.40" y="1641.00" fill="#000" font-size="13">getParameterResults()</text>
+<line x1="2199.48" y1="1670.00" x2="2696.32" y2="1670.00" style="stroke:#475569;stroke-width:1;stroke-dasharray:2,2;"/>
+<line x1="2697.32" y1="1670.00" x2="2687.32" y2="1674.00" style="stroke:#475569;stroke-width:1;"/><line x1="2697.32" y1="1670.00" x2="2687.32" y2="1666.00" style="stroke:#475569;stroke-width:1;"/>
+<text x="2397.40" y="1665.00" fill="#000" font-size="13">parameterResults</text>
+<line x1="2697.32" y1="1726.00" x2="2370.64" y2="1726.00" style="stroke:#475569;stroke-width:1;"/>
+<polygon points="2365.64,1726.00 2375.64,1722.00 2370.64,1726.00 2375.64,1730.00" fill="#475569" style="stroke:#475569;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+<text x="2475.48" y="1721.00" fill="#000" font-size="13">toFormattedString()</text>
+<line x1="2365.64" y1="1750.00" x2="2696.32" y2="1750.00" style="stroke:#475569;stroke-width:1;stroke-dasharray:2,2;"/>
+<line x1="2697.32" y1="1750.00" x2="2687.32" y2="1754.00" style="stroke:#475569;stroke-width:1;"/><line x1="2697.32" y1="1750.00" x2="2687.32" y2="1746.00" style="stroke:#475569;stroke-width:1;"/>
+<text x="2485.98" y="1745.00" fill="#000" font-size="13">formattedResult</text>
+<line x1="2697.32" y1="1792.00" x2="2204.48" y2="1792.00" style="stroke:#475569;stroke-width:1;"/>
+<polygon points="2199.48,1792.00 2209.48,1788.00 2204.48,1792.00 2209.48,1796.00" fill="#475569" style="stroke:#475569;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+<text x="2416.40" y="1787.00" fill="#000" font-size="13">getReport()</text>
+<line x1="2199.48" y1="1816.00" x2="2696.32" y2="1816.00" style="stroke:#475569;stroke-width:1;stroke-dasharray:2,2;"/>
+<line x1="2697.32" y1="1816.00" x2="2687.32" y2="1820.00" style="stroke:#475569;stroke-width:1;"/><line x1="2697.32" y1="1816.00" x2="2687.32" y2="1812.00" style="stroke:#475569;stroke-width:1;"/>
+<text x="2431.90" y="1811.00" fill="#000" font-size="13">report</text>
+<line x1="2697.32" y1="1840.00" x2="2506.56" y2="1840.00" style="stroke:#475569;stroke-width:1;"/>
+<polygon points="2501.56,1840.00 2511.56,1836.00 2506.56,1840.00 2511.56,1844.00" fill="#475569" style="stroke:#475569;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+<text x="2525.44" y="1835.00" fill="#000" font-size="13">getDiagnosisDescription()</text>
+<line x1="2501.56" y1="1864.00" x2="2696.32" y2="1864.00" style="stroke:#475569;stroke-width:1;stroke-dasharray:2,2;"/>
+<line x1="2697.32" y1="1864.00" x2="2687.32" y2="1868.00" style="stroke:#475569;stroke-width:1;"/><line x1="2697.32" y1="1864.00" x2="2687.32" y2="1860.00" style="stroke:#475569;stroke-width:1;"/>
+<text x="2571.94" y="1859.00" fill="#000" font-size="13">diagnosis</text>
+<line x1="2697.32" y1="1888.00" x2="2506.56" y2="1888.00" style="stroke:#475569;stroke-width:1;"/>
+<polygon points="2501.56,1888.00 2511.56,1884.00 2506.56,1888.00 2511.56,1892.00" fill="#475569" style="stroke:#475569;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+<text x="2573.94" y="1883.00" fill="#000" font-size="13">getText()</text>
+<line x1="2501.56" y1="1912.00" x2="2696.32" y2="1912.00" style="stroke:#475569;stroke-width:1;stroke-dasharray:2,2;"/>
+<line x1="2697.32" y1="1912.00" x2="2687.32" y2="1916.00" style="stroke:#475569;stroke-width:1;"/><line x1="2697.32" y1="1912.00" x2="2687.32" y2="1908.00" style="stroke:#475569;stroke-width:1;"/>
+<text x="2570.44" y="1907.00" fill="#000" font-size="13">reportText</text>
+<line x1="2707.32" y1="1956.00" x2="3330.12" y2="1956.00" style="stroke:#475569;stroke-width:1;stroke-dasharray:2,2;"/>
+<line x1="3331.12" y1="1956.00" x2="3321.12" y2="1960.00" style="stroke:#475569;stroke-width:1;"/><line x1="3331.12" y1="1956.00" x2="3321.12" y2="1952.00" style="stroke:#475569;stroke-width:1;"/>
+<text x="2956.72" y="1951.00" fill="#000" font-size="13">diagnosis, reportText)</text>
+<text x="2855.22" y="1936.00" fill="#000" font-size="13">TestResultDTO(sampleCollectionDate, formattedResults,</text>
+<line x1="2697.32" y1="1992.00" x2="892.68" y2="1992.00" style="stroke:#475569;stroke-width:1;stroke-dasharray:2,2;"/>
+<line x1="891.68" y1="1992.00" x2="901.68" y2="1988.00" style="stroke:#475569;stroke-width:1;"/><line x1="891.68" y1="1992.00" x2="901.68" y2="1996.00" style="stroke:#475569;stroke-width:1;"/>
+<text x="1752.00" y="1987.00" fill="#000" font-size="13">testResultDTO</text>
+<line x1="881.68" y1="2020.00" x2="582.28" y2="2020.00" style="stroke:#475569;stroke-width:1;stroke-dasharray:2,2;"/>
+<line x1="581.28" y1="2020.00" x2="591.28" y2="2016.00" style="stroke:#475569;stroke-width:1;"/><line x1="581.28" y1="2020.00" x2="591.28" y2="2024.00" style="stroke:#475569;stroke-width:1;"/>
+<text x="688.98" y="2015.00" fill="#000" font-size="13">testResultDTO</text>
+<line x1="571.28" y1="2062.00" x2="71.00" y2="2062.00" style="stroke:#475569;stroke-width:1;stroke-dasharray:2,2;"/>
+<line x1="70.00" y1="2062.00" x2="80.00" y2="2058.00" style="stroke:#475569;stroke-width:1;"/><line x1="70.00" y1="2062.00" x2="80.00" y2="2066.00" style="stroke:#475569;stroke-width:1;"/>
+<text x="262.14" y="2057.00" fill="#000" font-size="13">and diagnosis report</text>
+<text x="111.14" y="2042.00" fill="#000" font-size="13">displays sample collection date, parameter results with reference values,</text>
 </svg>

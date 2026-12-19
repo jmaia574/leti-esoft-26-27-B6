@@ -8,6 +8,7 @@
 
 using ::testing::_;
 using ::testing::Return;
+using ::testing::StrictMock;
 
 class ClinicalAnalysisLaboratoryServiceFixture : public ::testing::Test {
 protected:
@@ -26,8 +27,7 @@ protected:
 };
 
 TEST_F(ClinicalAnalysisLaboratoryServiceFixture, RegistersUniqueLaboratorySuccessfully) {
-    shared_ptr<ClinicalAnalysisLaboratoryRepositoryMock> repo =
-            make_shared<ClinicalAnalysisLaboratoryRepositoryMock>();
+    auto repo = make_shared<StrictMock<ClinicalAnalysisLaboratoryRepositoryMock>>();
     ClinicalAnalysisLaboratoryService service(repo);
 
     shared_ptr<ClinicalAnalysisLaboratory> lab = service.create(createValidDto());
@@ -41,8 +41,7 @@ TEST_F(ClinicalAnalysisLaboratoryServiceFixture, RegistersUniqueLaboratorySucces
 }
 
 TEST_F(ClinicalAnalysisLaboratoryServiceFixture, RejectsDuplicateCode) {
-    shared_ptr<ClinicalAnalysisLaboratoryRepositoryMock> repo =
-            make_shared<ClinicalAnalysisLaboratoryRepositoryMock>();
+    auto repo = make_shared<StrictMock<ClinicalAnalysisLaboratoryRepositoryMock>>();
     ClinicalAnalysisLaboratoryService service(repo);
 
     shared_ptr<ClinicalAnalysisLaboratory> existing = service.create(createValidDto(L"LAB01"));
@@ -55,8 +54,7 @@ TEST_F(ClinicalAnalysisLaboratoryServiceFixture, RejectsDuplicateCode) {
 }
 
 TEST_F(ClinicalAnalysisLaboratoryServiceFixture, RejectsDuplicatePhoneNumber) {
-    shared_ptr<ClinicalAnalysisLaboratoryRepositoryMock> repo =
-            make_shared<ClinicalAnalysisLaboratoryRepositoryMock>();
+    auto repo = make_shared<StrictMock<ClinicalAnalysisLaboratoryRepositoryMock>>();
     ClinicalAnalysisLaboratoryService service(repo);
 
     shared_ptr<ClinicalAnalysisLaboratory> existing = service.create(createValidDto(L"LAB01", L"02079460123"));
@@ -70,8 +68,7 @@ TEST_F(ClinicalAnalysisLaboratoryServiceFixture, RejectsDuplicatePhoneNumber) {
 }
 
 TEST_F(ClinicalAnalysisLaboratoryServiceFixture, RejectsDuplicateEmail) {
-    shared_ptr<ClinicalAnalysisLaboratoryRepositoryMock> repo =
-            make_shared<ClinicalAnalysisLaboratoryRepositoryMock>();
+    auto repo = make_shared<StrictMock<ClinicalAnalysisLaboratoryRepositoryMock>>();
     ClinicalAnalysisLaboratoryService service(repo);
 
     shared_ptr<ClinicalAnalysisLaboratory> existing = service.create(createValidDto(L"LAB01", L"111", L"info@lab.co.uk"));
@@ -86,8 +83,7 @@ TEST_F(ClinicalAnalysisLaboratoryServiceFixture, RejectsDuplicateEmail) {
 }
 
 TEST_F(ClinicalAnalysisLaboratoryServiceFixture, PropagatesRepositorySaveFailure) {
-    shared_ptr<ClinicalAnalysisLaboratoryRepositoryMock> repo =
-            make_shared<ClinicalAnalysisLaboratoryRepositoryMock>();
+    auto repo = make_shared<StrictMock<ClinicalAnalysisLaboratoryRepositoryMock>>();
     ClinicalAnalysisLaboratoryService service(repo);
 
     shared_ptr<ClinicalAnalysisLaboratory> lab = service.create(createValidDto());
