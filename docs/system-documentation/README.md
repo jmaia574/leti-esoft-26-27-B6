@@ -67,7 +67,7 @@ The full project (`Core`, `ConsoleApp`, and `CoreTests`) builds cleanly with CMa
 | Area | Present in the repository | Remaining integration or verification |
 |:---|:---|:---|
 | US10 | Requirements, OO analysis, design diagrams, and shared `TestType` domain/repository/service loaded via `Bootstrap` (`0001`, `0002`) | Standalone Sprint 2 UI/controller/tests removed; catalog Test Types are loaded via `Bootstrap` for `US21`, `US31`, and `US60`. |
-| US11 | `Parameter`, `ParameterRepository`, `RegisterParameter`, metric classification and reference-value input, console option, and 31 passing tests | Reconcile identifier case-comparison rule if required by stakeholder clarifications. |
+| US11 | Requirements, OO analysis, design diagrams, and shared `Parameter` / `ParameterRepository` loaded via `Bootstrap` (`RBC01`, `WBC01`, `PLT01`, `COV01`) | Standalone Sprint 2 `RegisterParameter`, console option, and tests removed; catalog Parameters are loaded via `Bootstrap` for `US21`, `US31`, `US50`, and `US60`. |
 | US12 | Registration requirements and target design | `RegisterEmployee`, sequential numeric ID, console option, and US12 tests remain pending. |
 | US13 | `Employee`, `EmployeeRepository`, `ListEmployeesByRole`, console option, and 12 passing employee tests | Full US12-to-US13 integrated workflow depends on US12 registration implementation. |
 | US14 | `ClinicalAnalysisLaboratory`, `ClinicalAnalysisLaboratoryId`, DTO/Mapper, Service, Repository/MemoryRepository, Controller, View, console option, and 18 passing GoogleTest/GoogleMock tests | Ready for relational database repository plugging via `RepositoryFactory`. |
