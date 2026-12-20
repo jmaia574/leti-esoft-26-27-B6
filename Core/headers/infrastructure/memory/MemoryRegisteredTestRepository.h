@@ -27,6 +27,10 @@ public:
     list<shared_ptr<RegisteredTest>> getByClientCitizenCardNumber(
         const wstring &citizenCardNumber
     ) override;
+
+    optional<shared_ptr<RegisteredTest>> getBySampleBarcode(
+        const wstring &sampleBarcode
+    ) override;
 };
 
 #endif // LETI_ESOFT_26_27_B6_MEMORYREGISTEREDTESTREPOSITORY_H

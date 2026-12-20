@@ -4,6 +4,7 @@
 #include <memory>
 #include <string>
 #include "domain/repositories/RepositoryFactory.h"
+#include "domain/services/ChemicalAnalysisService.h"
 #include "domain/services/ClientService.h"
 #include "domain/services/ClinicalAnalysisLaboratoryService.h"
 #include "domain/services/DiagnosisReportService.h"
@@ -40,7 +41,8 @@ public:
     shared_ptr<TestTypeService> getTestTypeService();
     shared_ptr<RegisteredTestService> getRegisteredTestService();
 
-    // Sprint 4 (US60) - Diagnosis and Report
+    // Sprint 4 (US50 & US60) - Chemical Analysis, Diagnosis and Report
+    shared_ptr<ChemicalAnalysisService> getChemicalAnalysisService();
     shared_ptr<DiagnosisReportService> getDiagnosisReportService();
 };
 

@@ -13,6 +13,7 @@ public:
 
     const std::wstring &getBarcode() const;
     const std::wstring &getEmployeeId() const;
+    bool hasBarcode(const std::wstring &barcode) const;
 };
 
 #endif // LETI_ESOFT_26_27_B6_SAMPLE_H

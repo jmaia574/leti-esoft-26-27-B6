@@ -57,6 +57,12 @@ shared_ptr<RegisteredTestService> App::getRegisteredTestService() {
     );
 }
 
+shared_ptr<ChemicalAnalysisService> App::getChemicalAnalysisService() {
+    return make_shared<ChemicalAnalysisService>(
+        this->repoFactory->getRegisteredTestRepository()
+    );
+}
+
 shared_ptr<DiagnosisReportService> App::getDiagnosisReportService() {
     return make_shared<DiagnosisReportService>(
         this->repoFactory->getRegisteredTestRepository(),

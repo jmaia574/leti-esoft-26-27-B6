@@ -13,6 +13,7 @@ public:
     MOCK_METHOD(optional<shared_ptr<RegisteredTest>>, getById, (const wstring &testId), (override));
     MOCK_METHOD(list<shared_ptr<RegisteredTest>>, getPendingDiagnosis, (), (override));
     MOCK_METHOD(list<shared_ptr<RegisteredTest>>, getByClientCitizenCardNumber, (const wstring &citizenCardNumber), (override));
+    MOCK_METHOD(optional<shared_ptr<RegisteredTest>>, getBySampleBarcode, (const wstring &sampleBarcode), (override));
     MOCK_METHOD(bool, isEmpty, (), (override));
     MOCK_METHOD(long, count, (), (override));
 };

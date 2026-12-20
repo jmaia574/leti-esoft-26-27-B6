@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <cwctype>
 #include <stdexcept>
+#include "domain/shared/StringUtils.h"
 
 namespace {
     bool isBlank(const std::wstring &value) {
@@ -28,4 +29,8 @@ const std::wstring &Sample::getBarcode() const {
 
 const std::wstring &Sample::getEmployeeId() const {
     return this->employeeId;
+}
+
+bool Sample::hasBarcode(const std::wstring &barcode) const {
+    return StringUtils::trim(this->barcode) == StringUtils::trim(barcode);
 }

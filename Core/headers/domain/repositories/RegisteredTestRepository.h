@@ -59,6 +59,17 @@ public:
         }
         return matches;
     }
+
+    virtual optional<shared_ptr<RegisteredTest>> getBySampleBarcode(
+        const wstring &sampleBarcode
+    ) {
+        for (const auto &test : this->getAll()) {
+            if (test && test->hasSampleBarcode(sampleBarcode)) {
+                return make_optional<shared_ptr<RegisteredTest>>(test);
+            }
+        }
+        return nullopt;
+    }
 };
 
 #endif // LETI_ESOFT_26_27_B6_REGISTEREDTESTREPOSITORY_H

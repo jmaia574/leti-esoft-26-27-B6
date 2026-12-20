@@ -46,3 +46,13 @@ MemoryRegisteredTestRepository::getByClientCitizenCardNumber(
     }
     return matches;
 }
+
+optional<shared_ptr<RegisteredTest>>
+MemoryRegisteredTestRepository::getBySampleBarcode(const wstring &sampleBarcode) {
+    for (const shared_ptr<RegisteredTest> &test : this->container) {
+        if (test && test->hasSampleBarcode(sampleBarcode)) {
+            return make_optional<shared_ptr<RegisteredTest>>(test);
+        }
+    }
+    return nullopt;
+}

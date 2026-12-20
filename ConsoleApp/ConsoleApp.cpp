@@ -8,6 +8,7 @@
 // US30 - Update Client Personal Data
 // US31 - View Test History and Results
 // US40 - Record Samples
+// US50 - Record Test Results
 // US60 - Make Diagnosis and Write Report
 // LETI-ESOFT 2026/2027 - Team B6
 //
@@ -32,6 +33,7 @@
 #include "views/UpdateClientDataView.h"
 #include "views/RecordSamplesView.h"
 #include "views/ViewTestHistoryView.h"
+#include "views/RecordTestResultsView.h"
 #include "views/CreateDiagnosisReportView.h"
 
 // =====================================================
@@ -195,7 +197,7 @@ void showReceptionistMenu() {
         option = StringUtils::trim(option);
 
         if (option == L"1") {
-            RegisterClientView view(L"RECEPTIONIST");
+            RegisterClientView view;
             view.show();
 
         } else if (option == L"2") {
@@ -324,6 +326,39 @@ void showMedicalLabTechnicianMenu() {
 }
 
 // =====================================================
+// US50 - Clinical Chemistry Technologist Menu
+// =====================================================
+
+void showClinicalChemistryTechnologistMenu() {
+    std::wstring option;
+
+    do {
+        std::wcout << L"\n===== CLINICAL CHEMISTRY TECHNOLOGIST MENU =====\n";
+        std::wcout << L"Bootstrapped sample barcodes awaiting analysis (US50):\n";
+        std::wcout << L"  - Blood Test (Numeric RBC01/WBC01/PLT01): SMP-BLOOD-001 or SMP-BLOOD-002\n";
+        std::wcout << L"  - COVID-19 Test (Qualitative COV01): SMP-COVID-001\n";
+        std::wcout << L"1 - Record Test Results (US50)\n";
+        std::wcout << L"0 - Return\n";
+        std::wcout << L"Choose an option: ";
+
+        if (!std::getline(std::wcin, option)) {
+            break;
+        }
+
+        option = StringUtils::trim(option);
+
+        if (option == L"1") {
+            RecordTestResultsView view;
+            view.show();
+
+        } else if (option != L"0") {
+            std::wcout << L"Invalid option.\n";
+        }
+
+    } while (option != L"0");
+}
+
+// =====================================================
 // US60 - Specialist Doctor Menu
 // =====================================================
 
@@ -380,6 +415,7 @@ int main() {
         auto registeredTests = app.getRegisteredTestService();
         Bootstrap::load(parameterRepository, *clients, *laboratories, *testTypes);
         Bootstrap::loadEmployees(employeeRepository);
+        Bootstrap::loadSampledTestsForUS50(*registeredTests);
         Bootstrap::loadAnalyzedTestsForUS60(*registeredTests);
         seedDemoCompletedTestsForUS31();
     } catch (const std::exception &exception) {
@@ -411,6 +447,9 @@ int main() {
         std::wcout
             << L"5 - Specialist Doctor (US60)\n";
 
+        std::wcout
+            << L"6 - Clinical Chemistry Technologist (US50)\n";
+
         std::wcout << L"0 - Exit\n";
         std::wcout << L"Choose an option: ";
 
@@ -441,6 +480,10 @@ int main() {
         } else if (option == L"5") {
 
             showSpecialistDoctorMenu();
+
+        } else if (option == L"6") {
+
+            showClinicalChemistryTechnologistMenu();
 
         } else if (option == L"0") {
 

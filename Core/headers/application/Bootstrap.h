@@ -18,6 +18,8 @@ public:
 
     static void loadEmployees(EmployeeRepository &employees);
 
+    static void loadSampledTestsForUS50(RegisteredTestService &registeredTests);
+
     static void loadAnalyzedTestsForUS60(RegisteredTestService &registeredTests);
 };
 

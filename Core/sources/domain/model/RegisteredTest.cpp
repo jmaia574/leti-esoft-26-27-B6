@@ -182,8 +182,81 @@ bool RegisteredTest::hasSamples() const {
     return !this->samples.empty();
 }
 
+bool RegisteredTest::hasSampleBarcode(const wstring &barcode) const {
+    const wstring trimmed = StringUtils::trim(barcode);
+    if (trimmed.empty()) {
+        return false;
+    }
+    for (const Sample &sample : this->samples) {
+        if (sample.hasBarcode(trimmed)) {
+            return true;
+        }
+    }
+    return false;
+}
+
+bool RegisteredTest::isChemicalAnalysisComplete() const {
+    if (this->selectedParameters.empty()) {
+        return false;
+    }
+    for (const shared_ptr<TestTypeParameter> &association : this->selectedParameters) {
+        if (!association || !association->getParameter() ||
+            !hasResultForParameter(association->getParameter()->getID())) {
+            return false;
+        }
+    }
+    return true;
+}
+
 bool RegisteredTest::hasChemicalAnalysisResults() const {
-    return !this->parameterResults.empty();
+    return isChemicalAnalysisComplete();
+}
+
+list<shared_ptr<Parameter>> RegisteredTest::getPrescribedParameters() const {
+    list<shared_ptr<Parameter>> params;
+    for (const shared_ptr<TestTypeParameter> &association : this->selectedParameters) {
+        if (association && association->getParameter()) {
+            params.push_back(association->getParameter());
+        }
+    }
+    return params;
+}
+
+optional<shared_ptr<Parameter>>
+RegisteredTest::getPrescribedParameter(const wstring &parameterId) const {
+    const wstring trimmed = StringUtils::trim(parameterId);
+    for (const shared_ptr<TestTypeParameter> &association : this->selectedParameters) {
+        if (association && association->getParameter() &&
+            association->getParameter()->getID() == trimmed) {
+            return make_optional<shared_ptr<Parameter>>(association->getParameter());
+        }
+    }
+    return nullopt;
+}
+
+bool RegisteredTest::hasPrescribedParameter(const wstring &parameterId) const {
+    return getPrescribedParameter(parameterId).has_value();
+}
+
+bool RegisteredTest::hasResultForParameter(const wstring &parameterId) const {
+    const wstring trimmed = StringUtils::trim(parameterId);
+    for (const ParameterResult &entry : this->parameterResults) {
+        if (entry.hasParameterCode(trimmed)) {
+            return true;
+        }
+    }
+    return false;
+}
+
+optional<ParameterResult>
+RegisteredTest::getResultForParameter(const wstring &parameterId) const {
+    const wstring trimmed = StringUtils::trim(parameterId);
+    for (const ParameterResult &entry : this->parameterResults) {
+        if (entry.hasParameterCode(trimmed)) {
+            return make_optional<ParameterResult>(entry);
+        }
+    }
+    return nullopt;
 }
 
 bool RegisteredTest::hasReport() const {
@@ -231,6 +304,67 @@ void RegisteredTest::rollbackRecordedSamples() noexcept {
 Result RegisteredTest::addParameterResult(const ParameterResult &result) {
     this->parameterResults.push_back(result);
     return Result::OK();
+}
+
+Result RegisteredTest::validateBeforeRecording(
+        const list<ParameterResult> &newResults) const {
+    if (hasReport()) {
+        return Result::NOK(
+            L"Cannot record results: a diagnostic report has already been finalized for this test."
+        );
+    }
+    if (!hasSamples()) {
+        return Result::NOK(
+            L"Cannot record results: no collected samples are associated with this test."
+        );
+    }
+    if (newResults.empty()) {
+        return Result::NOK(L"At least one parameter result must be provided.");
+    }
+
+    set<wstring> seenInBatch;
+    for (const ParameterResult &res : newResults) {
+        const wstring &paramCode = res.getParameterCode();
+        if (!hasPrescribedParameter(paramCode)) {
+            return Result::NOK(L"Parameter is not prescribed for this test: " + paramCode);
+        }
+        if (!ParameterResult::isRecordedAtOnOrAfterDate(res.getRecordedAt(), this->sampleCollectionDate)) {
+            return Result::NOK(
+                L"Analysis date and time cannot be earlier than the test's sample collection date ("
+                + this->sampleCollectionDate + L")."
+            );
+        }
+        if (!seenInBatch.insert(paramCode).second) {
+            return Result::NOK(L"Duplicate parameter result in submission for parameter: " + paramCode);
+        }
+        if (hasResultForParameter(paramCode)) {
+            return Result::NOK(L"A result has already been recorded for parameter: " + paramCode);
+        }
+    }
+
+    return Result::OK();
+}
+
+Result RegisteredTest::recordParameterResults(const list<ParameterResult> &newResults) {
+    Result precheck = validateBeforeRecording(newResults);
+    if (precheck.isNOK()) {
+        return precheck;
+    }
+
+    for (const ParameterResult &res : newResults) {
+        this->parameterResults.push_back(res);
+    }
+    return Result::OK();
+}
+
+void RegisteredTest::rollbackRecordedResults(const list<wstring> &parameterCodes) noexcept {
+    set<wstring> toRemove;
+    for (const wstring &code : parameterCodes) {
+        toRemove.insert(StringUtils::trim(code));
+    }
+    this->parameterResults.remove_if([&toRemove](const ParameterResult &entry) {
+        return toRemove.find(entry.getParameterCode()) != toRemove.end();
+    });
 }
 
 Result RegisteredTest::assignReport(shared_ptr<Report> newReport) {

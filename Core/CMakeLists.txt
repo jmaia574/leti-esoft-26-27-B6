@@ -144,6 +144,19 @@ add_library(Core
         sources/controllers/ui/RecordSamplesController.cpp
 
         # =====================================================
+        # US50 - Record Test Results
+        # =====================================================
+        headers/domain/dto/TestParameterDTO.h
+        headers/domain/dto/TestForAnalysisDTO.h
+        headers/domain/dto/ParameterResultDTO.h
+        headers/domain/mappers/ChemicalAnalysisMapper.h
+        sources/domain/mappers/ChemicalAnalysisMapper.cpp
+        headers/domain/services/ChemicalAnalysisService.h
+        sources/domain/services/ChemicalAnalysisService.cpp
+        headers/controllers/ui/RecordTestResultsController.h
+        sources/controllers/ui/RecordTestResultsController.cpp
+
+        # =====================================================
         # US60 - Make Diagnosis and Write Report
         # =====================================================
         headers/domain/model/Diagnosis.h

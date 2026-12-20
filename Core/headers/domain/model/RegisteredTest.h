@@ -3,6 +3,7 @@
 
 #include <list>
 #include <memory>
+#include <optional>
 #include <string>
 #include "domain/model/Client.h"
 #include "domain/model/ClinicalAnalysisLaboratory.h"
@@ -36,6 +37,7 @@ private:
                   const wstring &sampleCollectionDate) const;
 
     Result validatePendingDiagnosis() const;
+    Result validateBeforeRecording(const list<ParameterResult> &newResults) const;
 
 public:
     static bool isValidDate(const wstring &value);
@@ -66,15 +68,26 @@ public:
     bool belongsToClient(const wstring &citizenCardNumber) const;
     bool belongsToLaboratory(const wstring &laboratoryCode) const;
     bool hasSamples() const;
+    bool hasSampleBarcode(const wstring &barcode) const;
     bool hasChemicalAnalysisResults() const;
+    bool isChemicalAnalysisComplete() const;
     bool hasReport() const;
     bool isPendingDiagnosis() const;
+
+    // US50 - Prescribed parameter queries and atomic chemical analysis recording
+    list<shared_ptr<Parameter>> getPrescribedParameters() const;
+    optional<shared_ptr<Parameter>> getPrescribedParameter(const wstring &parameterId) const;
+    bool hasPrescribedParameter(const wstring &parameterId) const;
+    bool hasResultForParameter(const wstring &parameterId) const;
+    optional<ParameterResult> getResultForParameter(const wstring &parameterId) const;
 
     // Lifecycle operations shared across Sprint 4 (US40, US50, US60)
     Result recordSamples(const list<wstring> &barcodes, const wstring &employeeId);
     // Internal recovery operation: only after a failed sample registration save.
     void rollbackRecordedSamples() noexcept;
     Result addParameterResult(const ParameterResult &result);
+    Result recordParameterResults(const list<ParameterResult> &newResults);
+    void rollbackRecordedResults(const list<wstring> &parameterCodes) noexcept;
     Result assignReport(shared_ptr<Report> report);
     void clearReport();
 };

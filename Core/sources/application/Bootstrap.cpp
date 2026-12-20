@@ -73,6 +73,38 @@ void Bootstrap::loadEmployees(EmployeeRepository &employees) {
     }
 }
 
+void Bootstrap::loadSampledTestsForUS50(RegisteredTestService &registeredTests) {
+    // US21 / US40 -> US50: multi-sample blood test awaiting chemical analysis results.
+    auto bloodTest = registeredTests.create(RegisteredTestDTO(
+        L"12345678",
+        L"LAB01",
+        L"0001",
+        {L"RBC01", L"WBC01", L"PLT01"},
+        L"2026-12-16",
+        L"2026-12-17"
+    ));
+    if (bloodTest->recordSamples({L"SMP-BLOOD-001", L"SMP-BLOOD-002"}, L"MLT01").isNOK()) {
+        throw std::runtime_error("Failed to record demo blood samples for US50.");
+    }
+    ensureSaved(registeredTests.save(bloodTest),
+        "Failed to bootstrap demo blood test for US50.");
+
+    // US21 / US40 -> US50: single-sample qualitative COVID-19 test awaiting chemical analysis results.
+    auto covidTest = registeredTests.create(RegisteredTestDTO(
+        L"87654321",
+        L"LAB02",
+        L"0002",
+        {L"COV01"},
+        L"2026-12-16",
+        L"2026-12-17"
+    ));
+    if (covidTest->recordSamples({L"SMP-COVID-001"}, L"MLT01").isNOK()) {
+        throw std::runtime_error("Failed to record demo COVID-19 sample for US50.");
+    }
+    ensureSaved(registeredTests.save(covidTest),
+        "Failed to bootstrap demo COVID-19 test for US50.");
+}
+
 void Bootstrap::loadAnalyzedTestsForUS60(RegisteredTestService &registeredTests) {
     // US21 / US40 / US50 -> US60: analyzed blood test pending specialist diagnosis.
     auto analyzedTest = registeredTests.create(RegisteredTestDTO(
