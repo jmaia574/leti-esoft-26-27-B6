@@ -137,7 +137,7 @@ void Client::validate(const wstring &name,
 
     if (!isValidSex(sex)) {
         throw invalid_argument(
-            "Invalid sex: must be empty, Male, Female, or Other."
+            "Invalid sex: must be empty, Male, Female, Other, or Prefer not to say."
         );
     }
 
@@ -182,6 +182,10 @@ wstring Client::normalizeSex(const wstring &sex) {
 
     if (lower == L"other") {
         return L"Other";
+    }
+
+    if (lower == L"prefer not to say") {
+        return L"Prefer not to say";
     }
 
     return StringUtils::trim(sex);
@@ -289,7 +293,7 @@ Result Client::validatePersonalData(
 
     if (!isValidSex(sex)) {
         return Result::NOK(
-            L"Invalid sex: must be empty, Male, Female, or Other."
+            L"Invalid sex: must be empty, Male, Female, Other, or Prefer not to say."
         );
     }
 
@@ -462,7 +466,8 @@ bool Client::isValidSex(const wstring &sex) {
     return lower.empty() ||
            lower == L"male" ||
            lower == L"female" ||
-           lower == L"other";
+           lower == L"other" ||
+           lower == L"prefer not to say";
 }
 
 bool Client::isValidTaxIdentificationNumber(

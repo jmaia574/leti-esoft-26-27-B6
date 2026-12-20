@@ -4,124 +4,123 @@ title US20 - Register a Client\nSequence Diagram (SD)
 skinparam backgroundColor #FFFFFF
 skinparam shadowing false
 skinparam sequenceMessageAlign center
+skinparam ParticipantBorderColor #2563EB
+skinparam ParticipantBackgroundColor #EFF6FF
+skinparam ActorBorderColor #334155
+skinparam ArrowColor #475569
 
-autonumber
-
-actor "Laboratory\nReceptionist" as User
-participant "view:RegisterClientView" as View
-participant "controller:RegisterClientController" as Ctrl
-participant "dto:ClientDTO" as DTO
-participant "App"
-participant "app:App" as AppInstance
-participant "factory:RepositoryFactory" as Factory
-participant "service:ClientService" as Service
-participant "repo:ClientRepository" as Repo
-participant "ClientMapper" as Mapper
-participant "client:Client" as Client
+actor "Laboratory\nReceptionist" as User order 10
+participant ":RegisterClientView" as View order 20
+participant ":RegisterClientController" as Ctrl order 30
+participant ":ClientDTO" as DTO order 40
+participant "App" as AppClass order 50
+participant "app:App" as App order 60
+participant ":RepositoryFactory" as Factory order 70
+participant ":ClientService" as Service order 80
+participant ":ClientRepository" as Repo order 90
+participant "ClientMapper" as Mapper order 100
+participant ":Client" as Client order 110
 
 activate User
-
 User -> View : asks to register a new client
 activate View
-View --> Ctrl** : create(userToken)
-activate Ctrl
-Ctrl -> Ctrl : ensureUserHasRole("RECEPTIONIST")
-activate Ctrl
-Ctrl --> Ctrl : true
-deactivate Ctrl
-Ctrl --> View
-deactivate Ctrl
+
+View -->> Ctrl** : RegisterClientController()
+
 View --> User : requests data (name, citizenCardNumber, nhsNumber,\nbirthDate, sex, taxIdentificationNumber, phoneNumber, email)
 deactivate View
 
 User -> View : types requested data
 activate View
-View --> DTO** : create(name, citizenCardNumber, nhsNumber,\nbirthDate, sex, taxIdentificationNumber, phoneNumber, email)
-View -> Ctrl : createClient(dto)
+
+View -->> DTO** : ClientDTO(name, citizenCardNumber, nhsNumber,\nbirthDate, sex, taxIdentificationNumber, phoneNumber, email)
+
+View -> Ctrl : registerClient(dto)
 activate Ctrl
 
-Ctrl -> App : getInstance()
-activate App
-App --> Ctrl : app
-deactivate App
+Ctrl -> AppClass : getInstance()
+activate AppClass
+AppClass --> Ctrl : app
+deactivate AppClass
 
-Ctrl -> AppInstance : getClientService()
-activate AppInstance
-AppInstance -> Factory : getClientRepository()
+Ctrl -> App : getClientService()
+activate App
+App -> Factory : getClientRepository()
 activate Factory
-Factory --> AppInstance : repo
+Factory --> App : repo
 deactivate Factory
-AppInstance --> Service** : create(repo)
-AppInstance --> Ctrl : service
-deactivate AppInstance
+
+App -->> Service** : ClientService(repo)
+
+App --> Ctrl : service
+deactivate App
 
 Ctrl -> Service : create(dto)
 activate Service
 Service -> Mapper : toModel(dto)
 activate Mapper
-Mapper --> Client** : create(dto.name, dto.citizenCardNumber, dto.nhsNumber,\ndto.birthDate, dto.sex, dto.taxIdentificationNumber,\ndto.phoneNumber, dto.email)
+
+Mapper -->> Client** : Client(dto.name, dto.citizenCardNumber, dto.nhsNumber,\ndto.birthDate, dto.sex, dto.taxIdentificationNumber,\ndto.phoneNumber, dto.email)
 activate Client
 Client -> Client : validate(name, nhsNumber, birthDate,\nsex, taxIdentificationNumber, phoneNumber, email)
 activate Client
-Client --> Client
 deactivate Client
-Client --> Mapper : client
 deactivate Client
+
 Mapper --> Service : client
 deactivate Mapper
 Service --> Ctrl : client
 deactivate Service
-Ctrl --> View : ok
-deactivate Ctrl
-
-View --> User : shows all data and requests confirmation
-deactivate View
-
-User -> View : confirms the data
-activate View
-View -> Ctrl : saveCreatedClient()
-activate Ctrl
 
 Ctrl -> Service : addOrUpdate(client)
 activate Service
 Service -> Service : validate(client)
 activate Service
+
 Service -> Client : getCitizenCardNumber()
 activate Client
 Client --> Service : citizenCardNumber
 deactivate Client
+
 Service -> Repo : getById(citizenCardNumber)
 activate Repo
-Repo --> Service : nullopt
+Repo --> Service : empty
 deactivate Repo
+
 Service -> Client : getNhsNumber()
 activate Client
 Client --> Service : nhsNumber
 deactivate Client
+
 Service -> Repo : getByNhsNumber(nhsNumber)
 activate Repo
-Repo --> Service : nullopt
+Repo --> Service : empty
 deactivate Repo
+
 Service -> Client : getTaxIdentificationNumber()
 activate Client
 Client --> Service : taxIdentificationNumber
 deactivate Client
+
 Service -> Repo : getByTaxIdentificationNumber(taxIdentificationNumber)
 activate Repo
-Repo --> Service : nullopt
+Repo --> Service : empty
 deactivate Repo
-Service --> Service : ok
+
+Service --> Service : Result::OK()
 deactivate Service
 
 Service -> Repo : save(client)
 activate Repo
-Repo --> Service : ok
+Repo --> Service : Result::OK()
 deactivate Repo
-Service --> Ctrl : ok
+
+Service --> Ctrl : Result::OK()
 deactivate Service
 
-Ctrl --> View : ok
+Ctrl --> View : Result::OK()
 deactivate Ctrl
+
 View --> User : informs operation success
 deactivate View
 deactivate User
