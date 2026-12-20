@@ -1,5 +1,6 @@
 # CLion / JetBrains
 .idea/
+.proxyai/
 *.iml
 
 # CMake generated files
@@ -14,4 +15,4 @@ build/
 
 # OS files
 .DS_Store
-Thumbs.dbS
+Thumbs.db
