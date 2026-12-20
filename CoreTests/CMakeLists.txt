@@ -25,6 +25,7 @@ add_executable(CoreTests
 
         # US20 - Register Client
         domain/repositories/ClientRepositoryMock.h
+        domain/services/ClientServiceMock.h
         domain/model/ClientRegistrationTests.cpp
         infrastructure/memory/MemoryClientRepositoryTests.cpp
         domain/services/RegisterClientServiceTests.cpp
@@ -44,6 +45,13 @@ add_executable(CoreTests
         infrastructure/barcode/SimulatedBarcodeGeneratorTests.cpp
         domain/services/RecordSamplesServiceTests.cpp
         controllers/ui/RecordSamplesControllerTests.cpp
+
+        # US50 - Record Test Results
+        domain/services/ChemicalAnalysisServiceMock.h
+        domain/model/ChemicalAnalysisTests.cpp
+        infrastructure/memory/MemoryRegisteredTestRepositoryTests.cpp
+        domain/services/ChemicalAnalysisServiceTests.cpp
+        controllers/ui/RecordTestResultsControllerTests.cpp
 
         # US60 - Make Diagnosis and Write Report
         domain/repositories/RegisteredTestRepositoryMock.h
