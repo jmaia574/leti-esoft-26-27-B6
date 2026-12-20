@@ -1,0 +1,163 @@
+@startuml
+title US50 - Record Test Results\nSequence Diagram (SD)
+
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+skinparam ParticipantBorderColor #2563EB
+skinparam ParticipantBackgroundColor #EFF6FF
+skinparam ActorBorderColor #334155
+skinparam ArrowColor #475569
+
+actor "Clinical Chemistry\nTechnologist" as CCT order 10
+participant ":RecordTestResultsView" as View order 20
+participant ":RecordTestResultsController" as Ctrl order 30
+participant ":ParameterResultDTO" as ResultDTO order 40
+participant "App" as AppClass order 50
+participant "app:App" as App order 60
+participant ":RepositoryFactory" as Factory order 70
+participant ":ChemicalAnalysisService" as Service order 80
+participant ":RegisteredTestRepository" as Repo order 90
+participant "ChemicalAnalysisMapper" as Mapper order 100
+participant ":TestParameterDTO" as ParamDTO order 110
+participant ":TestForAnalysisDTO" as TestDTO order 120
+participant "test:RegisteredTest" as Test order 130
+participant ":ParameterResult" as ParamResult order 140
+participant "param:Parameter" as Param order 150
+
+activate CCT
+CCT -> View : asks to record the results of a test
+activate View
+
+View -->> Ctrl** : RecordTestResultsController()
+
+View --> CCT : requests sample barcode number
+deactivate View
+
+CCT -> View : types sample barcode number
+activate View
+
+View -> Ctrl : getTestBySampleBarcode(sampleBarcode)
+activate Ctrl
+
+Ctrl -> AppClass : getInstance()
+activate AppClass
+AppClass --> Ctrl : app
+deactivate AppClass
+
+Ctrl -> App : getChemicalAnalysisService()
+activate App
+App -> Factory : getRegisteredTestRepository()
+activate Factory
+Factory --> App : repo
+deactivate Factory
+
+App -->> Service** : ChemicalAnalysisService(repo)
+
+App --> Ctrl : service
+deactivate App
+
+Ctrl -> Service : getTestBySampleBarcode(sampleBarcode)
+activate Service
+
+Service -> Repo : getBySampleBarcode(sampleBarcode)
+activate Repo
+Repo --> Service : test
+deactivate Repo
+
+Service -> Mapper : toTestForAnalysisDTO(test)
+activate Mapper
+
+Mapper -> Test : getPrescribedParameters()
+activate Test
+Test --> Mapper : params
+deactivate Test
+
+loop for each param in params
+    Mapper -> Param : getID(), getName(), getMetric(), getMetricType(),\ngetMinimumReferenceValue(), getMaximumReferenceValue()
+    activate Param
+    Param --> Mapper : paramData
+    deactivate Param
+
+    Mapper -->> ParamDTO** : TestParameterDTO(...)
+end
+
+Mapper -->> TestDTO** : TestForAnalysisDTO(testId, clientName, testTypeCode,\nsampleCollectionDate, paramDTOs, analysisComplete, reportFinalized)
+
+Mapper --> Service : testDTO
+deactivate Mapper
+
+Service --> Ctrl : testDTO
+deactivate Service
+
+Ctrl --> View : testDTO
+deactivate Ctrl
+
+View --> CCT : displays test details and prescribed parameters and\nrequests results (value, date and time) for each parameter
+deactivate View
+
+CCT -> View : types obtained value and analysis date/time for each parameter
+activate View
+
+loop for each parameter result entered
+    View -->> ResultDTO** : ParameterResultDTO(parameterId, value, recordedAt)
+end
+
+View -> Ctrl : recordTestResults(sampleBarcode, resultDTOs)
+activate Ctrl
+
+Ctrl -> Service : recordTestResults(sampleBarcode, resultDTOs)
+activate Service
+
+Service -> Repo : getBySampleBarcode(sampleBarcode)
+activate Repo
+Repo --> Service : test
+deactivate Repo
+
+loop for each resultDTO in resultDTOs
+    Service -> Test : getPrescribedParameter(resultDTO.parameterId)
+    activate Test
+    Test --> Service : param
+    deactivate Test
+
+    Service -> Mapper : toParameterResult(resultDTO, param)
+    activate Mapper
+
+    Mapper -->> ParamResult** : ParameterResult(param, resultDTO.value, resultDTO.recordedAt)
+    activate ParamResult
+    ParamResult -> ParamResult : validateForParameter(param, value, recordedAt)
+    activate ParamResult
+    ParamResult -> Param : getMetricType()
+    activate Param
+    Param --> ParamResult : metricType
+    deactivate Param
+    deactivate ParamResult
+    deactivate ParamResult
+
+    Mapper --> Service : paramResult
+    deactivate Mapper
+end
+
+Service -> Test : recordParameterResults(paramResults)
+activate Test
+Test -> Test : validateBeforeRecording(paramResults)
+activate Test
+deactivate Test
+Test --> Service : Result::OK()
+deactivate Test
+
+Service -> Repo : save(test)
+activate Repo
+Repo --> Service : Result::OK()
+deactivate Repo
+
+Service --> Ctrl : Result::OK()
+deactivate Service
+
+Ctrl --> View : Result::OK()
+deactivate Ctrl
+
+View --> CCT : informs operation success
+deactivate View
+deactivate CCT
+@enduml

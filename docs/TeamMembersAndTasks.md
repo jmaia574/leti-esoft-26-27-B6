@@ -38,8 +38,10 @@ Finally, keep in mind that each User Story is not isolated — it must be integr
 | [US12](system-documentation/US12) (SDP Activities)       |          | 1211902  |          |          |
 | [US13](system-documentation/US13) (SDP Activities)                             |          | 1210977  |          |          |
 | [US14](system-documentation/US14/US14.md) (SDP Activities)                      |          |          | 1240708  |          |
-| [US20](system-documentation/US20/US20.md) (SDP Activities)                      |          |          | 1210977  |          |
+| [US20](system-documentation/US20/US20.md) (SDP Activities)                      |          |          | 1210977  | 1210977 (refined) |
 | [US21](system-documentation/US21/US21.md) (SDP Activities)                      |          |          | 1211902  |          |
 | [US30](system-documentation/US30/US30.md) (SDP Activities)                      |          |          | 1200858  |          |
 | [US31](system-documentation/US31/US31.md) (SDP Activities)                      |          |          |          | 1240708  |
+| [US40](system-documentation/US40/US40.md) (SDP Activities)                      |          |          |          | 1211902  |
+| [US50](system-documentation/US50/US50.md) (SDP Activities)                      |          |          |          | 1210977  |
 | [US60](system-documentation/US60/US60.md) (SDP Activities)                      |          |          |          | 1200858  |

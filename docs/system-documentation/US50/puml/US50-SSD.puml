@@ -1,0 +1,29 @@
+@startuml
+title US50 - Record Test Results\nSystem Sequence Diagram (SSD)
+
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+skinparam ParticipantBorderColor #2563EB
+skinparam ParticipantBackgroundColor #EFF6FF
+skinparam ActorBorderColor #334155
+skinparam ArrowColor #475569
+
+autoactivate on
+
+actor "Clinical Chemistry\nTechnologist" as CCT
+participant "UKLabsMS" as System
+
+activate CCT
+
+CCT -> System : asks to record the results of a test
+System --> CCT : requests sample barcode number
+
+CCT -> System : types sample barcode number
+System --> CCT : displays test details and prescribed parameters and\nrequests results (value, date and time) for each parameter
+
+CCT -> System : types obtained value and analysis date/time for each parameter
+System --> CCT : informs operation success
+deactivate CCT
+@enduml

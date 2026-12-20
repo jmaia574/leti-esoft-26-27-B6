@@ -132,3 +132,7 @@ The domain model records intended business relationships, not proof that all of 
 - [US20 - Register a Client](../US20/US20.md).
 - [US21 - Register a Prescribed Test](../US21/US21.md).
 - [US30 - Update Client Personal Data](../US30/US30.md).
+- [US31 - View Test History and Results](../US31/US31.md).
+- [US40 - Record Samples](../US40/US40.md).
+- [US50 - Record Test Results](../US50/US50.md).
+- [US60 - Make Diagnosis and Write Report](../US60/US60.md).

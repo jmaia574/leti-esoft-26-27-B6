@@ -11,6 +11,10 @@
 9. [US20 - Register a Client](system-documentation/US20/US20.md)
 10. [US21 - Register a Prescribed Test](system-documentation/US21/US21.md)
 11. [US30 - Update Client Personal Data](system-documentation/US30/US30.md)
-12. [Team Members and Task Distribution](TeamMembersAndTasks.md)
+12. [US31 - View Test History and Results](system-documentation/US31/US31.md)
+13. [US40 - Record Samples](system-documentation/US40/US40.md)
+14. [US50 - Record Test Results](system-documentation/US50/US50.md)
+15. [US60 - Make Diagnosis and Write Report](system-documentation/US60/US60.md)
+16. [Team Members and Task Distribution](TeamMembersAndTasks.md)
 
 Each user-story folder contains its Markdown document, PlantUML sources in `puml/`, and corresponding SVG exports in `svg/`. The documentation records the intended design separately from the implementation status. The template directory referenced by the original project skeleton is not included in this documentation package.
