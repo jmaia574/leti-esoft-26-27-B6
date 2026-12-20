@@ -33,10 +33,10 @@ Finally, keep in mind that each User Story is not isolated — it must be integr
 | [Use Case Diagram (UCD)](system-documentation/global-artifacts/use-case-diagram.md)                            |   all    |   all    |   all    |   all    |
 | [Supplementary Specification](system-documentation/global-artifacts/suplementary-specification.md)                       |   all    |   all    |   all    |   all    |
 | [Domain Model](system-documentation/global-artifacts/analysis.md)                                      |   all    |   all    |   all    |   all    |
-| [US10](system-documentation/US10) (SDP Activities)                             |          | 1240708  |          |          |
-| [US11](system-documentation/US11) (SDP Activities)                             |          | 1200858  |          |          |
-| [US12](system-documentation/US12) (SDP Activities)       |          | 1211902  |          |          |
-| [US13](system-documentation/US13) (SDP Activities)                             |          | 1210977  |          |          |
+| [US10](system-documentation/US10/US10.md) (SDP Activities)                      |          | 1240708  |          |          |
+| [US11](system-documentation/US11/US11.md) (SDP Activities)                      |          | 1200858  |          |          |
+| [US12](system-documentation/US12/US12.md) (SDP Activities)                      |          | 1211902  |          |          |
+| [US13](system-documentation/US13/US13.md) (SDP Activities)                      |          | 1210977  |          |          |
 | [US14](system-documentation/US14/US14.md) (SDP Activities)                      |          |          | 1240708  |          |
 | [US20](system-documentation/US20/US20.md) (SDP Activities)                      |          |          | 1210977  | 1210977 (refined) |
 | [US21](system-documentation/US21/US21.md) (SDP Activities)                      |          |          | 1211902  |          |

@@ -3,7 +3,7 @@
 **Project:** UK Labs Management System (UKLabsMS)  
 **Course:** LETI-ESOFT 2026/2027  
 **Team:** B6  
-**Scope:** Sprint 1 business requirements with Sprint 2 integration notes
+**Scope:** Sprint 1 business requirements with Sprint 2–4 integration notes
 
 ## 1. Introduction
 
@@ -51,19 +51,20 @@ The system distinguishes authentication from authorization:
 - **FUN-03** maps to **UC11 (Prepare Diagnostic Report)** as an automated post-condition notification, enforcing Business Rule BR06.
 - **FUN-04** maps to **UC12 (View Test Results and Report)**.
 - **FUN-05** spans across the clinical workflow use cases: **UC06 (Register Client)**, **UC07 (Register Prescribed Test)**, **UC08 (Register Sample)**, **UC10 (Record Chemical Analysis Results)**, and **UC11 (Prepare Diagnostic Report)**.
-- **FUN-06 to FUN-08** represent cross-cutting architectural constraints applicable to all operational use cases (**UC02 to UC12**).
+- **FUN-06 to FUN-08** represent cross-cutting architectural constraints applicable to all operational use cases (**UC02 to UC13**).
 
-`UC01`-`UC12` are the team's business-use-case identifiers. They are distinct from Sprint 2 `US10`-`US13`; see the [use-case mapping](use-case-diagram.md).
+`UC01`-`UC13` are the team's business-use-case identifiers. They are distinct from Sprint 2–4 user stories (`US10`-`US60`); see the [use-case mapping](use-case-diagram.md).
 
-### 2.3 Sprint 2 Integration
+### 2.3 Cross-Sprint Integration
 
 | Stories | Shared requirement context | Design and implementation boundary |
 |:---|:---|:---|
-| US10 and US11 | Consistent Test Type and Parameter identities in the catalog and clinical workflow (FUN-05) | TestTypeParameter is the common conceptual association. Establishing it is a separate configuration responsibility not implemented by the registration flows. |
-| US12 and US13 | Consistent Employee identity and assigned role between registration and consultation | The proposed integration uses the same EmployeeRepository instance. US13's read-only behavior and the complete workflow are team proposals; US12 registration is not implemented. |
-| US10-US13 | Authentication (FUN-01), English terminology (SUP-03), and consistent console feedback (USA-02/04) | The menu currently contains US10, US11, and US13. Authentication is not implemented, and the current employee API fails syntax checking. |
+| US10 and US11 | Consistent Test Type and Parameter identities in the catalog and clinical workflow (FUN-05) | Shared `TestType`, `Parameter`, and `TestTypeParameter` definitions are populated at startup via `Bootstrap::load(...)` for use across Sprint 3 and Sprint 4 workflows. |
+| US12 and US13 | Consistent Employee identity and assigned role between registration and consultation | `EmployeeRepository` and `ListEmployeesByRole` are integrated in `ConsoleApp` (seeded via `Bootstrap::loadEmployees(...)`); US12 registration remains a Sprint 2 design artifact. |
+| US14, US20, US21, US30 | Persistence abstraction (SUP-01, INT-05), simulated role authentication (FUN-01), English terminology (SUP-03), and consistent console feedback (USA-02/04) | Implemented over Singleton `App`, `config.ini` (`ConfigFileReader`), `RepositoryFactory` / `MemoryRepositoryFactory`, DTOs, Mappers, Services, and Repositories, integrated in `ConsoleApp`. |
+| US31, US40, US50, US60 | End-to-end clinical pipeline (FUN-02, FUN-03, FUN-05, INT-01, INT-02) | `RegisteredTest` coordinates sample recording with `BarcodeGenerator` (`US40`), chemical analysis results with reference-range framing (`US50`), diagnosis/report creation with `NotificationService` (`US60`), and client history consultation (`US31`). |
 
-These integration notes do not add official acceptance criteria. [The system integration overview](../README.md) records the common design contract and remaining implementation work.
+These integration notes do not add official acceptance criteria. [The system integration overview](../README.md) records the common design contract and current implementation status.
 
 ## 3. Usability
 
@@ -197,8 +198,8 @@ The Project Assignment does not specify mandatory physical server dimensions or 
 ## 9. References
 
 - LETI-ESOFT 2026/2027 — Project Assignment.
-- LETI-ESOFT 2026/2027 — Project Sprint 1.
+- LETI-ESOFT 2026/2027 — Project Sprints 1, 2, 3, and 4.
 - [UKLabsMS - Use Case Diagram](use-case-diagram.md).
 - [UKLabsMS - OO Analysis and Domain Model](analysis.md).
 - [UKLabsMS - Project Glossary](glossary.md).
-- [US10-US13 Integration Overview](../README.md).
+- [System Documentation and Integration Overview](../README.md).
